@@ -9,8 +9,7 @@
    — обводится всё, что лежит на листе: 2 пункта чёрным;
    — золото #FDD17A стоит только на чёрном: вкладки, первая строка рейтинга,
      плюс в клетке, выбранная серия;
-   — свечения немного и только у золота: указатель вкладки, очки первого
-     места, точка в знаке. */
+   — свечения нет: пробовали у вкладки, очков первого места и знака — сняли. */
 
 /* Тема одна, светлая. Набор шагов задан заново целиком и стоит после тёмного
    набора style.css — поэтому перебивает его при любой настройке системы. */
@@ -179,16 +178,6 @@ html { background: #ffffff; }
   .owner-logo { width: 52px; height: 52px; }
 }
 
-/* ── шапка ────────────────────────────────────────────────
-   Красная точка в «:re» стала золотой в чёрном кольце — тем же золотом, что
-   лучи знака владельца справа. Свечение — одно из трёх на странице. */
-.re-red {
-  fill: var(--gold);
-  stroke: var(--black);
-  stroke-width: 1.6;
-  filter: drop-shadow(0 0 5px rgba(253, 209, 122, .95));
-}
-
 /* ── вкладки ──────────────────────────────────────────────
    Чёрная полоса, выбранная вкладка — золотая надпись и золотая черта под ней,
    которая переезжает с вкладки на вкладку. Заливки-пилюли больше нет. */
@@ -201,17 +190,16 @@ html { background: #ffffff; }
   padding: 5px 6px;
 }
 
-.tab { color: #b9b4c2; padding: 9px 16px; }
+.tab { color: #b9b4c2; font-size: 16.5px; padding: 10px 18px; }
 .tab:hover { color: #ffffff; }
 .tab:focus-visible { outline: 2px solid var(--gold); }
 .tab[aria-selected="true"] { color: var(--gold); }
 
 .tabs::before {
   top: auto;
-  bottom: 7px;
+  bottom: 8px;
   height: 2px;
   background: var(--gold);
-  box-shadow: 0 0 9px 1px rgba(253, 209, 122, .75);
   transform: translateX(var(--thumb-x, 0)) scaleX(.58);
 }
 
@@ -279,7 +267,7 @@ html { background: #ffffff; }
 
 /* Плитка-достижение: чёрная, число золотом. */
 .tile.hi { background-color: var(--black); }
-.tile.hi .tile-value { color: var(--gold); text-shadow: 0 0 14px rgba(253, 209, 122, .45); }
+.tile.hi .tile-value { color: var(--gold); }
 .tile.hi .tile-label { color: #b9b4c2; opacity: 1; }
 .tile.hi .tile-note { color: #b9b4c2; }
 
@@ -441,10 +429,7 @@ table.data tbody tr:has(.rank-1):hover td {
 table.data tbody tr:has(.rank-1) .rank-num { color: var(--gold); }
 table.data tbody tr:has(.rank-1) .muted { color: #b9b4c2; }
 
-table.data tbody tr:has(.rank-1) td.score {
-  color: var(--gold);
-  text-shadow: 0 0 12px rgba(253, 209, 122, .6);
-}
+table.data tbody tr:has(.rank-1) td.score { color: var(--gold); }
 
 .rowbar { background: var(--axis); }
 .rank-1 + td.name .rowbar { background: var(--gold); }
@@ -471,7 +456,7 @@ table.data tbody tr:has(.rank-1) .badge-admin { color: #c9a8ff; }
 .gchip.gx {
   background: var(--black);
   color: var(--gold);
-  box-shadow: 0 0 12px rgba(253, 209, 122, .45);
+  box-shadow: none;
 }
 
 .gchip.gx::after {
