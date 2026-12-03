@@ -12,14 +12,6 @@
    — свечения немного и только у золота: указатель вкладки, очки первого
      места, точка в знаке. */
 
-@font-face {
-  font-family: "Martian Mono";
-  src: url("fonts/martian-mono-latin-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* Тема одна, светлая. Набор шагов задан заново целиком и стоит после тёмного
    набора style.css — поэтому перебивает его при любой настройке системы. */
 :root {
@@ -28,7 +20,6 @@
   --gold: #FDD17A;
   --black: #141118;
   --plat: #C3C8D1;
-  --font-num: "Martian Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
   --surface: #ffffff;
   --plane: #ffffff;
@@ -292,31 +283,6 @@ html { background: #ffffff; }
 .tile.hi .tile-label { color: #b9b4c2; opacity: 1; }
 .tile.hi .tile-note { color: #b9b4c2; }
 
-.tile-value,
-.score,
-.rank,
-.chip.day b,
-.phead-id,
-.grave-val,
-.grave-num,
-.dblock-val,
-.pline-val,
-.subline-val,
-.type-val,
-.chip-count,
-table.data td:not(.name),
-table.conduit tfoot td:not(.pname),
-table.conduit .pcount {
-  font-family: var(--font-num);
-  font-weight: 400;
-  letter-spacing: -0.04em;
-}
-
-.tile-value { font-size: 26px; letter-spacing: -0.06em; }
-.score { font-size: 16px; letter-spacing: -0.05em; }
-table.data td:not(.name) { font-size: 12.5px; }
-table.data td.score { font-size: 16px; }
-
 /* ── объявление ───────────────────────────────────────── */
 .notice-tag { font-weight: 600; }
 
@@ -542,9 +508,3 @@ table.data tbody tr:has(.rank-1) .badge-admin { color: #c9a8ff; }
 
 .lik-row.lik-arch:last-child { border-bottom: 0; }
 .lik-row.lik-arch:hover { filter: none; background: var(--wash); }
-
-/* Моноширинные цифры шире прежних: на телефоне «111 / 158» в плитке
-   переносилось на вторую строку. */
-@media (max-width: 560px) {
-  .tile-value { font-size: 21px; }
-}
