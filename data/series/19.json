@@ -1,0 +1,223 @@
+{
+  "n": 19,
+  "series": 19,
+  "given": "2026-11-14",
+  "date": "2026-11-18",
+  "held": true,
+  "title": "Серия 19",
+  "roster": [
+    "aksenova-elizaveta",
+    "arhipov-aleksandr",
+    "afanasev-igor",
+    "babain-yuriy",
+    "boyko-gleb",
+    "budyanskiy-mihail",
+    "burovik-nelli",
+    "velichko-platon",
+    "gavrilov-aleksandr",
+    "gulev-maksim",
+    "zhuchkov-saveliy",
+    "zarechnyuk-georgiy",
+    "karonov-mihail",
+    "karev-denis",
+    "kovalev-artem",
+    "korsunov-bogdan",
+    "kostylev-konstantin",
+    "kuchinskaya-ekaterina",
+    "larionova-natalya",
+    "lyubimov-slaven",
+    "malyshev-saveliy",
+    "mahrov-aleksandr",
+    "novoselov-maksim",
+    "osipova-viktoriya",
+    "pogorelov-denis",
+    "ponomareva-eva",
+    "rudakova-vasilisa",
+    "strelkov-sergey",
+    "titov-viktor",
+    "titov-dmitriy",
+    "ushakov-sevastyan",
+    "celikov-aleksandr",
+    "shipilov-andrey",
+    "shirtanova-valeriya"
+  ],
+  "present": [
+    "aksenova-elizaveta",
+    "afanasev-igor",
+    "babain-yuriy",
+    "budyanskiy-mihail",
+    "burovik-nelli",
+    "velichko-platon",
+    "gavrilov-aleksandr",
+    "gulev-maksim",
+    "zhuchkov-saveliy",
+    "karonov-mihail",
+    "kovalev-artem",
+    "korsunov-bogdan",
+    "kostylev-konstantin",
+    "kuchinskaya-ekaterina",
+    "larionova-natalya",
+    "lyubimov-slaven",
+    "malyshev-saveliy",
+    "novoselov-maksim",
+    "osipova-viktoriya",
+    "pogorelov-denis",
+    "ponomareva-eva",
+    "strelkov-sergey",
+    "titov-viktor",
+    "titov-dmitriy",
+    "ushakov-sevastyan",
+    "celikov-aleksandr",
+    "shipilov-andrey",
+    "shirtanova-valeriya"
+  ],
+  "problems": [
+    {
+      "id": "1",
+      "type": "geometry",
+      "sub": "planimetry",
+      "exercise": false
+    },
+    {
+      "id": "2",
+      "type": "geometry",
+      "sub": "planimetry",
+      "exercise": false
+    },
+    {
+      "id": "3",
+      "type": "algebra",
+      "sub": "mnogochleny",
+      "exercise": false
+    },
+    {
+      "id": "4",
+      "type": "numbers",
+      "sub": "kombinatornaya-teoriya-chisel",
+      "exercise": false
+    },
+    {
+      "id": "5",
+      "type": "comb",
+      "sub": "games",
+      "exercise": false
+    },
+    {
+      "id": "6",
+      "type": "comb",
+      "sub": "podschet",
+      "exercise": false
+    },
+    {
+      "id": "7",
+      "type": "comb",
+      "sub": "graphs",
+      "exercise": false
+    }
+  ],
+  "solved": {
+    "aksenova-elizaveta": [
+      "1",
+      "3",
+      "6",
+      "7"
+    ],
+    "arhipov-aleksandr": [],
+    "afanasev-igor": [
+      "1",
+      "2",
+      "3",
+      "6",
+      "7"
+    ],
+    "babain-yuriy": [],
+    "boyko-gleb": [],
+    "budyanskiy-mihail": [
+      "3",
+      "6",
+      "7"
+    ],
+    "burovik-nelli": [
+      "1",
+      "3",
+      "6",
+      "7"
+    ],
+    "velichko-platon": [
+      "1",
+      "3"
+    ],
+    "gavrilov-aleksandr": [],
+    "gulev-maksim": [],
+    "zhuchkov-saveliy": [
+      "1"
+    ],
+    "zarechnyuk-georgiy": [],
+    "karonov-mihail": [],
+    "karev-denis": [],
+    "kovalev-artem": [
+      "1"
+    ],
+    "korsunov-bogdan": [
+      "3"
+    ],
+    "kostylev-konstantin": [],
+    "kuchinskaya-ekaterina": [
+      "7"
+    ],
+    "larionova-natalya": [
+      "1",
+      "3",
+      "7"
+    ],
+    "lyubimov-slaven": [
+      "3"
+    ],
+    "malyshev-saveliy": [
+      "3"
+    ],
+    "mahrov-aleksandr": [],
+    "novoselov-maksim": [],
+    "osipova-viktoriya": [],
+    "pogorelov-denis": [
+      "1"
+    ],
+    "ponomareva-eva": [
+      "1"
+    ],
+    "rudakova-vasilisa": [],
+    "strelkov-sergey": [
+      "1"
+    ],
+    "titov-viktor": [
+      "1",
+      "3",
+      "4",
+      "6",
+      "7"
+    ],
+    "titov-dmitriy": [
+      "1",
+      "3",
+      "4",
+      "6",
+      "7"
+    ],
+    "ushakov-sevastyan": [
+      "7"
+    ],
+    "celikov-aleksandr": [
+      "1",
+      "3"
+    ],
+    "shipilov-andrey": [
+      "3"
+    ],
+    "shirtanova-valeriya": []
+  },
+  "pdf": {
+    "file": "seriya-19.pdf",
+    "size": 121883,
+    "at": "2026-12-03"
+  }
+}
