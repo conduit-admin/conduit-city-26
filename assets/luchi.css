@@ -218,9 +218,7 @@ html { background: #ffffff; }
 /* ── плашки ───────────────────────────────────────────────
    Металл: платина с двумя косыми бликами, светлой гранью сверху и тёмной
    снизу — плашка выпуклая, а не закрашенный прямоугольник. Обводки у неё
-   нет: она сама предмет. Поверх — орнамент, тот же, что на фоне страницы:
-   серые лучи. На странице они расходятся из знака, на плашке — из её
-   кнопки (--ray-x, --ray-y). */
+   нет: она сама предмет, и орнамента на ней нет — металл гладкий. */
 .solid,
 .lik-row,
 .icon-btn.del,
@@ -242,36 +240,12 @@ html { background: #ffffff; }
   color: var(--black);
 }
 
+.solid::after,
+.lik-row::after,
 .chip.cat[aria-pressed="true"]::after,
 .icon-btn.del::after,
 .icon-btn.danger::after,
 .primary-btn.danger::after { content: none; }
-
-.solid::after,
-.lik-row::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  width: auto;
-  padding: 0;
-  border-radius: inherit;
-  background: repeating-conic-gradient(
-    from 2deg at var(--ray-x, calc(100% - 30px)) var(--ray-y, 50%),
-    var(--ray, rgba(255, 255, 255, .6)) 0 .7deg,
-    transparent .7deg 6deg,
-    var(--ray-2, rgba(74, 80, 96, .2)) 6deg 6.4deg,
-    transparent 6.4deg 12deg);
-  -webkit-mask-image: radial-gradient(circle at var(--ray-x, calc(100% - 30px)) var(--ray-y, 50%),
-    transparent 22px, #000 60px, rgba(0, 0, 0, .35) 78%);
-  mask-image: radial-gradient(circle at var(--ray-x, calc(100% - 30px)) var(--ray-y, 50%),
-    transparent 22px, #000 60px, rgba(0, 0, 0, .35) 78%);
-  pointer-events: none;
-}
-
-.solid { --ray-x: 100%; --ray-y: 0%; }
-.solid > *,
-.lik-row > * { position: relative; z-index: 1; }
 
 .solid .tile-label,
 .solid .tile-note,
@@ -531,12 +505,7 @@ table.data tbody tr:has(.rank-1) .badge-admin { color: #c9a8ff; }
 .lik-row.lik-arch { min-height: 62px; }
 .lik-row.lik-arch:hover { filter: brightness(1.03); }
 
-/* на чёрной плашке лучи те же, но едва видны */
-.lik-row.lik-ans {
-  --ray: rgba(255, 255, 255, .13);
-  --ray-2: rgba(255, 255, 255, .06);
-  box-shadow: none;
-}
+.lik-row.lik-ans { box-shadow: none; }
 
 @media (max-width: 560px) {
   .card:has(> .lik-arch) { grid-template-columns: minmax(0, 1fr); }
