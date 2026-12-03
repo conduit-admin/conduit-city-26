@@ -494,20 +494,14 @@ table.data tbody tr:has(.rank-1) .badge-admin { color: #c9a8ff; }
 .lik-row.lik-arch:last-child { border-bottom: 0; }
 .lik-row.lik-arch:hover { filter: none; background: var(--wash); }
 
-/* ── отклик на нажатие: росчерк ───────────────────────────
-   Золотая дуга один раз обегает контур кнопки; сама кнопка неподвижна.
-   Прежнее сжатие снято: оно двигало кнопку целиком. Дугу ставит скрипт
-   отдельным слоем поверх страницы — см. stroke() в app.js.
+/* ── отклик на нажатие ────────────────────────────────────
+   Контур кнопки на миг желтеет и гаснет; сама кнопка неподвижна. Прежнее
+   сжатие снято: оно двигало кнопку целиком. Пробовали и росчерк — золотую
+   дугу, обегающую контур, — он был слишком заметным.
 
-   Дуга — кольцо из конического градиента: маска вырезает середину, остаётся
-   край толщиной в обводку. Угол начала едет через @property, иначе браузер
-   не умеет его плавно менять. */
-@property --stroke-a {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: -90deg;
-}
-
+   Жёлтый контур — отдельный слой поверх страницы, его ставит скрипт: ярлык
+   отбора при нажатии перерисовывается, и анимация на нём самом обрывалась
+   бы. См. stroke() в app.js. */
 .tap.tap,
 .lik-row.tap.tap { animation: none; }
 
@@ -515,21 +509,13 @@ table.data tbody tr:has(.rank-1) .badge-admin { color: #c9a8ff; }
   position: absolute;
   z-index: 50;
   box-sizing: border-box;
-  padding: 2.5px;
+  border: 2px solid var(--gold);
   pointer-events: none;
-  background: conic-gradient(from var(--stroke-a), #e9a81c 0 28%, transparent 28%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: stroke-run .55s cubic-bezier(.4, .1, .3, 1) both;
+  animation: stroke-fade .45s ease-out both;
 }
 
-.stroke-fx.on-dark {
-  background: conic-gradient(from var(--stroke-a), #FDD17A 0 28%, transparent 28%);
-}
-
-@keyframes stroke-run {
-  0%   { --stroke-a: -90deg; opacity: 1; }
-  80%  { opacity: 1; }
-  100% { --stroke-a: 270deg; opacity: 0; }
+@keyframes stroke-fade {
+  0%   { opacity: 0; }
+  22%  { opacity: 1; }
+  100% { opacity: 0; }
 }
