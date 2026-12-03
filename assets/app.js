@@ -2280,6 +2280,8 @@
     fx.style.height = r.height + "px";
     fx.style.borderRadius = cs.borderRadius;
     fx.addEventListener("animationend", function () { fx.remove(); });
+    // вкладка в фоне анимаций не играет, и событие не придёт: убираем по времени
+    setTimeout(function () { fx.remove(); }, 900);
     document.body.appendChild(fx);
   }
 
