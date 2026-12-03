@@ -74,6 +74,21 @@
       "id": "Г15",
       "type": "geometry",
       "sub": "planimetry"
+    },
+    {
+      "id": "Г16",
+      "type": "algebra",
+      "sub": "mnogochleny"
+    },
+    {
+      "id": "Г17",
+      "type": "geometry",
+      "sub": "planimetry"
+    },
+    {
+      "id": "Г18",
+      "type": "comb",
+      "sub": "graphs"
     }
   ],
   "solutions": [
@@ -191,6 +206,21 @@
       "student": "pogorelov-denis",
       "problem": "Г15",
       "bonus": 0
+    },
+    {
+      "student": "budyanskiy-mihail",
+      "problem": "Г16",
+      "bonus": 0
+    },
+    {
+      "student": "budyanskiy-mihail",
+      "problem": "Г18",
+      "bonus": 0
+    },
+    {
+      "student": "korsunov-bogdan",
+      "problem": "Г18",
+      "bonus": 0
     }
   ],
   "penalty": {
@@ -200,7 +230,7 @@
   },
   "pdf": {
     "file": "grobariy.pdf",
-    "size": 169423,
-    "at": "2026-11-11"
+    "size": 175806,
+    "at": "2026-12-03"
   }
 }
