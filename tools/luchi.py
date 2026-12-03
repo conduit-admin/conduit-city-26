@@ -18,7 +18,7 @@ R1 = SIZE / 2
 lines = []
 for i in range(RAYS):
     a = math.radians(3.75 + i * 360 / RAYS)
-    w = 1.3 if i % 2 == 0 else 0.8
+    w = 2.1 if i % 2 == 0 else 1.3
     lines.append(
         f'<line x1="{C + math.cos(a) * R0:.1f}" y1="{C + math.sin(a) * R0:.1f}" '
         f'x2="{C + math.cos(a) * R1:.1f}" y2="{C + math.sin(a) * R1:.1f}" stroke-width="{w}"/>'
