@@ -635,8 +635,37 @@
 
   // ── фильтры ─────────────────────────────────────────────
 
+  // развёрнут ли отбор; null — ещё не решали, решит ширина экрана
+  var filtersOpen = null;
+
   function renderFilters(host) {
     var card = el("div", "card filters");
+
+    /* Отбор сворачивается в одну строку. На телефоне он свёрнут с самого
+       начала: сюда приходят за местом в рейтинге, а два десятка ярлыков тем
+       занимали весь первый экран. Строка говорит, что сейчас отобрано, —
+       свёрнутый отбор не должен прятать то, что он что-то отсекает. */
+    if (filtersOpen === null) {
+      filtersOpen = !(window.matchMedia &&
+        window.matchMedia("(max-width: 560px)").matches);
+    }
+    var nSeries = realSeries().length;
+    var tg = el("button", "filters-toggle");
+    tg.type = "button";
+    tg.setAttribute("aria-expanded", filtersOpen ? "true" : "false");
+    tg.appendChild(el("span", "filters-toggle-title", "Отбор"));
+    tg.appendChild(el("span", "filters-toggle-sum",
+      (state.leaves.size === LEAVES.length ? "все темы"
+        : "тем " + state.leaves.size + " из " + LEAVES.length) +
+      (nSeries ? " · " + (state.series.size === nSeries ? "все серии"
+        : "серий " + state.series.size + " из " + nSeries) : "")));
+    tg.appendChild(el("span", "filters-toggle-chev"));
+    tg.addEventListener("click", function () {
+      filtersOpen = !filtersOpen;
+      render();
+    });
+    card.appendChild(tg);
+    if (!filtersOpen) card.classList.add("collapsed");
 
     // темы
     var r1 = el("div", "filter-row");
@@ -668,6 +697,8 @@
       cat.style.setProperty("--accent", "var(--s" + t.slot + ")");
       cat.style.setProperty("--fill", "var(--f" + t.slot + ")");
       cat.style.setProperty("--lift", "var(--g" + t.slot + ")");
+      // светлая пара краски: значок на чёрной плашке включённого раздела
+      cat.style.setProperty("--accent-on", "var(--l" + t.slot + ")");
       cat.appendChild(Icons.make(t.icon));
       cat.appendChild(document.createTextNode(t.name));
       cat.addEventListener("click", function () {

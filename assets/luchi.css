@@ -1,0 +1,482 @@
+/* Кондуит — «Лучи». Слой поверх style.css: белый лист, чёрная обводка,
+   золото знака только на чёрном, лучи из правого верхнего угла.
+
+   Подключается после style.css и только на сайте: редактор остаётся в прежнем
+   виде, пока этот не принят. Здесь нет раскладки — только материал: цвета,
+   обводка, фон. Всё, что про размеры и поведение, живёт в style.css.
+
+   Три правила, на которых слой держится:
+   — обводится всё, что лежит на листе: 2 пункта чёрным;
+   — золото #FDD17A стоит только на чёрном: вкладки, первая строка рейтинга,
+     плюс в клетке, выбранная серия;
+   — свечения немного и только у золота: указатель вкладки, очки первого
+     места, точка в знаке. */
+
+@font-face {
+  font-family: "Martian Mono";
+  src: url("fonts/martian-mono-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Тема одна, светлая. Набор шагов задан заново целиком и стоит после тёмного
+   набора style.css — поэтому перебивает его при любой настройке системы. */
+:root {
+  color-scheme: only light;
+
+  --gold: #FDD17A;
+  --black: #141118;
+  --plat: #C3C8D1;
+  --font-num: "Martian Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --surface: #ffffff;
+  --plane: #ffffff;
+  --ink: #141118;
+  --ink-2: #3d3846;
+  --ink-muted: #756e80;
+  --grid: #e2e0e5;
+  --axis: #cbc8cf;
+  --border: #141118;
+  --border-strong: #141118;
+  --wash: #f1f0f2;
+  --quiet: #ffffff;
+  --quiet-on: #f1f0f2;
+  --good: #067a3e;
+  --bad: #c22b45;
+
+  --pane: #ffffff;
+  --pane-2: #141118;
+  --pane-edge: transparent;
+  --pane-edge-low: transparent;
+  --sheen: transparent;
+  --pane-blur: none;
+  --glow-1: transparent;
+  --glow-2: transparent;
+  --glow-3: transparent;
+  --paper: transparent;
+
+  --s1: #1f5673;
+  --s2: #b4442c;
+  --s3: #2d6a45;
+  --s4: #97701a;
+  --s5: #8d2f63;
+  --s6: #167a74;
+  --s7: #5b3f8f;
+  --s8: #55606e;
+
+  /* светлые пары тех же красок — значок раздела на чёрной плашке */
+  --l1: #7cc4e2;
+  --l2: #f29a82;
+  --l3: #86cf9f;
+  --l4: #e6bd62;
+  --l5: #e58bbb;
+  --l6: #62d0c7;
+  --l7: #b49cf0;
+  --l8: #b8c4d4;
+
+  --cell-on: #141118;
+  --cell-off: #ffffff;
+  --cell-edge: #d6d3da;
+  --cell-ink: #FDD17A;
+  --meter-off: #e2e0e5;
+
+  --admin: #7a45d1;
+  --leader: #FDD17A;
+  --accent-hi: #141118;
+  --accent-wash: #f1f0f2;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --ink-inv: #FDD17A;
+
+  --shadow-1: 0 0 0 transparent;
+  --shadow-2: 0 0 0 transparent;
+  --bar: #e2e0e5;
+
+  --solid-edge: transparent;
+  --solid-dim: #4d4857;
+  --mark-red: #FDD17A;
+
+  --glass: #ffffff;
+  --glass-on: #f1f0f2;
+  --glass-edge: #cbc8cf;
+  --glass-top: transparent;
+  --glass-sheen: transparent;
+  --btn-near: transparent;
+  --btn-far: transparent;
+}
+
+/* ── фон ──────────────────────────────────────────────────
+   Один закреплённый рисунок в углу окна: не прокручивается и не
+   пересчитывается. Размер привязан к ширине окна, но в пределах: на телефоне
+   лучи не должны сжаться в пучок, на мониторе — разойтись в редкие линии. */
+html {
+  background-color: #ffffff;
+  background-image: url("luchi.svg");
+  background-repeat: no-repeat;
+  background-position: right top;
+  background-size: clamp(860px, 118vw, 1700px) auto;
+  background-attachment: fixed;
+}
+
+/* ── шапка ────────────────────────────────────────────────
+   Красная точка знака стала золотой в чёрном кольце — маленькое солнце, от
+   которого и идут лучи фона. Свечение — одно из трёх на странице. */
+.re-red {
+  fill: var(--gold);
+  stroke: var(--black);
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 5px rgba(253, 209, 122, .95));
+}
+
+/* ── вкладки ──────────────────────────────────────────────
+   Чёрная полоса, выбранная вкладка — золотая надпись и золотая черта под ней,
+   которая переезжает с вкладки на вкладку. Заливки-пилюли больше нет. */
+.tabs {
+  border: 0;
+  background: var(--black);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding: 5px 6px;
+}
+
+.tab { color: #b9b4c2; padding: 9px 16px; }
+.tab:hover { color: #ffffff; }
+.tab:focus-visible { outline: 2px solid var(--gold); }
+.tab[aria-selected="true"] { color: var(--gold); }
+
+.tabs::before {
+  top: auto;
+  bottom: 7px;
+  height: 2px;
+  background: var(--gold);
+  box-shadow: 0 0 9px 1px rgba(253, 209, 122, .75);
+  transform: translateX(var(--thumb-x, 0)) scaleX(.58);
+}
+
+/* ── листы ────────────────────────────────────────────────
+   Панель — белый лист в чёрной обводке, без блика, грани и тени. */
+.card,
+.tile,
+.table-wrap,
+.conduit-split {
+  background-color: #ffffff;
+  background-image: none;
+  border: 2px solid var(--black);
+  box-shadow: none;
+}
+
+/* ── плашки ───────────────────────────────────────────────
+   Платина, как у разделов на остальных сайтах: плотная заливка, косой блик,
+   чёрная надпись. Обводки у плашки нет — она сама предмет. */
+.solid,
+.lik-row,
+.icon-btn.del,
+.icon-btn.danger,
+.primary-btn.danger {
+  border: 0;
+  background-color: var(--plat);
+  background-image:
+    linear-gradient(142deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, 0) 46%);
+  box-shadow: 0 6px 16px -10px rgba(40, 44, 60, .55);
+  color: var(--black);
+}
+
+.solid::after,
+.lik-row::after,
+.chip.cat[aria-pressed="true"]::after { content: none; }
+
+.solid .tile-label,
+.solid .tile-note,
+.lik-row .lik-meta { color: var(--solid-dim); }
+
+/* Ответы зачёта — вторая стопка файлов на той же странице: чёрная с золотом,
+   чтобы отличаться от платиновых вопросов раньше, чем прочитан заголовок. */
+.lik-row.lik-ans {
+  background-color: var(--black);
+  background-image: none;
+  color: var(--gold);
+}
+
+.lik-row.lik-ans .lik-meta { color: #b9b4c2; }
+
+.lik-get,
+.zt-get {
+  color: var(--black);
+  background: #ffffff;
+  border: 2px solid var(--black);
+  box-shadow: none;
+}
+
+.lik-row.lik-ans .lik-get {
+  color: var(--gold);
+  background: transparent;
+  border-color: var(--gold);
+}
+
+.arch-chev::before { border-color: var(--black); }
+
+/* Плитка-достижение: чёрная, число золотом. */
+.tile.hi { background-color: var(--black); }
+.tile.hi .tile-value { color: var(--gold); text-shadow: 0 0 14px rgba(253, 209, 122, .45); }
+.tile.hi .tile-label { color: #b9b4c2; opacity: 1; }
+.tile.hi .tile-note { color: #b9b4c2; }
+
+.tile-value,
+.score,
+.rank,
+.chip.day b,
+.phead-id,
+.grave-val,
+.grave-num,
+.dblock-val,
+.pline-val,
+.subline-val,
+.type-val,
+.chip-count,
+table.data td:not(.name),
+table.conduit tfoot td:not(.pname),
+table.conduit .pcount {
+  font-family: var(--font-num);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.tile-value { font-size: 26px; letter-spacing: -0.06em; }
+.score { font-size: 16px; letter-spacing: -0.05em; }
+table.data td:not(.name) { font-size: 12.5px; }
+table.data td.score { font-size: 16px; }
+
+/* ── объявление ───────────────────────────────────────── */
+.notice-tag { font-weight: 600; }
+
+/* ── отбор ────────────────────────────────────────────────
+   Ярлыки — белые пилюли в чёрной обводке; выключенный — серый край
+   и перечёркнут; выбранная серия и раздел — чёрные. */
+.chip, .mini-btn, .ghost-btn, .icon-btn, .icon-pick, .step-btn {
+  background-color: #ffffff;
+  box-shadow: inset 0 0 0 2px var(--black);
+  color: var(--black);
+}
+
+.chip:hover, .mini-btn:hover, .ghost-btn:hover,
+.icon-btn:hover, .icon-pick:hover, .step-btn:hover { background-color: var(--wash); }
+
+.mini-btn {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1.5px var(--axis);
+  color: var(--ink-2);
+}
+
+.chip.sub,
+.chip.quiet {
+  background-color: #ffffff;
+  box-shadow: inset 0 0 0 2px var(--black);
+  color: var(--black);
+}
+
+.chip[aria-pressed="false"],
+.chip.sub[aria-pressed="false"],
+.chip.quiet[aria-pressed="false"] {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--cell-edge);
+  color: var(--ink-muted);
+}
+
+.chip.pick[aria-pressed="false"]:not(.day) {
+  background-color: #ffffff;
+  box-shadow: inset 0 0 0 1.5px var(--axis);
+}
+
+.chip.pick[aria-pressed="true"]:not(.cat):not(.day) {
+  background-color: var(--black);
+  color: var(--gold);
+}
+
+/* Раздел — чёрная плашка с белым названием; свой цвет остаётся у значка. */
+.chip.cat[aria-pressed="true"] {
+  border: 0;
+  background-color: var(--black);
+  background-image: none;
+  box-shadow: none;
+  color: #ffffff;
+}
+
+.chip.cat[aria-pressed="true"] .ic { color: var(--accent-on, #ffffff); }
+
+/* Часть подразделов включена: белая плашка в чёрной обводке — между
+   перечёркнутой и залитой. */
+.chip.cat.partial[aria-pressed="true"] {
+  background-color: #ffffff;
+  background-image: none;
+  box-shadow: inset 0 0 0 2px var(--black);
+  color: var(--black);
+}
+
+/* Серия в счёте — белая в чёрной обводке, как прочие ярлыки: чёрными с
+   золотом их было два десятка в ряд, и ряд читался гирляндой. Чёрная — только
+   на вкладке «Серии», где выбрана одна. */
+.chip[aria-pressed="true"].day {
+  background: #ffffff;
+  color: var(--black);
+  box-shadow: inset 0 0 0 2px var(--black);
+}
+
+.chip.pick[aria-pressed="true"].day {
+  background: var(--black);
+  color: var(--gold);
+  box-shadow: none;
+}
+
+.chip.day[aria-pressed="false"] { box-shadow: inset 0 0 0 1.5px var(--cell-edge); }
+.chip.day[aria-pressed="false"] b { color: var(--ink-muted); }
+
+/* Свёрнутый отбор: одна строка — слово, что отобрано, галочка. */
+.filters-toggle {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.filters-toggle-title {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.filters-toggle-sum {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.filters-toggle-chev {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: -4px 4px 0;
+  border-right: 2px solid var(--black);
+  border-bottom: 2px solid var(--black);
+  transform: rotate(45deg);
+  transition: transform .16s ease, margin .16s ease;
+}
+
+.filters-toggle[aria-expanded="true"] .filters-toggle-chev {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+
+.filters.collapsed .filter-row { display: none; }
+
+.filters:not(.collapsed) .filters-toggle {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--grid);
+}
+
+/* ── рейтинг ──────────────────────────────────────────────
+   Первое место — чёрная строка с золотом: единственное
+   место в таблице, где золото горит. */
+.table-wrap { overflow: hidden; overflow-x: auto; }
+
+table.data thead th { border-bottom: 2px solid var(--black); }
+
+table.data tbody tr:has(.rank-1) td,
+table.data tbody tr:has(.rank-1):hover td {
+  background: var(--black);
+  color: #ffffff;
+  border-bottom-color: var(--black);
+}
+
+table.data tbody tr:has(.rank-1) .rank-num { color: var(--gold); }
+table.data tbody tr:has(.rank-1) .muted { color: #b9b4c2; }
+
+table.data tbody tr:has(.rank-1) td.score {
+  color: var(--gold);
+  text-shadow: 0 0 12px rgba(253, 209, 122, .6);
+}
+
+.rowbar { background: var(--axis); }
+.rank-1 + td.name .rowbar { background: var(--gold); }
+
+/* Корона на белом — чёрная: золото на белом не ставится. В чёрной строке
+   первого места она золотая сама, через --leader. */
+.badge-leader { background: var(--black); }
+table.data tbody tr:has(.rank-1) .badge-leader { background: var(--gold); }
+table.data tbody tr:has(.rank-1) .badge-admin { color: #c9a8ff; }
+
+/* ── кондуит ──────────────────────────────────────────────
+   Решено — чёрная клетка с золотым плюсом. Пусто — белая с серым краем. */
+.mark { box-shadow: inset 0 0 0 1.5px var(--cell-edge); }
+.mark.on { box-shadow: none; }
+.mark.fine { box-shadow: inset 0 0 0 2px var(--black); }
+.smini { border: 1.5px solid var(--axis); }
+
+/* ── зачёт ────────────────────────────────────────────── */
+.gchip {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 2px var(--black);
+}
+
+.gchip.gx {
+  background: var(--black);
+  color: var(--gold);
+  box-shadow: 0 0 12px rgba(253, 209, 122, .45);
+}
+
+.gchip.gx::after {
+  background: linear-gradient(100deg, transparent,
+    rgba(253, 209, 122, .55) 50%, transparent);
+}
+
+/* Искры у «5++» — золотые: фиолетовый на этом сайте остался только у значка
+   редактора. */
+.spark:nth-of-type(n) { --c: #e9a81c; }
+.spark:nth-of-type(3n) { --c: #141118; }
+
+.tip { color: #ffffff; box-shadow: none; }
+
+.foot { border-top-color: var(--axis); }
+
+/* На вкладке «Серии» серию выбирают, а не исключают: невыбранная — обычный
+   ярлык, не приглушённый. */
+.chip.pick.day[aria-pressed="false"] { box-shadow: inset 0 0 0 1.5px var(--axis); }
+.chip.pick.day[aria-pressed="false"] b { color: var(--black); }
+
+/* Архив — длинный список файлов, а не один листок: здесь строки на общем
+   листе, разделённые волосяной чертой. Дюжина платиновых плашек подряд
+   обесценила бы плашку листка на вкладке «Серии». */
+.lik-row.lik-arch {
+  margin: 0;
+  padding: 12px 2px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--grid);
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.lik-row.lik-arch:last-child { border-bottom: 0; }
+.lik-row.lik-arch:hover { filter: none; background: var(--wash); }
+
+/* Моноширинные цифры шире прежних: на телефоне «111 / 158» в плитке
+   переносилось на вторую строку. */
+@media (max-width: 560px) {
+  .tile-value { font-size: 21px; }
+}
