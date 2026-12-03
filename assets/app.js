@@ -2251,7 +2251,41 @@
       node.classList.remove("tap");
       void node.offsetWidth;      // перезапуск анимации на повторном касании
       node.classList.add("tap");
+      stroke(node);
     }, { passive: true });
+  }
+
+  /* Росчерк: золотая дуга один раз обегает контур кнопки. Сама кнопка не
+     двигается и не меняется — отзывается только её край.
+
+     Дуга — отдельный элемент поверх страницы, а не часть кнопки. Ярлык отбора
+     при нажатии перерисовывается вместе со всем экраном, и анимация на самом
+     ярлыке обрывалась бы на первой же сотне миллисекунд; слою поверх страницы
+     перерисовка не мешает, а ярлыки при ней с места не сходят.
+
+     У строки рейтинга, вкладок, свёрнутого отбора и знака отклик свой, дуги
+     у них нет. */
+  var NO_STROKE = "tr, .tab, .filters-toggle, .owner-mark";
+
+  function stroke(node) {
+    if (node.matches(NO_STROKE) || reduced()) return;
+    var r = node.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var cs = getComputedStyle(node);
+    var fx = document.createElement("i");
+    fx.className = "stroke-fx";
+    // на тёмной кнопке золото светлое, как у знака; на белой — темнее, иначе не видно
+    var rgb = (cs.backgroundColor.match(/[\d.]+/g) || []).map(Number);
+    var dark = rgb.length >= 3 && (rgb.length < 4 || rgb[3] > 0.5) &&
+      rgb[0] * 0.3 + rgb[1] * 0.59 + rgb[2] * 0.11 < 110;
+    if (dark) fx.classList.add("on-dark");
+    fx.style.left = (r.left + window.scrollX) + "px";
+    fx.style.top = (r.top + window.scrollY) + "px";
+    fx.style.width = r.width + "px";
+    fx.style.height = r.height + "px";
+    fx.style.borderRadius = cs.borderRadius;
+    fx.addEventListener("animationend", function () { fx.remove(); });
+    document.body.appendChild(fx);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
