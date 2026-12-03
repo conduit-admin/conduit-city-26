@@ -28,6 +28,33 @@
       </svg>
     </div>
     <div class="spacer"></div>
+    <!-- Знак владельца — тот же, что на остальных его сайтах; эталон
+         manim/channel/logo.svg в хранилище. Кнопка, а не ссылка: вести ей
+         некуда, нажатие только вспыхивает лучами. Под знаком — лучи фона:
+         они сходятся ровно в его центре, поэтому привязаны к нему, а не к окну. -->
+    <span class="owner">
+      <span class="owner-rays" aria-hidden="true"></span>
+      <button class="owner-mark" type="button" aria-label="Лучезарность">
+        <svg class="owner-logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <circle cx="50" cy="50" r="50" fill="#000"/>
+          <g class="owner-logo-rays" stroke="#FDD17A" stroke-width="2.6">
+            <line x1="50.0" y1="57.0" x2="50.0" y2="90.0"/>
+            <line x1="56.1" y1="53.5" x2="84.6" y2="70.0"/>
+            <line x1="57.0" y1="50.0" x2="80.0" y2="50.0"/>
+            <line x1="56.1" y1="46.5" x2="84.6" y2="30.0"/>
+            <line x1="53.5" y1="43.9" x2="65.0" y2="24.0"/>
+            <line x1="50.0" y1="43.0" x2="50.0" y2="10.0"/>
+            <line x1="46.5" y1="43.9" x2="35.0" y2="24.0"/>
+            <line x1="43.9" y1="46.5" x2="15.4" y2="30.0"/>
+            <line x1="43.0" y1="50.0" x2="20.0" y2="50.0"/>
+            <line x1="43.9" y1="53.5" x2="15.4" y2="70.0"/>
+          </g>
+          <polygon points="50.0,50.0 61.5,76.3 73.0,89.8 67.0,73.1" fill="#fff"/>
+          <polygon points="50.0,50.0 33.0,73.1 27.0,89.8 38.5,76.3" fill="#fff"/>
+          <circle cx="50" cy="50" r="4.5" fill="#fff"/>
+        </svg>
+      </button>
+    </span>
   </header>
 
   <nav class="tabs">

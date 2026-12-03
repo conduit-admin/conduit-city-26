@@ -1,43 +1,38 @@
-"""Фон сайта: лучи из правого верхнего угла. Пишет assets/luchi.svg.
+"""Фон сайта: лучи из знака владельца. Пишет assets/luchi.svg.
 
-Лучи сходятся в точку чуть за углом листа: у источника золотые, дальше
-платиновые и к краю гаснут. Толстый и тонкий чередуются, как на обоях,
-с которых рисунок взят. Запуск: python tools/luchi.py
+Серые платиновые линии — того же цвета, что муар на остальных сайтах.
+Расходятся во все стороны из центра рисунка; у самого знака проступают
+постепенно, иначе там узел из полусотни линий, к краю гаснут; толстый
+и тонкий чередуются. Центр рисунка страница ставит в центр знака.
+Запуск: python tools/luchi.py
 """
 import math
 import pathlib
 
-SIZE = 1600
-OX, OY = SIZE + 24, -24          # точка схода — за углом, сам узел не виден
-RAYS = 25
-LENGTH = 1900
+SIZE = 4400
+C = SIZE / 2
+RAYS = 48
+R0 = 30            # под знаком линий нет: он их всё равно закрывает
+R1 = SIZE / 2
 
 lines = []
 for i in range(RAYS):
-    a = math.radians(-4 + i * 98 / (RAYS - 1))      # от «влево» до «вниз»
-    x2 = OX - math.cos(a) * LENGTH
-    y2 = OY + math.sin(a) * LENGTH
-    w = 1.7 if i % 2 == 0 else 0.9
+    a = math.radians(3.75 + i * 360 / RAYS)
+    w = 1.3 if i % 2 == 0 else 0.8
     lines.append(
-        f'<line x1="{OX}" y1="{OY}" x2="{x2:.1f}" y2="{y2:.1f}" stroke-width="{w}"/>'
+        f'<line x1="{C + math.cos(a) * R0:.1f}" y1="{C + math.sin(a) * R0:.1f}" '
+        f'x2="{C + math.cos(a) * R1:.1f}" y2="{C + math.sin(a) * R1:.1f}" stroke-width="{w}"/>'
     )
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SIZE} {SIZE}" width="{SIZE}" height="{SIZE}">
 <defs>
-<radialGradient id="ray" gradientUnits="userSpaceOnUse" cx="{OX}" cy="{OY}" r="1500">
-<stop offset="0" stop-color="#EDAE23"/>
-<stop offset=".16" stop-color="#F6C552"/>
-<stop offset=".34" stop-color="#E3D3AE"/>
-<stop offset=".55" stop-color="#D5D8DE"/>
+<radialGradient id="ray" gradientUnits="userSpaceOnUse" cx="{C}" cy="{C}" r="{R1}">
+<stop offset=".016" stop-color="#D5D8DE" stop-opacity="0"/>
+<stop offset=".085" stop-color="#D5D8DE"/>
+<stop offset=".7" stop-color="#D5D8DE" stop-opacity=".7"/>
 <stop offset="1" stop-color="#D5D8DE" stop-opacity="0"/>
 </radialGradient>
-<radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="{OX}" cy="{OY}" r="560">
-<stop offset="0" stop-color="#FDD17A" stop-opacity=".62"/>
-<stop offset=".45" stop-color="#FDD17A" stop-opacity=".2"/>
-<stop offset="1" stop-color="#FDD17A" stop-opacity="0"/>
-</radialGradient>
 </defs>
-<rect width="{SIZE}" height="{SIZE}" fill="url(#halo)"/>
 <g stroke="url(#ray)" fill="none">
 {chr(10).join(lines)}
 </g>

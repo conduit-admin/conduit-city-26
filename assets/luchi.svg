@@ -1,44 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600" width="1600" height="1600">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4400 4400" width="4400" height="4400">
 <defs>
-<radialGradient id="ray" gradientUnits="userSpaceOnUse" cx="1624" cy="-24" r="1500">
-<stop offset="0" stop-color="#EDAE23"/>
-<stop offset=".16" stop-color="#F6C552"/>
-<stop offset=".34" stop-color="#E3D3AE"/>
-<stop offset=".55" stop-color="#D5D8DE"/>
+<radialGradient id="ray" gradientUnits="userSpaceOnUse" cx="2200.0" cy="2200.0" r="2200.0">
+<stop offset=".016" stop-color="#D5D8DE" stop-opacity="0"/>
+<stop offset=".085" stop-color="#D5D8DE"/>
+<stop offset=".7" stop-color="#D5D8DE" stop-opacity=".7"/>
 <stop offset="1" stop-color="#D5D8DE" stop-opacity="0"/>
 </radialGradient>
-<radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="1624" cy="-24" r="560">
-<stop offset="0" stop-color="#FDD17A" stop-opacity=".62"/>
-<stop offset=".45" stop-color="#FDD17A" stop-opacity=".2"/>
-<stop offset="1" stop-color="#FDD17A" stop-opacity="0"/>
-</radialGradient>
 </defs>
-<rect width="1600" height="1600" fill="url(#halo)"/>
 <g stroke="url(#ray)" fill="none">
-<line x1="1624" y1="-24" x2="-271.4" y2="-156.5" stroke-width="1.7"/>
-<line x1="1624" y1="-24" x2="-276.0" y2="-21.2" stroke-width="0.9"/>
-<line x1="1624" y1="-24" x2="-271.0" y2="114.1" stroke-width="1.7"/>
-<line x1="1624" y1="-24" x2="-256.3" y2="248.6" stroke-width="0.9"/>
-<line x1="1624" y1="-24" x2="-232.2" y2="381.8" stroke-width="1.7"/>
-<line x1="1624" y1="-24" x2="-198.5" y2="513.0" stroke-width="0.9"/>
-<line x1="1624" y1="-24" x2="-155.7" y2="641.4" stroke-width="1.7"/>
-<line x1="1624" y1="-24" x2="-103.8" y2="766.4" stroke-width="0.9"/>
-<line x1="1624" y1="-24" x2="-43.1" y2="887.5" stroke-width="1.7"/>
-<line x1="1624" y1="-24" x2="26.0" y2="1003.9" stroke-width="0.9"/>
-<line x1="1624" y1="-24" x2="103.3" y2="1115.0" stroke-width="1.7"/>
-<line x1="1624" y1="-24" x2="188.2" y2="1220.4" stroke-width="0.9"/>
-<line x1="1624" y1="-24" x2="280.5" y2="1319.5" stroke-width="1.7"/>
-<line x1="1624" y1="-24" x2="379.6" y2="1411.8" stroke-width="0.9"/>
-<line x1="1624" y1="-24" x2="485.0" y2="1496.7" stroke-width="1.7"/>
-<line x1="1624" y1="-24" x2="596.1" y2="1574.0" stroke-width="0.9"/>
-<line x1="1624" y1="-24" x2="712.5" y2="1643.1" stroke-width="1.7"/>
-<line x1="1624" y1="-24" x2="833.6" y2="1703.8" stroke-width="0.9"/>
-<line x1="1624" y1="-24" x2="958.6" y2="1755.7" stroke-width="1.7"/>
-<line x1="1624" y1="-24" x2="1087.0" y2="1798.5" stroke-width="0.9"/>
-<line x1="1624" y1="-24" x2="1218.2" y2="1832.2" stroke-width="1.7"/>
-<line x1="1624" y1="-24" x2="1351.4" y2="1856.3" stroke-width="0.9"/>
-<line x1="1624" y1="-24" x2="1485.9" y2="1871.0" stroke-width="1.7"/>
-<line x1="1624" y1="-24" x2="1621.2" y2="1876.0" stroke-width="0.9"/>
-<line x1="1624" y1="-24" x2="1756.5" y2="1871.4" stroke-width="1.7"/>
+<line x1="2229.9" y1="2202.0" x2="4395.3" y2="2343.9" stroke-width="1.3"/>
+<line x1="2229.4" y1="2205.9" x2="4357.7" y2="2629.2" stroke-width="0.8"/>
+<line x1="2228.4" y1="2209.6" x2="4283.2" y2="2907.2" stroke-width="1.3"/>
+<line x1="2226.9" y1="2213.3" x2="4173.1" y2="3173.0" stroke-width="0.8"/>
+<line x1="2224.9" y1="2216.7" x2="4029.2" y2="3422.3" stroke-width="1.3"/>
+<line x1="2222.6" y1="2219.8" x2="3854.0" y2="3650.6" stroke-width="0.8"/>
+<line x1="2219.8" y1="2222.6" x2="3650.6" y2="3854.0" stroke-width="1.3"/>
+<line x1="2216.7" y1="2224.9" x2="3422.3" y2="4029.2" stroke-width="0.8"/>
+<line x1="2213.3" y1="2226.9" x2="3173.0" y2="4173.1" stroke-width="1.3"/>
+<line x1="2209.6" y1="2228.4" x2="2907.2" y2="4283.2" stroke-width="0.8"/>
+<line x1="2205.9" y1="2229.4" x2="2629.2" y2="4357.7" stroke-width="1.3"/>
+<line x1="2202.0" y1="2229.9" x2="2343.9" y2="4395.3" stroke-width="0.8"/>
+<line x1="2198.0" y1="2229.9" x2="2056.1" y2="4395.3" stroke-width="1.3"/>
+<line x1="2194.1" y1="2229.4" x2="1770.8" y2="4357.7" stroke-width="0.8"/>
+<line x1="2190.4" y1="2228.4" x2="1492.8" y2="4283.2" stroke-width="1.3"/>
+<line x1="2186.7" y1="2226.9" x2="1227.0" y2="4173.1" stroke-width="0.8"/>
+<line x1="2183.3" y1="2224.9" x2="977.7" y2="4029.2" stroke-width="1.3"/>
+<line x1="2180.2" y1="2222.6" x2="749.4" y2="3854.0" stroke-width="0.8"/>
+<line x1="2177.4" y1="2219.8" x2="546.0" y2="3650.6" stroke-width="1.3"/>
+<line x1="2175.1" y1="2216.7" x2="370.8" y2="3422.3" stroke-width="0.8"/>
+<line x1="2173.1" y1="2213.3" x2="226.9" y2="3173.0" stroke-width="1.3"/>
+<line x1="2171.6" y1="2209.6" x2="116.8" y2="2907.2" stroke-width="0.8"/>
+<line x1="2170.6" y1="2205.9" x2="42.3" y2="2629.2" stroke-width="1.3"/>
+<line x1="2170.1" y1="2202.0" x2="4.7" y2="2343.9" stroke-width="0.8"/>
+<line x1="2170.1" y1="2198.0" x2="4.7" y2="2056.1" stroke-width="1.3"/>
+<line x1="2170.6" y1="2194.1" x2="42.3" y2="1770.8" stroke-width="0.8"/>
+<line x1="2171.6" y1="2190.4" x2="116.8" y2="1492.8" stroke-width="1.3"/>
+<line x1="2173.1" y1="2186.7" x2="226.9" y2="1227.0" stroke-width="0.8"/>
+<line x1="2175.1" y1="2183.3" x2="370.8" y2="977.7" stroke-width="1.3"/>
+<line x1="2177.4" y1="2180.2" x2="546.0" y2="749.4" stroke-width="0.8"/>
+<line x1="2180.2" y1="2177.4" x2="749.4" y2="546.0" stroke-width="1.3"/>
+<line x1="2183.3" y1="2175.1" x2="977.7" y2="370.8" stroke-width="0.8"/>
+<line x1="2186.7" y1="2173.1" x2="1227.0" y2="226.9" stroke-width="1.3"/>
+<line x1="2190.4" y1="2171.6" x2="1492.8" y2="116.8" stroke-width="0.8"/>
+<line x1="2194.1" y1="2170.6" x2="1770.8" y2="42.3" stroke-width="1.3"/>
+<line x1="2198.0" y1="2170.1" x2="2056.1" y2="4.7" stroke-width="0.8"/>
+<line x1="2202.0" y1="2170.1" x2="2343.9" y2="4.7" stroke-width="1.3"/>
+<line x1="2205.9" y1="2170.6" x2="2629.2" y2="42.3" stroke-width="0.8"/>
+<line x1="2209.6" y1="2171.6" x2="2907.2" y2="116.8" stroke-width="1.3"/>
+<line x1="2213.3" y1="2173.1" x2="3173.0" y2="226.9" stroke-width="0.8"/>
+<line x1="2216.7" y1="2175.1" x2="3422.3" y2="370.8" stroke-width="1.3"/>
+<line x1="2219.8" y1="2177.4" x2="3650.6" y2="546.0" stroke-width="0.8"/>
+<line x1="2222.6" y1="2180.2" x2="3854.0" y2="749.4" stroke-width="1.3"/>
+<line x1="2224.9" y1="2183.3" x2="4029.2" y2="977.7" stroke-width="0.8"/>
+<line x1="2226.9" y1="2186.7" x2="4173.1" y2="1227.0" stroke-width="1.3"/>
+<line x1="2228.4" y1="2190.4" x2="4283.2" y2="1492.8" stroke-width="0.8"/>
+<line x1="2229.4" y1="2194.1" x2="4357.7" y2="1770.8" stroke-width="1.3"/>
+<line x1="2229.9" y1="2198.0" x2="4395.3" y2="2056.1" stroke-width="0.8"/>
 </g>
 </svg>

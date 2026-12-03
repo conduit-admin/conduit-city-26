@@ -1,5 +1,5 @@
 /* Кондуит — «Лучи». Слой поверх style.css: белый лист, чёрная обводка,
-   золото знака только на чёрном, лучи из правого верхнего угла.
+   золото знака только на чёрном, серые лучи из знака владельца.
 
    Подключается после style.css и только на сайте: редактор остаётся в прежнем
    виде, пока этот не принят. Здесь нет раскладки — только материал: цвета,
@@ -108,21 +108,89 @@
 }
 
 /* ── фон ──────────────────────────────────────────────────
-   Один закреплённый рисунок в углу окна: не прокручивается и не
-   пересчитывается. Размер привязан к ширине окна, но в пределах: на телефоне
-   лучи не должны сжаться в пучок, на мониторе — разойтись в редкие линии. */
-html {
-  background-color: #ffffff;
-  background-image: url("luchi.svg");
-  background-repeat: no-repeat;
-  background-position: right top;
-  background-size: clamp(860px, 118vw, 1700px) auto;
-  background-attachment: fixed;
+   Лучи — то же, что муар на остальных сайтах: тонкие серые платиновые линии
+   по белому. Сходятся в центре знака владельца, поэтому рисунок привязан
+   к знаку и прокручивается вместе со страницей, а не закреплён в окне.
+
+   Рисунок огромный, 4400 пунктов, и торчал бы за край страницы во все
+   стороны. Обрезает его тело страницы: оно шириной с окно и высотой
+   с содержимое. Обрезка — overflow: clip: в отличие от hidden она не делает
+   из блока прокручиваемую область, и липкая полоса вкладок остаётся липкой.
+   У html при этом overflow задан явно: пока он visible, браузер переносит
+   overflow тела на окно, и обрезка превращается в прокрутку вбок. Где clip
+   не поддержан, лучей просто нет. */
+html { background: #ffffff; }
+
+.owner { position: relative; flex: none; line-height: 0; }
+.owner-rays { display: none; }
+
+@supports (overflow: clip) {
+  html { overflow: auto; }
+  body { overflow: clip; }
+
+  .owner-rays {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+    width: 4400px;
+    height: 4400px;
+    margin: -2200px 0 0 -2200px;
+    background: url("luchi.svg") center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+}
+
+/* Знак: 64 пункта, жёлтое кольцо цвета его лучей — как на остальных сайтах.
+   Нажатие вспыхивает лучами внутри знака. */
+.owner-mark {
+  appearance: none;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.owner-mark:focus-visible { outline: 2px solid var(--black); outline-offset: 5px; }
+
+.owner-logo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.5px var(--gold);
+}
+
+.owner-logo-rays { transform-origin: 50px 50px; }
+
+/* общий отклик кнопок — сжатие — знаку не нужен: у него свой */
+.owner-mark.tap.tap { animation: none; }
+.owner-mark.tap.tap .owner-logo-rays { animation: owner-rays .7s cubic-bezier(.2, .8, .3, 1); }
+.owner-mark.tap.tap .owner-logo { animation: owner-ring .7s cubic-bezier(.2, .8, .3, 1); }
+
+@keyframes owner-rays {
+  0%   { transform: scale(1);   stroke: #FDD17A; stroke-width: 2.6; }
+  30%  { transform: scale(1.2); stroke: #FFF2C6; stroke-width: 3.9; }
+  100% { transform: scale(1);   stroke: #FDD17A; stroke-width: 2.6; }
+}
+
+@keyframes owner-ring {
+  0%   { box-shadow: 0 0 0 2.5px var(--gold); }
+  30%  { box-shadow: 0 0 0 4px var(--gold); }
+  100% { box-shadow: 0 0 0 2.5px var(--gold); }
+}
+
+@media (max-width: 560px) {
+  .owner-logo { width: 52px; height: 52px; }
 }
 
 /* ── шапка ────────────────────────────────────────────────
-   Красная точка знака стала золотой в чёрном кольце — маленькое солнце, от
-   которого и идут лучи фона. Свечение — одно из трёх на странице. */
+   Красная точка в «:re» стала золотой в чёрном кольце — тем же золотом, что
+   лучи знака владельца справа. Свечение — одно из трёх на странице. */
 .re-red {
   fill: var(--gold);
   stroke: var(--black);
