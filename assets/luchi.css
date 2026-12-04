@@ -1121,3 +1121,10 @@ table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--black
 @media (prefers-reduced-motion: reduce) {
   .brand-mc.press .mc-face { animation: none; }
 }
+
+/* ── имя и числа плиток в карточке ученика ────────────────
+   Были набраны жирнее и плотнее всего остального на странице (вес 700 и 640,
+   буквы сжаты на 3,5 %) и выбивались. Теперь вес как у очков в рейтинге,
+   сжатие почти снято. */
+.section-head.big .section-title { font-weight: 620; letter-spacing: -.012em; }
+.tile-value { font-weight: 600; letter-spacing: -.01em; }
