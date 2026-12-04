@@ -551,27 +551,6 @@ table.data tbody tr:has(.rank-1) .badge-admin { color: #c9a8ff; }
 
 .lik-row.lik-ans .arch-chev::before { border-color: var(--gold); }
 
-/* ── шапка: подпись при знаке ─────────────────────────────
-   «МЦ» одно ничего не говорит тому, кто пришёл по ссылке: рядом, за чёрной
-   чертой, — что это и какой год. */
-.brand-box { display: flex; align-items: center; gap: 16px; }
-.brand-mc { margin-right: 0; }
-
-.brand-cap {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 3px 0 3px 16px;
-  border-left: 2px solid var(--black);
-  font-size: 16px;
-  font-weight: 560;
-  line-height: 1.15;
-  letter-spacing: 0;
-  color: var(--black);
-}
-
-.brand-cap small { font-size: 13.5px; font-weight: 400; color: var(--ink-muted); }
-
 /* ── вкладки: короткая пилюля, а не полоса ────────────────
    Три вкладки не заполняют полосу во всю ширину. На широком экране пилюля
    по размеру вкладок поднята в строку шапки, к знаку: шапка 104 px, пилюля
@@ -586,9 +565,6 @@ table.data tbody tr:has(.rank-1) .badge-admin { color: #c9a8ff; }
 
 @media (max-width: 720px) {
   .tab { flex: 1 1 0; padding-left: 6px; padding-right: 6px; text-align: center; }
-  .brand-box { gap: 11px; }
-  .brand-cap { padding-left: 11px; font-size: 13.5px; }
-  .brand-cap small { font-size: 12px; }
 }
 
 /* ── карточка ученика: график по сериям ─────────────────── */
