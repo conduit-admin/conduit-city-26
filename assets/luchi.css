@@ -219,7 +219,7 @@ html { background: #ffffff; }
    орнамент один на всю страницу. Таблица кондуита остаётся глухой: под
    мелкими клетками линии мешали бы читать. */
 .card,
-.tile:not(.hi):not(.solid),
+.tile:not(.solid),
 .table-wrap { background-color: rgba(255, 255, 255, .66); }
 
 /* ── плашки ───────────────────────────────────────────────
@@ -268,22 +268,11 @@ html { background: #ffffff; }
 .chip.cat[aria-pressed="true"]::after,
 .icon-btn.del::after,
 .icon-btn.danger::after,
-.primary-btn.danger::after,
-.lik-row.lik-ans::after { content: none; }
+.primary-btn.danger::after { content: none; }
 
 .solid .tile-label,
 .solid .tile-note,
 .lik-row .lik-meta { color: var(--solid-dim); }
-
-/* Ответы зачёта — вторая стопка файлов на той же странице: чёрная с золотом,
-   чтобы отличаться от платиновых вопросов раньше, чем прочитан заголовок. */
-.lik-row.lik-ans {
-  background-color: var(--black);
-  background-image: none;
-  color: var(--gold);
-}
-
-.lik-row.lik-ans .lik-meta { color: #b9b4c2; }
 
 .lik-get,
 .zt-get {
@@ -293,19 +282,13 @@ html { background: #ffffff; }
   box-shadow: none;
 }
 
-.lik-row.lik-ans .lik-get {
-  color: var(--gold);
-  background: transparent;
-  border-color: var(--gold);
-}
-
 .arch-chev::before { border-color: var(--black); }
 
-/* Плитка-достижение: чёрная, число золотом. */
-.tile.hi { background-color: var(--black); }
-.tile.hi .tile-value { color: var(--gold); }
-.tile.hi .tile-label { color: #b9b4c2; opacity: 1; }
-.tile.hi .tile-note { color: #b9b4c2; }
+/* Плитка-достижение — такой же белый лист, как соседние: чёрной заливки
+   в карточке нет. */
+.tile.hi .tile-value { color: var(--black); }
+.tile.hi .tile-label,
+.tile.hi .tile-note { color: var(--ink-muted); opacity: 1; }
 
 /* ── объявление ───────────────────────────────────────── */
 .notice-tag { font-weight: 600; }
@@ -442,10 +425,13 @@ html { background: #ffffff; }
 
 .filters.collapsed .filter-row { display: none; }
 
-.filters:not(.collapsed) .filters-toggle {
-  margin-bottom: 12px;
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--black);
+/* Раскрытие строке-кнопке ничего не добавляет — ни отступа, ни черты:
+   надпись «Фильтр» не должна сдвинуться ни на пиксель. Черта и отступ
+   принадлежат первой строке списка под ней. */
+.filters-toggle + .filter-row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 2px solid var(--black);
 }
 
 /* ── рейтинг ──────────────────────────────────────────────
@@ -460,26 +446,13 @@ table.data thead th { border-bottom: 2px solid var(--black); }
    и разной длины, так что с лучами в сетку не складывается. */
 .table-wrap table.data tbody td { border-bottom: 0; }
 
-table.data tbody tr:has(.rank-1) td,
-table.data tbody tr:has(.rank-1):hover td {
-  background: var(--black);
-  color: #ffffff;
-  border-bottom-color: var(--black);
-}
-
-table.data tbody tr:has(.rank-1) .rank-num { color: var(--gold); }
-table.data tbody tr:has(.rank-1) .muted { color: #b9b4c2; }
-
-table.data tbody tr:has(.rank-1) td.score { color: var(--gold); }
-
 .rowbar { background: var(--axis); }
-.rank-1 + td.name .rowbar { background: var(--gold); }
+.rank-1 + td.name .rowbar { background: var(--black); }
 
-/* Корона на белом — чёрная: золото на белом не ставится. В чёрной строке
-   первого места она золотая сама, через --leader. */
+/* Первое место заливкой не выделено: чёрная строка спорила со всей
+   страницей. Его отличают чёрная полоса под именем и корона — чёрная,
+   потому что золото на белом не ставится. */
 .badge-leader { background: var(--black); }
-table.data tbody tr:has(.rank-1) .badge-leader { background: var(--gold); }
-table.data tbody tr:has(.rank-1) .badge-admin { color: #c9a8ff; }
 
 /* ── кондуит ──────────────────────────────────────────────
    Решено — чёрная клетка с золотым плюсом. Пусто — белая с серым краем. */
@@ -534,7 +507,6 @@ table.data tbody tr:has(.rank-1) .badge-admin { color: #c9a8ff; }
 .lik-row.lik-arch { min-height: 62px; }
 .lik-row.lik-arch:hover { filter: brightness(1.03); }
 
-.lik-row.lik-ans { border-color: transparent; box-shadow: none; }
 
 @media (max-width: 560px) {
   .card:has(> .lik-arch) { grid-template-columns: minmax(0, 1fr); }
@@ -566,7 +538,6 @@ table.data tbody tr:has(.rank-1) .badge-admin { color: #c9a8ff; }
   100% { opacity: 0; }
 }
 
-.lik-row.lik-ans .arch-chev::before { border-color: var(--gold); }
 
 /* ── вкладки: короткая пилюля, а не полоса ────────────────
    Три вкладки не заполняют полосу во всю ширину. На широком экране пилюля
@@ -763,3 +734,9 @@ table.data tfoot td { border-top: 2px solid var(--black); }
   --font-display: "JB Digits", "Golos Text", "Segoe UI Variable Display",
     system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+
+/* ── меньше чёрного ───────────────────────────────────────
+   Чёрная заливка осталась только в шапке и в мелких отметках. Номер
+   первого места и рамка плитки-достижения — чёрные, как у соседей. */
+.rank-1 .rank-num { color: var(--black); }
+.tile.hi { border-color: var(--black); }
