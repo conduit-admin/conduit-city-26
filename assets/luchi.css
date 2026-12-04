@@ -447,11 +447,10 @@ table.data thead th { border-bottom: 2px solid var(--black); }
 .table-wrap table.data tbody td { border-bottom: 0; }
 
 .rowbar { background: var(--axis); }
-.rank-1 + td.name .rowbar { background: var(--axis); }
 
-/* Первое место заливкой не выделено: чёрная строка спорила со всей
-   страницей. Его отличает корона — чёрная, потому что золото на белом
-   не ставится. */
+/* Корона к месту в рейтинге не привязана: она стоит у одного человека,
+   где бы он ни был в таблице (isHonoured в app.js). Чёрная, потому что
+   золото на белом не ставится. Первое место выделено отдельно — строкой. */
 .badge-leader { background: var(--black); }
 
 /* ── кондуит ──────────────────────────────────────────────
@@ -943,10 +942,10 @@ table.data tbody tr:has(.rank-1) .muted { color: var(--solid-dim); }
 
 /* ── значки у имён ────────────────────────────────────────
    Оба значка — чёрные силуэты по маске; рисунок задан переменной, чтобы
-   менять его в одном месте. Лидер — корона, владелец сайта — лучи, малый
-   знак «Лучезарности». */
+   менять его в одном месте. Корона — личный знак, не знак первого места;
+   у владельца сайта — лучи, малый знак «Лучезарности». */
 :root {
-  --leader-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d='M2 7l5 4.500L12 3l5 8.500L22 7l-2 11H4zM4 19.500h16V22H4z'/%3E%3C/svg%3E");
+  --crown-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d='M2 7l5 4.500L12 3l5 8.500L22 7l-2 11H4zM4 19.500h16V22H4z'/%3E%3C/svg%3E");
   --owner-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d='M12.00 8.50L12.00 1.50M14.47 9.53L19.42 4.58M15.50 12.00L22.50 12.00M14.47 14.47L19.42 19.42M12.00 15.50L12.00 22.50M9.53 14.47L4.58 19.42M8.50 12.00L1.50 12.00M9.53 9.53L4.58 4.58' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
@@ -958,8 +957,8 @@ table.data tbody tr:has(.rank-1) .muted { color: var(--solid-dim); }
   height: 13px;
   clip-path: none;
   background: var(--black);
-  -webkit-mask: var(--leader-icon) center / contain no-repeat;
-  mask: var(--leader-icon) center / contain no-repeat;
+  -webkit-mask: var(--crown-icon) center / contain no-repeat;
+  mask: var(--crown-icon) center / contain no-repeat;
 }
 
 .badge-admin {
