@@ -971,9 +971,11 @@ table.data tbody tr:has(.rank-1) .muted { color: var(--solid-dim); }
 
 /* ── архив: орнамент листа ────────────────────────────────
    Заголовков у листов нет. Что за лист, говорит большой полупрозрачный
-   рисунок в правом нижнем углу, обрезанный краем: ель — лагерь на природе,
-   разведённый мост со шпилем Петропавловки — кружок в городе. Это тот же
-   приём, что лучи на фоне: серый орнамент под текстом, а не значок. */
+   рисунок, который торчит из правого нижнего угла и обрезан краями: ель —
+   лагерь на природе, Казанский собор — кружок в городе. Это тот же
+   приём, что лучи на фоне: серый орнамент под текстом, а не значок.
+   Кнопки скачивания в этих листах без заливки, чтобы не вырезать в рисунке
+   белые круги. */
 .arch-list {
   position: relative;
   overflow: hidden;
@@ -984,30 +986,47 @@ table.data tbody tr:has(.rank-1) .muted { color: var(--solid-dim); }
   content: "";
   position: absolute;
   z-index: -1;
-  right: 0;
-  bottom: 0;
   opacity: .09;
-  background: right bottom / contain no-repeat;
+  background: left top / 100% auto no-repeat;
   pointer-events: none;
 }
 
 .arch-list-camp::after {
-  right: 34px;
-  bottom: -70px;
-  width: 190px;
-  height: 300px;
+  right: -84px;
+  bottom: -96px;
+  width: 200px;
+  height: 316px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 316%22%3E%3Cpath fill='%2523141118' d='M100 0L138 58H120L160 118H136L182 184H154L200 256H0L46 184H18L64 118H40L80 58H62Z'/%3E%3Cpath fill='%2523141118' d='M88 256h24v60H88z'/%3E%3C/svg%3E");
 }
 
 .arch-list-city::after {
-  right: 58px;
-  bottom: -4px;
-  width: 360px;
-  height: 180px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 200%22%3E%3Cpath fill='%2523141118' d='M0 140H150V152H0ZM36 152h12v48H36ZM128 140h30v60h-30ZM148 140L188 48l8 4-36 94ZM252 140L212 48l-8 4 36 94ZM250 140H400V152H250ZM242 140h30v60h-30ZM352 152h12v48h-12ZM312 140V102h28v38ZM318 102V84h16v18ZM322 84L326 10l4 74ZM325 2h2v10h-2ZM322 5h8v2h-8ZM0 196h400v4H0Z'/%3E%3C/svg%3E");
+  right: -214px;
+  bottom: -34px;
+  width: 480px;
+  height: 264px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 220%22%3E%3Cpath fill='%2523141118' d='M198 0h4v16h-4ZM192 5h16v4h-16ZM194 16h12v16h-12ZM160 82A40 52 0 0 1 240 82ZM156 82h88v6h-88ZM164 88h6v26h-6ZM173 88h6v26h-6ZM182 88h6v26h-6ZM192 88h6v26h-6ZM201 88h6v26h-6ZM211 88h6v26h-6ZM220 88h6v26h-6ZM229 88h6v26h-6ZM158 114h84v6h-84ZM136 136L200 116L264 136ZM136 136h128v8H136ZM140.0 144h9v66h-9ZM162.2 144h9v66h-9ZM184.4 144h9v66h-9ZM206.6 144h9v66h-9ZM228.8 144h9v66h-9ZM251.0 144h9v66h-9ZM0 150h130v8h-130ZM0 142h130v4h-130ZM4.0 158h7v52h-7ZM18.4 158h7v52h-7ZM32.8 158h7v52h-7ZM47.2 158h7v52h-7ZM61.6 158h7v52h-7ZM76.0 158h7v52h-7ZM90.4 158h7v52h-7ZM104.8 158h7v52h-7ZM119.2 158h7v52h-7ZM270 150h130v8h-130ZM270 142h130v4h-130ZM274.0 158h7v52h-7ZM288.4 158h7v52h-7ZM302.8 158h7v52h-7ZM317.2 158h7v52h-7ZM331.6 158h7v52h-7ZM346.0 158h7v52h-7ZM360.4 158h7v52h-7ZM374.8 158h7v52h-7ZM389.2 158h7v52h-7ZM0 210h400v10H0Z'/%3E%3C/svg%3E");
 }
 
-@media (max-width: 560px) {
-  .arch-list-camp::after { right: 14px; width: 160px; height: 253px; }
-  .arch-list-city::after { right: 50px; width: 250px; height: 125px; }
+.lik-flat .lik-get { background: transparent; }
+
+/* ── первое место: обводка ────────────────────────────────
+   Строка первого места — белая в чёрной обводке, как выбранная серия и
+   клетка с плюсом: на этом сайте так отмечено всё «вот это». Платиновая
+   заливка снята. Обводка собрана из внутренних теней ячеек. */
+table.data tbody tr:has(.rank-1) td,
+table.data tbody tr:has(.rank-1):hover td {
+  background: none;
+  box-shadow: inset 0 2px 0 var(--black), inset 0 -2px 0 var(--black);
 }
+
+table.data tbody tr:has(.rank-1) td:first-child,
+table.data tbody tr:has(.rank-1):hover td:first-child {
+  box-shadow: inset 0 2px 0 var(--black), inset 0 -2px 0 var(--black), inset 2px 0 0 var(--black);
+}
+
+table.data tbody tr:has(.rank-1) td:last-child,
+table.data tbody tr:has(.rank-1):hover td:last-child {
+  box-shadow: inset 0 2px 0 var(--black), inset 0 -2px 0 var(--black), inset -2px 0 0 var(--black);
+}
+
+table.data tbody tr:has(.rank-1) .muted { color: var(--ink-muted); }
