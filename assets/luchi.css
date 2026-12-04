@@ -1056,7 +1056,7 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
   font-family: "Golos Text", sans-serif;
   font-size: 56px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 5px;
 }
 
 .brand-mc {
@@ -1065,7 +1065,7 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
   height: 64px;
 }
 
-.brand-mc svg { display: block; height: 64px; width: auto; }
+.brand-mc svg { display: block; height: 66px; width: auto; }
 
 /* Строка «Всего» под рейтингом — крупнее: это итог, а не подпись. */
 table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--black); }
