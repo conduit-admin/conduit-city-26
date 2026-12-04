@@ -223,32 +223,53 @@ html { background: #ffffff; }
 .table-wrap { background-color: rgba(255, 255, 255, .66); }
 
 /* ── плашки ───────────────────────────────────────────────
-   Металл: платина с двумя косыми бликами. Плашка плоская: ни тени под
-   ней, ни граней, ни затемнения к низу — объём ей не нужен. Обводки у неё
-   нет: она сама предмет, и орнамента на ней нет — металл гладкий. */
+   Платиновая плашка — один в один плашка разделов «Лучезарности»
+   (.block-head.plat в её style.css): заливка #C3C8D1, косой блик, белое
+   пятно света в правом верхнем углу, светлая кромка, светлая грань сверху
+   и серая тень. Числа отсюда не подбираются, а берутся оттуда: поменялась
+   плашка там — менять и здесь. */
 .solid,
 .lik-row,
+.brand-mc,
 .icon-btn.del,
 .icon-btn.danger,
 .primary-btn.danger {
-  border: 0;
-  background-color: var(--plat);
-  background-image:
-    linear-gradient(142deg,
-      rgba(255, 255, 255, .72) 0%,
-      rgba(255, 255, 255, .08) 34%,
-      rgba(255, 255, 255, .34) 58%,
-      rgba(255, 255, 255, 0) 74%);
-  box-shadow: none;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, .45);
+  background-color: #C3C8D1;
+  background-image: linear-gradient(142deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 46%);
+  box-shadow:
+    0 2px 6px rgba(40, 46, 60, .12),
+    0 22px 44px -26px rgba(40, 46, 60, .5),
+    inset 0 1px 0 rgba(255, 255, 255, .7);
   color: var(--black);
 }
 
 .solid::after,
 .lik-row::after,
+.brand-mc::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -70%;
+  right: -12%;
+  left: auto;
+  bottom: auto;
+  width: 62%;
+  height: auto;
+  padding: 0 0 62%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .95), transparent 68%);
+  pointer-events: none;
+}
+
 .chip.cat[aria-pressed="true"]::after,
 .icon-btn.del::after,
 .icon-btn.danger::after,
-.primary-btn.danger::after { content: none; }
+.primary-btn.danger::after,
+.lik-row.lik-ans::after { content: none; }
 
 .solid .tile-label,
 .solid .tile-note,
@@ -513,7 +534,7 @@ table.data tbody tr:has(.rank-1) .badge-admin { color: #c9a8ff; }
 .lik-row.lik-arch { min-height: 62px; }
 .lik-row.lik-arch:hover { filter: brightness(1.03); }
 
-.lik-row.lik-ans { box-shadow: none; }
+.lik-row.lik-ans { border-color: transparent; box-shadow: none; }
 
 @media (max-width: 560px) {
   .card:has(> .lik-arch) { grid-template-columns: minmax(0, 1fr); }
@@ -672,32 +693,22 @@ table.data tfoot td { border-top: 2px solid var(--black); }
 .tblock:last-child { padding-bottom: 4px; }
 
 /* ── знак «МЦ» ────────────────────────────────────────────
-   Металлическая плашка — тот же металл, что у плашек листков и архива:
-   платина и два косых блика, без тени и граней. Буквы чёрные. Высота плашки равна знаку справа, чтобы шапка стояла на двух
-   равных опорах. */
+   Та же платиновая плашка, что у листков и архива (правило выше), буквы
+   чёрные. Высота плашки равна знаку справа. */
 .brand-box { font-size: 40px; }
 .brand-mc {
   display: inline-block;
   margin-right: 0;
-  padding: 12px 17px;
+  padding: 11px 16px;
   border-radius: 14px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: .01em;
-  color: var(--black);
-  background-color: var(--plat);
-  background-image:
-    linear-gradient(142deg,
-      rgba(255, 255, 255, .72) 0%,
-      rgba(255, 255, 255, .08) 34%,
-      rgba(255, 255, 255, .34) 58%,
-      rgba(255, 255, 255, 0) 74%);
-  box-shadow: none;
 }
 
 @media (max-width: 560px) {
   .brand-box { font-size: 32px; }
-  .brand-mc { padding: 10px 14px; border-radius: 12px; }
+  .brand-mc { padding: 9px 13px; border-radius: 12px; }
 }
 
 /* ── цифры ────────────────────────────────────────────────
