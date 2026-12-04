@@ -910,3 +910,62 @@ table.conduit tfoot td {
 .cum-col:focus { outline: none; }
 .cum-col:focus-visible .sbar-n { outline: 2px solid var(--black); outline-offset: 2px; }
 .cum-col.miss .sbar-n { text-decoration: line-through; }
+
+/* ── знак «МЦ»: две буквы ─────────────────────────────────
+   Плашки нет: две большие чёрные буквы на белом. */
+.brand-box { font-size: 56px; }
+.brand-mc {
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--black);
+  line-height: 64px;
+  letter-spacing: -.01em;
+}
+
+@media (max-width: 560px) {
+  .brand-box { font-size: 42px; }
+  .brand-mc { padding: 0; line-height: 48px; }
+}
+
+/* ── первое место ─────────────────────────────────────────
+   Строка лидера — платина: единственная металлическая строка в таблице,
+   как медаль. Заливка лежит на ячейках, скругление — на крайних. */
+table.data tbody tr:has(.rank-1) td,
+table.data tbody tr:has(.rank-1):hover td { background: #C3C8D1; }
+table.data tbody tr:has(.rank-1) td:first-child { border-radius: 10px 0 0 10px; }
+table.data tbody tr:has(.rank-1) td:last-child { border-radius: 0 10px 10px 0; }
+table.data tbody tr:has(.rank-1) .muted { color: var(--solid-dim); }
+.rank-1 + td.name .rowbar { background: var(--black); }
+
+/* ── значки у имён ────────────────────────────────────────
+   Оба значка — чёрные силуэты по маске; рисунок задан переменной, чтобы
+   менять его в одном месте. Лидер — звезда, владелец сайта — лучи, малый
+   знак «Лучезарности». */
+:root {
+  --leader-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d='M12 1.5l3.1 7 7.4.7-5.6 5 1.7 7.3L12 17.6 5.4 21.5l1.7-7.3-5.6-5 7.4-.7z'/%3E%3C/svg%3E");
+  --owner-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d='M12.00 8.50L12.00 1.50M14.47 9.53L19.42 4.58M15.50 12.00L22.50 12.00M14.47 14.47L19.42 19.42M12.00 15.50L12.00 22.50M9.53 14.47L4.58 19.42M8.50 12.00L1.50 12.00M9.53 9.53L4.58 4.58' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.badge-leader,
+.badge-admin {
+  flex: none;
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  clip-path: none;
+  background: var(--black);
+  -webkit-mask: var(--leader-icon) center / contain no-repeat;
+  mask: var(--leader-icon) center / contain no-repeat;
+}
+
+.badge-admin {
+  overflow: hidden;
+  font-size: 0;
+  color: transparent;
+  -webkit-mask-image: var(--owner-icon);
+  mask-image: var(--owner-icon);
+}
