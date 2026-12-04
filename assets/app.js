@@ -2262,8 +2262,17 @@
       node.classList.remove("tap");
       void node.offsetWidth;      // перезапуск анимации на повторном касании
       node.classList.add("tap");
-      stroke(node);
     }, { passive: true });
+
+    /* Жёлтый контур — по нажатию, а не по касанию: пока палец лежит на кнопке,
+       ничего не горит; увёл палец или начал прокрутку — нажатия не было, и
+       контура тоже. Слушатель стоит на перехвате, раньше обработчика самой
+       кнопки: тот может перерисовать страницу, и мерить стало бы нечего. */
+    document.addEventListener("click", function (e) {
+      var node = e.target.closest && e.target.closest(TAPPABLE);
+      if (!node || node.disabled) return;
+      stroke(node);
+    }, true);
   }
 
   /* Отклик на нажатие: контур кнопки на миг желтеет. Сама кнопка не

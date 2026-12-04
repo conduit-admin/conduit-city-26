@@ -664,30 +664,6 @@ table.data tfoot td { border-top: 2px solid var(--black); }
   .brand-mc { padding: 9px 13px; border-radius: 12px; }
 }
 
-/* ── цифры ────────────────────────────────────────────────
-   Все цифры на сайте — Manrope, остальное — Golos. Сделано не обёрткой
-   каждого числа, а порядком шрифтов: первым в списке стоит семейство
-   «Digits», в котором есть только десять знаков 0–9, и браузер берёт из
-   него цифры, а за буквами и знаками идёт дальше, в Golos. Семейство
-   отдельное: подмешать цифры в само «Golos Text» браузер не даёт. Файл
-   один, вариативный по весу, 2,7 КБ; режет его tools/digits_font.py. */
-
-@font-face {
-  font-family: "Digits";
-  src: url("fonts/manrope-digits.woff2") format("woff2");
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0030-0039;
-}
-
-:root {
-  --font-ui: "Digits", "Golos Text", "Segoe UI Variable Text", system-ui,
-    -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Digits", "Golos Text", "Segoe UI Variable Display",
-    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-
 /* ── меньше чёрного ───────────────────────────────────────
    Чёрная заливка осталась только в шапке и в мелких отметках. Номер
    первого места и рамка плитки-достижения — чёрные, как у соседей. */
