@@ -1075,8 +1075,8 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
 }
 
 /* ── карточка ученика: назад ──────────────────────────────
-   Просто чёрная стрелка перед именем, без круга и без золотого отклика.
-   При нажатии коротко уезжает влево — туда, куда ведёт. */
+   Просто чёрная стрелка перед именем: без круга, без золотого отклика
+   и без движения. */
 .card-back {
   flex: none;
   width: 34px;
@@ -1087,8 +1087,4 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
   background: center / 28px 28px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 12H4M11 5l-7 7 7 7' fill='none' stroke='%23141118' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   font-size: 0;
   cursor: pointer;
-  transition: transform .15s ease-out;
 }
-
-.card-back:active,
-.card-back.go { transform: translateX(-6px); }

@@ -1691,13 +1691,9 @@
     var back = el("button", "card-back", "←");
     back.type = "button";
     back.setAttribute("aria-label", "Назад в рейтинг");
-    // стрелка сначала уезжает влево, потом страница меняется: иначе сдвига не видно
     back.addEventListener("click", function () {
-      back.classList.add("go");
-      setTimeout(function () {
-        state.openStudent = null;
-        render();
-      }, 150);
+      state.openStudent = null;
+      render();
     });
     sh.appendChild(back);
     sh.appendChild(nameCell("span", "section-title", student));
