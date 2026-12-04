@@ -2270,6 +2270,9 @@
   var NO_STROKE = "tr, .tab, .filters-toggle, .owner-mark, .sbar, .cum-col, .lik-flat";
 
   function stroke(node) {
+    /* Строка задачника в архиве целиком не желтеет: отзывается её круглая
+       кнопка скачивания — золотое кольцо по её контуру. */
+    if (node.matches(".lik-flat")) node = node.querySelector(".lik-get") || node;
     if (node.matches(NO_STROKE) || reduced()) return;
     var r = node.getBoundingClientRect();
     if (!r.width || !r.height) return;
