@@ -1991,39 +1991,22 @@
     moveThumb();
   }
 
-  var lastView = state.view;
-  var swapToken = 0;
 
-  /* Смена экрана — всегда одна и та же: содержимое уходит, приходит новое.
-     Переход браузера здесь пробовался и убран: он подменяет снимками всё окно,
-     из-за чего дёргалась шапка, замирал указатель на вкладках и путалась
-     прокрутка при открытии ученика из середины списка.
-
-     Смена отбора экрана не меняет: строки те же, у них меняются только места.
-     Их доигрываем отдельно. */
   function render() {
     /* Указатель трогается сразу, не дожидаясь содержимого: он живёт в полосе
        вкладок, а она при смене вкладки не перерисовывается вовсе. */
-    var tabMoved = state.view !== lastView;
-    lastView = state.view;
     syncTabs();
 
     var scene = state.view + "/" + (state.openStudent || "");
     var moved = scene !== lastScene;
     lastScene = scene;
 
+    /* Экран меняется сразу, без движения — и вкладка, и карточка ученика,
+       и возврат из неё. Проявление, сдвиг и переезд здесь пробовались и
+       сняты: на телефоне важнее, чтобы экран появился в тот же миг. */
     if (moved) {
-      /* Вкладка меняется сразу, без движения: новый экран просто стоит на
-         месте старого. Переезд и проявление здесь пробовались и сняты —
-         на телефоне важнее, чтобы экран появился в тот же миг. */
-      if (reduced() || tabMoved) {
-        window.scrollTo(0, 0);
-        var m = document.getElementById("main");
-        m.classList.remove("entering");
-        m.classList.remove("leaving");
-        swapToken += 1;
-        paint();
-      } else fadeSwap(state.openStudent ? "open" : "back");
+      window.scrollTo(0, 0);
+      paint();
       return;
     }
 
@@ -2033,115 +2016,10 @@
        успевал прижать прокрутку сам. */
     var main = document.getElementById("main");
     var keep = window.scrollY;
-    var before = (!state.openStudent && state.view === "rating")
-      ? rowTops() : null;
     main.style.minHeight = main.offsetHeight + "px";
     paint();
     main.style.minHeight = "";
     if (window.scrollY !== keep) window.scrollTo(0, keep);
-    if (before) flipRows(before);
-  }
-
-  /* Быстрая, но плавная прокрутка наверх. Новый экран должен начинаться
-     сначала, а прыжок туда читается как сбой. Своя, а не системная: у
-     системной длительность не задаётся, и с длинного списка она тянется
-     полсекунды и дольше. */
-  function toTop(then) {
-    var from = window.scrollY;
-    if (reduced() || from < 2 || document.hidden) {
-      window.scrollTo(0, 0);
-      return then();
-    }
-
-    var done = false;
-    function finish() {
-      if (done) return;
-      done = true;
-      window.scrollTo(0, 0);
-      then();
-    }
-
-    var dur = Math.min(260, 120 + from * 0.16);
-    var t0 = performance.now();
-    requestAnimationFrame(function step(t) {
-      if (done) return;
-      var k = Math.min(1, (t - t0) / dur);
-      var e = 1 - Math.pow(1 - k, 3);
-      window.scrollTo(0, Math.round(from * (1 - e)));
-      if (k < 1) requestAnimationFrame(step);
-      else finish();
-    });
-
-    /* Страховка. Кадры могут не приходить вовсе — окно свёрнуто, вкладка ушла в
-       фон, — и тогда экран не сменился бы вообще. Отсчёт времени работает и
-       там, где кадров нет. */
-    setTimeout(finish, dur + 250);
-  }
-
-
-  /* Куда уходит старое содержимое и откуда приходит новое. Смысл в
-     направлении: открыли карточку — она приходит снизу, будто шагнули вглубь;
-     вернулись в список — он опускается сверху, тем же путём назад; сменили
-     вкладку — движение нейтральное, соседний экран не глубже и не выше.
-     Величины намеренно маленькие: это подсказка о направлении, а не переезд. */
-  var OUT_DY = { tab: "-4px", open: "-6px", back: "6px" };
-  var IN_DY = { tab: "8px", open: "12px", back: "-9px" };
-
-  /* Смена экрана: страница отматывается наверх на глазах, со старым
-     содержимым, оно уходит — и только тогда приходит новое. Переход браузера
-     здесь не годится: он подменяет всё окно снимками, и указатель на полосе
-     вкладок замер бы вместо того, чтобы переехать. Метка нужна на случай двух
-     быстрых нажатий подряд: рисует только последнее. */
-  function fadeSwap(mode) {
-    var main = document.getElementById("main");
-    var mine = ++swapToken;
-
-    /* Содержимое сначала уходит, и только потом подменяется. */
-    function swap() {
-      main.style.setProperty("--out-dy", OUT_DY[mode]);
-      main.classList.remove("entering");
-      main.classList.add("leaving");
-      setTimeout(function () {
-        if (mine !== swapToken) return;
-        // прыжок к началу делаем на погасшем экране: его не видно
-        window.scrollTo(0, 0);
-        main.classList.remove("leaving");
-        paint();
-        enter(main, IN_DY[mode]);
-      }, 110);
-    }
-
-    /* Внутри одной вкладки (открыли карточку ученика) список наверх не мотаем:
-       он пролетел бы весь на глазах. Между вкладками — наоборот, отматываем
-       плавно, там это и просили. */
-    swap();
-  }
-
-  /* Класс держится только на время движения. Оставленный навсегда, он держал бы
-     и отдельный слой отрисовки под весь экран — на телефоне это лишняя память
-     ни за чем. Чужое движение всплывает сюда же изнутри, поэтому проверяем, что
-     доиграло именно наше. */
-  var enterBound = false;
-
-  function bindEnter(main) {
-    if (enterBound) return;
-    enterBound = true;
-    main.addEventListener("animationend", function (e) {
-      if (e.target === main) main.classList.remove("entering");
-    });
-  }
-
-  /* Запуск появления. Класс снимается и ставится заново в один заход: без этого
-     повторная смена на тот же экран не переиграла бы анимацию. Кадр между
-     снятием и постановкой не показывается — всё происходит до отрисовки, а
-     обращение к offsetWidth нужно как раз затем, чтобы браузер успел заметить
-     снятие и счесть постановку новой анимацией. */
-  function enter(main, dy) {
-    bindEnter(main);
-    main.style.setProperty("--in-dy", dy);
-    main.classList.remove("entering");
-    void main.offsetWidth;
-    main.classList.add("entering");
   }
 
   /* Отрисовка экрана. Сама она мгновенная и собирает всё разом: появление
@@ -2164,30 +2042,6 @@
   /* Где стояли строки до перерисовки. Приём известен как FLIP: запомнить
      положение, перерисовать, сдвинуть обратно и отпустить — разница доигрывается
      сама. Без этого работа фильтра не видна: места меняются подменой кадра. */
-  function rowTops() {
-    var map = {};
-    Array.prototype.forEach.call(
-      document.querySelectorAll("table.data tbody tr[data-id]"),
-      function (tr) { map[tr.dataset.id] = tr.getBoundingClientRect().top; });
-    return map;
-  }
-
-  function flipRows(before) {
-    if (reduced() || !document.body.animate) return;
-    Array.prototype.forEach.call(
-      document.querySelectorAll("table.data tbody tr[data-id]"),
-      function (tr) {
-        var was = before[tr.dataset.id];
-        if (was === undefined) return;
-        var dy = was - tr.getBoundingClientRect().top;
-        if (Math.abs(dy) < 1) return;
-        tr.animate(
-          [{ transform: "translateY(" + dy + "px)" }, { transform: "none" }],
-          { duration: 340, easing: "cubic-bezier(.2,.7,.3,1)" });
-      });
-  }
-
-
   function setupChrome() {
     /* В шапке стоит знак, а не название: заполнять её из настроек больше нечем.
        Название с подзаголовком остались у вкладки браузера — там они и нужны,
