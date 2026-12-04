@@ -2092,13 +2092,7 @@
 
     /* Содержимое сначала уходит, и только потом подменяется. */
     function swap() {
-      /* Между вкладками содержимое едет по горизонтали, туда же, куда
-         указатель на полосе: перешли на вкладку правее — старое уходит
-         влево, новое приезжает справа; левее — наоборот. */
-      var tab = mode === "tab";
-      main.style.setProperty("--out-dy", tab ? "0px" : OUT_DY[mode]);
-      main.style.setProperty("--out-dx", tab ? (-36 * tabDir) + "px" : "0px");
-      main.style.setProperty("--in-dx", tab ? (64 * tabDir) + "px" : "0px");
+      main.style.setProperty("--out-dy", OUT_DY[mode]);
       main.classList.remove("entering");
       main.classList.add("leaving");
       setTimeout(function () {
@@ -2107,7 +2101,7 @@
         if (mode !== "tab") window.scrollTo(0, 0);
         main.classList.remove("leaving");
         paint();
-        enter(main, mode === "tab" ? "0px" : IN_DY[mode]);
+        enter(main, IN_DY[mode]);
       }, 110);
     }
 
@@ -2116,8 +2110,58 @@
        плавно, там это и просили. */
     if (mode !== "tab") return swap();
     toTop(function () {
-      if (mine === swapToken) swap();
+      if (mine === swapToken) slide();
     });
+
+    /* Между вкладками — полный переезд, как при листании: старый экран
+       целиком уезжает за край, новый в то же время въезжает с другой
+       стороны. Перешли на вкладку правее — едет влево, левее — вправо, туда
+       же, куда указатель на полосе. Экран у нас один и перерисовывается на
+       месте, поэтому уезжает не он сам, а его снимок: копия разметки, которая
+       лежит поверх страницы только на время движения. Высота снимка — до низа
+       окна: к этому моменту страница отмотана наверх, ниже ничего не видно,
+       а длинная копия на миг удлинила бы страницу. */
+    function slide() {
+      var r = main.getBoundingClientRect();
+      var w = document.documentElement.clientWidth;
+
+      var ghost = main.cloneNode(true);
+      ghost.removeAttribute("id");
+      ghost.className = "main-ghost";
+      ghost.setAttribute("aria-hidden", "true");
+      ghost.style.left = r.left + "px";
+      ghost.style.width = r.width + "px";
+      ghost.style.setProperty("--slide-out", (-w * tabDir) + "px");
+
+      /* Снимок лежит в рамке шириной в окно, и рамка его обрезает: без неё
+         уезжающий вправо снимок на миг давал странице горизонтальную
+         прокрутку. */
+      var clip = document.createElement("div");
+      clip.className = "main-ghost-clip";
+      clip.style.top = (r.top + window.scrollY) + "px";
+      clip.style.height = Math.max(0, window.innerHeight - r.top) + "px";
+      clip.appendChild(ghost);
+      document.body.appendChild(clip);
+
+      main.classList.remove("entering");
+      main.classList.remove("leaving");
+      paint();
+      main.style.setProperty("--slide-in", (w * tabDir) + "px");
+      main.classList.remove("sliding");
+      void main.offsetWidth;
+      main.classList.add("sliding");
+
+      var done = false;
+      function end() {
+        if (done) return;
+        done = true;
+        clip.remove();
+        if (mine === swapToken) main.classList.remove("sliding");
+      }
+      ghost.addEventListener("animationend", end);
+      // вкладка в фоне анимаций не играет: убираем и по времени
+      setTimeout(end, 700);
+    }
   }
 
   /* Класс держится только на время движения. Оставленный навсегда, он держал бы
