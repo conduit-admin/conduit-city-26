@@ -711,38 +711,27 @@ table.data tfoot td { border-top: 2px solid var(--black); }
 .rank-1 .rank-num { color: var(--black); }
 .tile.hi { border-color: var(--black); }
 
-/* ── чёрное только в двух местах ──────────────────────────
-   Чёрная заливка осталась у выбранных разделов в фильтре и в графике по
-   сериям. Всё остальное, что было чёрным с золотом, — платина с чёрным:
-   вкладки, выбранная серия, решённая клетка кондуита, оценка «5++». */
-.tabs {
-  border: 1px solid rgba(255, 255, 255, .45);
-  background-color: #C3C8D1;
-  background-image: linear-gradient(142deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 46%);
-  box-shadow:
-    0 2px 6px rgba(40, 46, 60, .12),
-    0 22px 44px -26px rgba(40, 46, 60, .5),
-    inset 0 1px 0 rgba(255, 255, 255, .7);
-}
-
-.tab,
-.tab:hover { color: var(--solid-dim); }
-.tab[aria-selected="true"] { color: var(--black); }
-.tab:focus-visible { outline-color: var(--black); }
-.tabs::before { background: var(--black); }
-
+/* ── чёрное только в трёх местах ──────────────────────────
+   Чёрная заливка осталась у пилюли вкладок, у выбранных разделов в фильтре
+   и в графике по сериям. Выбранная серия — как выбранный гробарий: белая
+   в чёрной обводке. Решённая задача — плюс в обычной клетке, без заливки.
+   Отметка «был» плюса не несёт, поэтому остаётся залитой — платиной. */
 .chip.pick[aria-pressed="true"]:not(.cat):not(.day),
 .chip.pick[aria-pressed="true"].day {
-  background: #C3C8D1;
+  background: #ffffff;
   color: var(--black);
+  box-shadow: inset 0 0 0 2px var(--black);
 }
 
 .chip.pick[aria-pressed="true"].day b { color: var(--black); }
 
 :root {
-  --cell-on: #C3C8D1;
+  --cell-on: transparent;
   --cell-ink: #141118;
 }
+
+.mark.on { box-shadow: inset 0 0 0 1.5px var(--cell-edge); }
+.mark.att.on { background: #C3C8D1; box-shadow: none; }
 
 .gchip.gx {
   background: #C3C8D1;
