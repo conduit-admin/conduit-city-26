@@ -1988,6 +1988,7 @@
 
   var lastView = state.view;
   var swapToken = 0;
+  var tabDir = 1;
 
   /* Смена экрана — всегда одна и та же: содержимое уходит, приходит новое.
      Переход браузера здесь пробовался и убран: он подменяет снимками всё окно,
@@ -2000,6 +2001,11 @@
     /* Указатель трогается сразу, не дожидаясь содержимого: он живёт в полосе
        вкладок, а она при смене вкладки не перерисовывается вовсе. */
     var tabMoved = state.view !== lastView;
+    /* В какую сторону ушли по полосе вкладок: +1 — на вкладку правее,
+       −1 — левее. Порядок берём из самой полосы, а не из списка в коде. */
+    var order = Array.prototype.map.call(
+      document.querySelectorAll(".tab"), function (t) { return t.dataset.view; });
+    tabDir = order.indexOf(state.view) >= order.indexOf(lastView) ? 1 : -1;
     lastView = state.view;
     syncTabs();
 
@@ -2086,7 +2092,13 @@
 
     /* Содержимое сначала уходит, и только потом подменяется. */
     function swap() {
-      main.style.setProperty("--out-dy", OUT_DY[mode]);
+      /* Между вкладками содержимое едет по горизонтали, туда же, куда
+         указатель на полосе: перешли на вкладку правее — старое уходит
+         влево, новое приезжает справа; левее — наоборот. */
+      var tab = mode === "tab";
+      main.style.setProperty("--out-dy", tab ? "0px" : OUT_DY[mode]);
+      main.style.setProperty("--out-dx", tab ? (-36 * tabDir) + "px" : "0px");
+      main.style.setProperty("--in-dx", tab ? (64 * tabDir) + "px" : "0px");
       main.classList.remove("entering");
       main.classList.add("leaving");
       setTimeout(function () {
@@ -2095,8 +2107,8 @@
         if (mode !== "tab") window.scrollTo(0, 0);
         main.classList.remove("leaving");
         paint();
-        enter(main, IN_DY[mode]);
-      }, 80);
+        enter(main, mode === "tab" ? "0px" : IN_DY[mode]);
+      }, 110);
     }
 
     /* Внутри одной вкладки (открыли карточку ученика) список наверх не мотаем:

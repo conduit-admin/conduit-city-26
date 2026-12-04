@@ -698,3 +698,19 @@ table.data tfoot td { border-top: 2px solid var(--black); }
 .tblock { padding: 14px 0; }
 .tblock:first-child { padding-top: 4px; }
 .tblock:last-child { padding-bottom: 4px; }
+
+/* ── смена экрана ─────────────────────────────────────────
+   Между вкладками содержимое сдвигается по горизонтали в сторону перехода;
+   карточка ученика по-прежнему приходит снизу и уходит вверх. Величины
+   сдвига задаёт скрипт: --out-dx, --in-dx, --out-dy, --in-dy. */
+#main.leaving {
+  transform: translate(var(--out-dx, 0), var(--out-dy, 0));
+  transition: opacity .11s ease-in, transform .11s ease-in;
+}
+
+@keyframes screenInX {
+  from { opacity: 0; transform: translate(var(--in-dx, 0), var(--in-dy, 8px)); }
+  to { opacity: 1; transform: none; }
+}
+
+#main.entering { animation: screenInX .3s cubic-bezier(.22, .8, .24, 1) both; }
