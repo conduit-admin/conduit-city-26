@@ -525,7 +525,7 @@ table.data thead th { border-bottom: 2px solid var(--black); }
 @media (min-width: 721px) {
   .tabs {
     width: fit-content;
-    margin: -78px 88px 26px auto;
+    margin: -80.5px 88px 28.5px auto;
   }
 }
 
@@ -1051,9 +1051,12 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
 /* Корона — фиолетовая, как знак владельца: оба значка у имён одного цвета. */
 .badge-leader { background: var(--violet); }
 
-/* ── знак «МЦ»: контурные буквы ───────────────────────────
-   Буквы — рисунок в index.html: Golos, жирный, без заливки, один жирный
-   контур. Здесь его рост и шрифт. */
+/* ── знак «МЦ»: контур с тенью ────────────────────────────
+   Буквы — рисунок в index.html: Golos, жирный, белые в чёрном контуре,
+   под ними фиолетовая тень. Здесь его рост, шрифт и цвета. */
+.mc-shadow { fill: var(--violet); }
+.mc-face { fill: #ffffff; stroke: var(--black); stroke-width: 3px; stroke-linejoin: miter; }
+
 .mc-letters {
   font-family: "Golos Text", sans-serif;
   font-size: 60px;
@@ -1061,20 +1064,23 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
   letter-spacing: 3px;
 }
 
+/* Строка шапки — 64 px, по знаку справа; рисунок выше неё и выступает
+   поровну вверх и вниз, шапку не растягивая. Сдвиг ставит на общую линию
+   центров со знаком и вкладками не рамку рисунка, а сами буквы с тенью. */
 .brand-mc {
   display: inline-flex;
   align-items: center;
-  height: 72px;
+  height: 64px;
 }
 
-.brand-mc svg { display: block; height: 72px; width: auto; }
+.brand-mc svg { display: block; height: 72px; width: auto; margin: -4px 0; transform: translateY(4.75px); }
 
 /* Строка «Всего» под рейтингом — крупнее: это итог, а не подпись. */
 table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--black); }
 
 @media (max-width: 560px) {
-  .brand-mc { height: 54px; }
-  .brand-mc svg { height: 54px; }
+  .brand-mc { height: 48px; }
+  .brand-mc svg { height: 54px; margin: -3px 0; transform: translateY(3.45px); }
 }
 
 /* ── вкладки на телефоне ──────────────────────────────────
