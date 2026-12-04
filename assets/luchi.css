@@ -1102,3 +1102,22 @@ table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--black
 @media (min-width: 561px) and (max-width: 999px) {
   table.conduit th.pname, table.conduit td.pname { min-width: 216px; max-width: 216px; }
 }
+
+/* ── знак «МЦ»: нажатие ───────────────────────────────────
+   Буквы съезжают вправо-вниз ровно на свою тень (она сдвинута на 5 единиц
+   рисунка), закрывают её и отпружинивают с малым перелётом. Тень стоит. */
+.brand-mc { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+.brand-mc.press .mc-face { animation: mc-press .32s cubic-bezier(.3, .7, .3, 1); }
+
+@keyframes mc-press {
+  0%   { transform: translate(0, 0); }
+  35%  { transform: translate(5px, 5px); }
+  55%  { transform: translate(5px, 5px); }
+  85%  { transform: translate(-.8px, -.8px); }
+  100% { transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mc.press .mc-face { animation: none; }
+}

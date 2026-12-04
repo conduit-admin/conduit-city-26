@@ -2273,6 +2273,18 @@
       if (!node || node.disabled) return;
       stroke(node);
     }, true);
+
+    /* Знак «МЦ» при нажатии вдавливается: буквы съезжают на свою тень и
+       отпружинивают. Вести ему некуда, это только отклик. */
+    var mc = document.querySelector(".brand-mc");
+    if (mc) {
+      mc.addEventListener("click", function () {
+        mc.classList.remove("press");
+        void mc.offsetWidth;      // перезапуск на повторном нажатии
+        mc.classList.add("press");
+      });
+      mc.addEventListener("animationend", function () { mc.classList.remove("press"); });
+    }
   }
 
   /* Отклик на нажатие: контур кнопки на миг желтеет. Сама кнопка не
