@@ -447,11 +447,11 @@ table.data thead th { border-bottom: 2px solid var(--black); }
 .table-wrap table.data tbody td { border-bottom: 0; }
 
 .rowbar { background: var(--axis); }
-.rank-1 + td.name .rowbar { background: var(--black); }
+.rank-1 + td.name .rowbar { background: var(--axis); }
 
 /* Первое место заливкой не выделено: чёрная строка спорила со всей
-   страницей. Его отличают чёрная полоса под именем и корона — чёрная,
-   потому что золото на белом не ставится. */
+   страницей. Его отличает корона — чёрная, потому что золото на белом
+   не ставится. */
 .badge-leader { background: var(--black); }
 
 /* ── кондуит ──────────────────────────────────────────────
@@ -628,7 +628,6 @@ table.data thead th { border-bottom: 2px solid var(--black); }
 .sbar[aria-pressed="true"] .sbar-val { opacity: 1; }
 .schart:hover .sbar[aria-pressed="true"]:not(:hover) .sbar-val { opacity: 0; }
 
-.schart-legend { margin-top: 10px; font-size: 12px; color: var(--ink-muted); }
 
 .schart-detail {
   margin-top: 12px;
@@ -683,55 +682,26 @@ table.data tfoot td { border-top: 2px solid var(--black); }
 }
 
 /* ── цифры ────────────────────────────────────────────────
-   Все цифры на сайте — JetBrains Mono, остальное — Golos. Сделано не
-   обёрткой каждого числа, а порядком шрифтов: первым в списке стоит
-   семейство «JB Digits», в котором есть только десять знаков 0–9, и
-   браузер берёт из него цифры, а за буквами и знаками идёт дальше, в
-   Golos. Подмешать цифры в само семейство «Golos Text» не вышло: Golos
-   объявлен одним файлом на веса 400–700, а цифры — четырьмя файлами по
-   весу, и браузер не складывает такие объявления в один шрифт. Файлы
-   цифр по 1,3 КБ; режет их tools/digits_font.py. */
+   Все цифры на сайте — Manrope, остальное — Golos. Сделано не обёрткой
+   каждого числа, а порядком шрифтов: первым в списке стоит семейство
+   «Digits», в котором есть только десять знаков 0–9, и браузер берёт из
+   него цифры, а за буквами и знаками идёт дальше, в Golos. Семейство
+   отдельное: подмешать цифры в само «Golos Text» браузер не даёт. Файл
+   один, вариативный по весу, 2,7 КБ; режет его tools/digits_font.py. */
 
 @font-face {
-  font-family: "JB Digits";
-  src: url("fonts/jbmono-digits-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0030-0039;
-}
-
-@font-face {
-  font-family: "JB Digits";
-  src: url("fonts/jbmono-digits-500.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0030-0039;
-}
-
-@font-face {
-  font-family: "JB Digits";
-  src: url("fonts/jbmono-digits-600.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0030-0039;
-}
-
-@font-face {
-  font-family: "JB Digits";
-  src: url("fonts/jbmono-digits-700.woff2") format("woff2");
-  font-weight: 700;
+  font-family: "Digits";
+  src: url("fonts/manrope-digits.woff2") format("woff2");
+  font-weight: 200 800;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0030-0039;
 }
 
 :root {
-  --font-ui: "JB Digits", "Golos Text", "Segoe UI Variable Text", system-ui,
+  --font-ui: "Digits", "Golos Text", "Segoe UI Variable Text", system-ui,
     -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "JB Digits", "Golos Text", "Segoe UI Variable Display",
+  --font-display: "Digits", "Golos Text", "Segoe UI Variable Display",
     system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -740,3 +710,64 @@ table.data tfoot td { border-top: 2px solid var(--black); }
    первого места и рамка плитки-достижения — чёрные, как у соседей. */
 .rank-1 .rank-num { color: var(--black); }
 .tile.hi { border-color: var(--black); }
+
+/* ── чёрное только в двух местах ──────────────────────────
+   Чёрная заливка осталась у выбранных разделов в фильтре и в графике по
+   сериям. Всё остальное, что было чёрным с золотом, — платина с чёрным:
+   вкладки, выбранная серия, решённая клетка кондуита, оценка «5++». */
+.tabs {
+  border: 1px solid rgba(255, 255, 255, .45);
+  background-color: #C3C8D1;
+  background-image: linear-gradient(142deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 46%);
+  box-shadow:
+    0 2px 6px rgba(40, 46, 60, .12),
+    0 22px 44px -26px rgba(40, 46, 60, .5),
+    inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+
+.tab,
+.tab:hover { color: var(--solid-dim); }
+.tab[aria-selected="true"] { color: var(--black); }
+.tab:focus-visible { outline-color: var(--black); }
+.tabs::before { background: var(--black); }
+
+.chip.pick[aria-pressed="true"]:not(.cat):not(.day),
+.chip.pick[aria-pressed="true"].day {
+  background: #C3C8D1;
+  color: var(--black);
+}
+
+.chip.pick[aria-pressed="true"].day b { color: var(--black); }
+
+:root {
+  --cell-on: #C3C8D1;
+  --cell-ink: #141118;
+}
+
+.gchip.gx {
+  background: #C3C8D1;
+  color: var(--black);
+}
+
+.gchip.gx::after {
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .7) 50%, transparent);
+}
+
+/* ── мелкий текст ─────────────────────────────────────────
+   Мелкая подпись на сайте — только данные, и они набраны плотно: тёмным
+   и полужирным, а не серым волосяным. Подсказок-пояснений нет. */
+.filters-toggle-sum,
+.tile-note,
+.dblock-date,
+.section-note,
+.lik-meta,
+.zt-meta,
+.zt-code,
+.zt-qcode,
+.sbar-n,
+.chip small,
+table.conduit .pcount,
+table.conduit tfoot td {
+  color: var(--solid-dim);
+  font-weight: 600;
+}

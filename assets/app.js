@@ -1850,8 +1850,6 @@
     });
 
     card.appendChild(chart);
-    card.appendChild(el("div", "schart-legend",
-      "Чёрное — набрано, серое — можно было. Зачёркнут номер — не был на занятии."));
     card.appendChild(detail);
     show(rows.length - 1);
     return card;
