@@ -676,28 +676,37 @@ table.data tfoot td { border-top: 2px solid var(--black); }
 .tblock:last-child { padding-bottom: 4px; }
 
 /* ── знак «МЦ» ────────────────────────────────────────────
-   Контурные буквы: белые, в чёрной обводке 2 px — той же, что у листов.
-   Обводка у текста ложится по центру контура и съедает половину толщины
-   внутрь буквы, поэтому начертание самое жирное и кегль чуть больше.
-   paint-order ставит заливку поверх обводки там, где браузер это умеет:
-   тогда внутрь буква не худеет вовсе. */
-.brand-box { font-size: 62px; }
+   Металлическая плашка — тот же металл, что у плашек листков и архива:
+   платина, два косых блика, светлая грань сверху и тёмная снизу. Буквы
+   чёрные. Высота плашки равна знаку справа, чтобы шапка стояла на двух
+   равных опорах. */
+.brand-box { font-size: 40px; }
 .brand-mc {
+  display: inline-block;
   margin-right: 0;
-  font-weight: 900;
-  letter-spacing: .03em;
-  color: #ffffff;
-  -webkit-text-stroke: 4px var(--black);
-  paint-order: stroke fill;
-}
-
-@supports not (paint-order: stroke fill) {
-  .brand-mc { -webkit-text-stroke-width: 2px; }
+  padding: 12px 17px;
+  border-radius: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .01em;
+  color: var(--black);
+  background-color: var(--plat);
+  background-image:
+    linear-gradient(142deg,
+      rgba(255, 255, 255, .72) 0%,
+      rgba(255, 255, 255, .08) 34%,
+      rgba(255, 255, 255, .34) 58%,
+      rgba(255, 255, 255, 0) 74%,
+      rgba(40, 46, 60, .14) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .85),
+    inset 0 -1px 0 rgba(52, 58, 72, .38),
+    0 6px 16px -10px rgba(40, 44, 60, .55);
 }
 
 @media (max-width: 560px) {
-  .brand-box { font-size: 50px; }
-  .brand-mc { -webkit-text-stroke-width: 3.6px; }
+  .brand-box { font-size: 32px; }
+  .brand-mc { padding: 10px 14px; border-radius: 12px; }
 }
 
 /* ── цифры ────────────────────────────────────────────────
