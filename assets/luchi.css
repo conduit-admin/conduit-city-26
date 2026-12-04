@@ -512,12 +512,12 @@ table.data thead th { border-bottom: 2px solid var(--black); }
   box-sizing: border-box;
   border: 2px solid var(--gold);
   pointer-events: none;
-  animation: stroke-fade .45s ease-out both;
+  animation: stroke-fade .7s ease-in-out both;
 }
 
 @keyframes stroke-fade {
-  0%   { opacity: 0; }
-  22%  { opacity: 1; }
+  0%   { opacity: 1; }
+  30%  { opacity: 1; }
   100% { opacity: 0; }
 }
 
@@ -936,7 +936,7 @@ table.conduit tfoot td {
    у владельца сайта — лучи, малый знак «Лучезарности». */
 :root {
   --crown-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d='M2.500 19L1.500 6l6 5.500L12 3.500l4.500 8 6-5.500-1 13z'/%3E%3C/svg%3E");
-  --owner-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d='M12.00 8.00L12.00 1.00M15.46 10.00L21.53 6.50M15.46 14.00L21.53 17.50M12.00 16.00L12.00 23.00M8.54 14.00L2.47 17.50M8.54 10.00L2.47 6.50' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --owner-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d='M12 1c1.200 6.300 4.700 9.800 11 11-6.300 1.200-9.800 4.700-11 11-1.200-6.300-4.700-9.800-11-11 6.300-1.200 9.800-4.700 11-11z'/%3E%3C/svg%3E");
 }
 
 .badge-leader,
@@ -1005,3 +1005,34 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
   box-sizing: border-box;
   min-height: 33px;
 }
+
+/* ── значки по росту имени ────────────────────────────────
+   Размер значка задан в долях кегля имени, а не в пикселях: в строке
+   таблицы и в заголовке карточки ученика он одной пропорции с буквами.
+   Знак владельца — искра, фиолетовая: это его прежний цвет. */
+.badge-leader,
+.badge-admin {
+  width: 1.05em;
+  height: 1.05em;
+}
+
+.badge-admin {
+  font-size: inherit;
+  text-indent: -99em;
+  background: var(--violet);
+}
+
+/* ── рейтинг на телефоне ──────────────────────────────────
+   Столбца «Задачи» на телефоне нет: три числа в строке не оставляли места
+   имени. Число задач видно в карточке ученика. Освободившееся отдано имени. */
+@media (max-width: 560px) {
+  table.data.fixed th.c-tasks,
+  table.data.fixed td.score + td { display: none; }
+  table.data.fixed th.rank { width: 30px; }
+  table.data.fixed th.c-score { width: 60px; }
+  table.data.fixed th.c-avg { width: 62px; }
+}
+
+/* Отклик на нажатие: золото встаёт сразу и целиком, держится треть времени
+   и растворяется. Раньше оно проявлялось постепенно, и под ним успевала
+   мелькнуть уже сменившаяся чёрная обводка. */
