@@ -1588,6 +1588,7 @@
      его строка раскрывается: под ней встают вопросы с ответами и оценки.
      Раскрытым держится один раздел за раз. */
   var ZACHET = "zachet";
+  var ARCH_KIND = { "Лагерь": "camp", "Кружок": "city" };
 
   function zachetNote() {
     var z = DATA.zachet || {};
@@ -1649,7 +1650,16 @@
       groups.forEach(function (g) {
         var col = el("div", "arch-col");
         var gh = el("div", "section-head");
-        gh.appendChild(el("span", "section-title", g.title));
+        // рисунок вместо слова; у незнакомого рода остаётся слово
+        var pic = ARCH_KIND[g.title];
+        if (pic) {
+          var mark = el("span", "arch-kind arch-kind-" + pic);
+          mark.setAttribute("role", "img");
+          mark.setAttribute("aria-label", g.title);
+          gh.appendChild(mark);
+        } else {
+          gh.appendChild(el("span", "section-title", g.title));
+        }
         col.appendChild(gh);
         var list = el("div", "card arch-list");
         g.items.forEach(function (it) {
