@@ -1137,3 +1137,7 @@ table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--black
   .section-head.big .section-title,
   .tile-value { font-size: 24px; }
 }
+
+/* Золотой контур отклика лежит ниже липкой пилюли вкладок (у неё z-index 30):
+   если нажать и сразу прокрутить, он уезжает под пилюлю, а не поверх неё. */
+.stroke-fx { z-index: 20; }
