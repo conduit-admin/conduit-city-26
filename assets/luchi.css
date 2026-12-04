@@ -980,3 +980,28 @@ table.data tbody tr:has(.rank-1) .rank-num,
 table.data tbody tr:has(.rank-1) .muted,
 table.data tbody tr:has(.rank-1) td.score { color: var(--violet); }
 .rank-1 + td.name .rowbar { background: var(--violet); }
+
+/* ── мелкие правки после фиолетового ──────────────────────
+   Имя первого места — чёрное, фиолетовыми остаются его числа. */
+table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
+
+/* Кнопка скачивания — только чёрная обводка, без заливки: сквозь неё видно
+   то, на чём она лежит, — лист с лучами или металл плашки. */
+.lik-get,
+.zt-get { background: transparent; }
+
+/* Столбик серии стоит на чёрном дне, а рамка «можно было» лежит поверх
+   заливки и видна всегда, даже когда серия взята целиком. */
+.sbar-track { border-bottom: 2px solid var(--black); }
+.sbar-cap { z-index: 1; background: transparent; }
+.sbar:hover .sbar-cap { background: rgba(20, 17, 24, .05); }
+
+/* Разбор серии под диаграммой одной высоты, есть в серии взятые задачи или
+   нет: иначе на пустом столбике дно листа подпрыгивало. */
+.schart-detail .series-mini { min-height: 33px; }
+.schart-detail .block-none {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 33px;
+}
