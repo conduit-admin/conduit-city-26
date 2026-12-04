@@ -995,7 +995,9 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
   table.data.fixed td.score + td { display: none; }
   table.data.fixed th.rank { width: 30px; }
   table.data.fixed th.c-score { width: 60px; }
-  table.data.fixed th.c-avg { width: 62px; }
+  /* 68, а не 62: подпись «Ср. балл» шире чисел под ней и в узком столбце
+     вылезала вправо, за их край */
+  table.data.fixed th.c-avg { width: 68px; }
 }
 
 /* Отклик на нажатие: золото встаёт сразу и целиком, держится треть времени
@@ -1054,25 +1056,25 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
    линиями. Здесь его рост и шрифт. */
 .mc-letters {
   font-family: "Golos Text", sans-serif;
-  font-size: 56px;
+  font-size: 60px;
   font-weight: 700;
-  letter-spacing: 5px;
+  letter-spacing: 9px;
 }
 
 .brand-mc {
   display: inline-flex;
   align-items: center;
-  height: 64px;
+  height: 72px;
 }
 
-.brand-mc svg { display: block; height: 66px; width: auto; }
+.brand-mc svg { display: block; height: 72px; width: auto; }
 
 /* Строка «Всего» под рейтингом — крупнее: это итог, а не подпись. */
 table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--black); }
 
 @media (max-width: 560px) {
-  .brand-mc { height: 48px; }
-  .brand-mc svg { height: 48px; }
+  .brand-mc { height: 54px; }
+  .brand-mc svg { height: 54px; }
 }
 
 /* ── вкладки на телефоне ──────────────────────────────────
