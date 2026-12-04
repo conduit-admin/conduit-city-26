@@ -1632,9 +1632,8 @@
       return;
     }
 
-    /* Задачники — не плашки, а два списка на белых листах: «Лагерь» и
-       «Кружок», каждый под своим заголовком. Род задачника — первое слово
-       его названия. Металлическая плашка на странице одна — зачёт: за ней
+    /* Задачники — не плашки, а два списка на белых листах: лагерь и
+       кружок. Род задачника — первое слово его названия. Металлическая плашка на странице одна — зачёт: за ней
        не файл, а раздел. */
     var groups = [], byKind = {};
     items.forEach(function (it) {
@@ -1649,19 +1648,15 @@
       var cols = el("div", "arch-cols");
       groups.forEach(function (g) {
         var col = el("div", "arch-col");
-        var gh = el("div", "section-head");
-        // рисунок вместо слова; у незнакомого рода остаётся слово
+        /* Заголовка у листа нет: что это за лист, говорит орнамент в его
+           углу. У незнакомого рода орнамента нет — ему оставлено слово. */
         var pic = ARCH_KIND[g.title];
-        if (pic) {
-          var mark = el("span", "arch-kind arch-kind-" + pic);
-          mark.setAttribute("role", "img");
-          mark.setAttribute("aria-label", g.title);
-          gh.appendChild(mark);
-        } else {
+        if (!pic) {
+          var gh = el("div", "section-head");
           gh.appendChild(el("span", "section-title", g.title));
+          col.appendChild(gh);
         }
-        col.appendChild(gh);
-        var list = el("div", "card arch-list");
+        var list = el("div", "card arch-list" + (pic ? " arch-list-" + pic : ""));
         g.items.forEach(function (it) {
           list.appendChild(fileRow("zadachniki", it, "lik-flat"));
         });

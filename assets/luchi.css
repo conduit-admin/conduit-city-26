@@ -781,7 +781,7 @@ table.conduit tfoot td {
 .arch-cols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 16px;
+  gap: 14px 16px;
 }
 
 .arch-col > .section-head:first-child { margin-top: 0; }
@@ -945,16 +945,16 @@ table.data tbody tr:has(.rank-1) .muted { color: var(--solid-dim); }
    менять его в одном месте. Корона — личный знак, не знак первого места;
    у владельца сайта — лучи, малый знак «Лучезарности». */
 :root {
-  --crown-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d='M2 7l5 4.500L12 3l5 8.500L22 7l-2 11H4zM4 19.500h16V22H4z'/%3E%3C/svg%3E");
-  --owner-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d='M12.00 8.50L12.00 1.50M14.47 9.53L19.42 4.58M15.50 12.00L22.50 12.00M14.47 14.47L19.42 19.42M12.00 15.50L12.00 22.50M9.53 14.47L4.58 19.42M8.50 12.00L1.50 12.00M9.53 9.53L4.58 4.58' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --crown-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d='M2.500 19L1.500 6l6 5.500L12 3.500l4.500 8 6-5.500-1 13z'/%3E%3C/svg%3E");
+  --owner-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d='M12.00 8.00L12.00 1.00M15.46 10.00L21.53 6.50M15.46 14.00L21.53 17.50M12.00 16.00L12.00 23.00M8.54 14.00L2.47 17.50M8.54 10.00L2.47 6.50' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 .badge-leader,
 .badge-admin {
   flex: none;
   display: inline-block;
-  width: 13px;
-  height: 13px;
+  width: 16px;
+  height: 16px;
   clip-path: none;
   background: var(--black);
   -webkit-mask: var(--crown-icon) center / contain no-repeat;
@@ -969,17 +969,45 @@ table.data tbody tr:has(.rank-1) .muted { color: var(--solid-dim); }
   mask-image: var(--owner-icon);
 }
 
-/* ── архив: рисунок вместо слова ──────────────────────────
-   Над листами задачников стоят не слова «Лагерь» и «Кружок», а рисунки:
-   ель с палаткой — лагерь на природе, дома — кружок в городе. Слово есть
-   в каждой строке листа, рисунок его не повторяет. */
-.arch-kind {
-  display: block;
-  height: 30px;
-  background: var(--black);
-  -webkit-mask: center left / contain no-repeat;
-  mask: center left / contain no-repeat;
+/* ── архив: орнамент листа ────────────────────────────────
+   Заголовков у листов нет. Что за лист, говорит большой полупрозрачный
+   рисунок в правом нижнем углу, обрезанный краем: ель — лагерь на природе,
+   разведённый мост со шпилем Петропавловки — кружок в городе. Это тот же
+   приём, что лучи на фоне: серый орнамент под текстом, а не значок. */
+.arch-list {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-.arch-kind-camp { width: 53px; -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 42 24%22%3E%3Cpath d='M8 0l5 7h-2.500l4 6h-3l4 6H.500l4-6h-3l4-6H3z'/%3E%3Cpath d='M6.500 19h3v5h-3z'/%3E%3Cpath fill-rule='evenodd' d='M28 5L15 24h26zM28 17l2.800 7h-5.600z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 42 24%22%3E%3Cpath d='M8 0l5 7h-2.500l4 6h-3l4 6H.500l4-6h-3l4-6H3z'/%3E%3Cpath d='M6.500 19h3v5h-3z'/%3E%3Cpath fill-rule='evenodd' d='M28 5L15 24h26zM28 17l2.800 7h-5.600z'/%3E%3C/svg%3E"); }
-.arch-kind-city { width: 50px; -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 24%22%3E%3Cpath fill-rule='evenodd' d='M1 24V10h9v14zM3.500 13h1.500v2H3.500zM6.500 13H8v2H6.500zM3.500 17.500h1.500v2H3.500zM6.500 17.500H8v2H6.500z'/%3E%3Cpath fill-rule='evenodd' d='M12 24V1h11v23zM14.500 4.500h2v2.500h-2zM18.500 4.500h2v2.500h-2zM14.500 10h2v2.500h-2zM18.500 10h2v2.500h-2zM14.500 15.500h2v2.500h-2zM18.500 15.500h2v2.500h-2z'/%3E%3Cpath fill-rule='evenodd' d='M25 24V7l7-3.500 7 3.500v17zM28 10h2v2.500h-2zM34 10h2v2.500h-2zM28 15.500h2v2.500h-2zM34 15.500h2v2.500h-2z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 24%22%3E%3Cpath fill-rule='evenodd' d='M1 24V10h9v14zM3.500 13h1.500v2H3.500zM6.500 13H8v2H6.500zM3.500 17.500h1.500v2H3.500zM6.500 17.500H8v2H6.500z'/%3E%3Cpath fill-rule='evenodd' d='M12 24V1h11v23zM14.500 4.500h2v2.500h-2zM18.500 4.500h2v2.500h-2zM14.500 10h2v2.500h-2zM18.500 10h2v2.500h-2zM14.500 15.500h2v2.500h-2zM18.500 15.500h2v2.500h-2z'/%3E%3Cpath fill-rule='evenodd' d='M25 24V7l7-3.500 7 3.500v17zM28 10h2v2.500h-2zM34 10h2v2.500h-2zM28 15.500h2v2.500h-2zM34 15.500h2v2.500h-2z'/%3E%3C/svg%3E"); }
+.arch-list::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  opacity: .09;
+  background: right bottom / contain no-repeat;
+  pointer-events: none;
+}
+
+.arch-list-camp::after {
+  right: 34px;
+  bottom: -70px;
+  width: 190px;
+  height: 300px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 316%22%3E%3Cpath fill='%2523141118' d='M100 0L138 58H120L160 118H136L182 184H154L200 256H0L46 184H18L64 118H40L80 58H62Z'/%3E%3Cpath fill='%2523141118' d='M88 256h24v60H88z'/%3E%3C/svg%3E");
+}
+
+.arch-list-city::after {
+  right: 58px;
+  bottom: -4px;
+  width: 360px;
+  height: 180px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 200%22%3E%3Cpath fill='%2523141118' d='M0 140H150V152H0ZM36 152h12v48H36ZM128 140h30v60h-30ZM148 140L188 48l8 4-36 94ZM252 140L212 48l-8 4 36 94ZM250 140H400V152H250ZM242 140h30v60h-30ZM352 152h12v48h-12ZM312 140V102h28v38ZM318 102V84h16v18ZM322 84L326 10l4 74ZM325 2h2v10h-2ZM322 5h8v2h-8ZM0 196h400v4H0Z'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 560px) {
+  .arch-list-camp::after { right: 14px; width: 160px; height: 253px; }
+  .arch-list-city::after { right: 50px; width: 250px; height: 125px; }
+}
