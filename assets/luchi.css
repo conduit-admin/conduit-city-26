@@ -428,7 +428,7 @@ html { background: #ffffff; }
 .filters:not(.collapsed) .filters-toggle {
   margin-bottom: 12px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--grid);
+  border-bottom: 2px solid var(--black);
 }
 
 /* ── рейтинг ──────────────────────────────────────────────
@@ -669,7 +669,7 @@ table.data tbody tr:has(.rank-1) .badge-admin { color: #c9a8ff; }
 .schart-detail {
   margin-top: 12px;
   padding-top: 2px;
-  border-top: 1px solid var(--grid);
+  border-top: 2px solid var(--black);
 }
 
 @media (max-width: 560px) {
@@ -677,3 +677,24 @@ table.data tbody tr:has(.rank-1) .badge-admin { color: #c9a8ff; }
   .sbar-track { height: 112px; }
   .sbar-n { min-width: 0; padding: 3px 2px; font-size: 11px; }
 }
+
+/* ── черты ────────────────────────────────────────────────
+   Волосяных черт на странице нет: под ними идут лучи, и тонкая
+   горизонталь поверх косых линий рябит. Черта либо не нужна — тогда её
+   нет, и части разделяет интервал, — либо нужна, и тогда она чёрная
+   в 2 px, как обводка листа. Нужна она там, где делит лист на разные по
+   смыслу части: разделы фильтра, итог под таблицей, разбор под графиком. */
+.filter-row + .filter-row,
+table.data tfoot td { border-top: 2px solid var(--black); }
+
+.summary,
+.foot { border-top: 0; }
+
+.tblock,
+.prow-wrap,
+.zt-topic { border-bottom: 0; }
+
+/* группы тем и строки зачёта разделяет интервал */
+.tblock { padding: 14px 0; }
+.tblock:first-child { padding-top: 4px; }
+.tblock:last-child { padding-bottom: 4px; }
