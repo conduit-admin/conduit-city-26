@@ -495,22 +495,6 @@ table.data thead th { border-bottom: 2px solid var(--black); }
 /* Архив — стопка задачников: металлические плашки в два столбца, строка —
    один класс: слева лагерь, справа кружок. Зачёт и его раскрытое содержимое
    занимают всю ширину. */
-.card:has(> .lik-arch) {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.card:has(> .lik-arch) > * { margin: 0; }
-.card:has(> .lik-arch) > :not(.lik-arch) { grid-column: 1 / -1; }
-
-.lik-row.lik-arch { min-height: 62px; }
-.lik-row.lik-arch:hover { filter: brightness(1.03); }
-
-
-@media (max-width: 560px) {
-  .card:has(> .lik-arch) { grid-template-columns: minmax(0, 1fr); }
-}
 
 /* ── отклик на нажатие ────────────────────────────────────
    Контур кнопки на миг желтеет и гаснет; сама кнопка неподвижна. Прежнее
@@ -777,3 +761,152 @@ table.conduit tfoot td {
   border: 0;
   background: none;
 }
+
+/* ── знак «МЦ»: чёрный ────────────────────────────────────
+   Чёрная плашка с золотыми буквами — пара к пилюле вкладок и знаку справа:
+   шапка из трёх чёрных предметов на белом. */
+.brand-mc {
+  border-color: transparent;
+  background-color: var(--black);
+  background-image: none;
+  box-shadow: none;
+  color: var(--gold);
+}
+
+.brand-mc::after { content: none; }
+
+/* ── архив ────────────────────────────────────────────────
+   Задачники — строки на двух белых листах, «Лагерь» и «Кружок», без
+   металла: металл на странице один, плашка зачёта. Так он остаётся
+   особенным, а три рода — лагерь, кружок, зачёт — видны с первого взгляда. */
+.arch-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+.arch-col > .section-head:first-child { margin-top: 0; }
+.arch-list { padding: 6px 16px; }
+
+.lik-row.lik-flat {
+  overflow: visible;
+  margin: 0;
+  padding: 9px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.lik-row.lik-flat::after { content: none; }
+.lik-row.lik-flat:hover { filter: none; }
+.lik-row.lik-flat:hover .lik-title { text-decoration: underline; text-underline-offset: 3px; }
+
+.arch-zachet { margin-top: 18px; }
+
+@media (max-width: 560px) {
+  .arch-cols { grid-template-columns: minmax(0, 1fr); }
+  .arch-col + .arch-col > .section-head:first-child { margin-top: 22px; }
+}
+
+/* ── диаграмма по сериям в общем стиле ────────────────────
+   Столбец — белая клетка в чёрной обводке высотой «можно было», внутри
+   чёрным — набранное: тот же язык, что у клеток кондуита и листов. Номер
+   выбранной серии — белый в чёрной обводке, как выбранная серия на вкладке
+   «Серии». */
+.sbar-cap {
+  background: #ffffff;
+  border: 2px solid var(--black);
+  border-bottom: 0;
+}
+
+.sbar:hover .sbar-cap { background: #eef0f3; }
+.sbar-fill { border-radius: 3px 3px 0 0; }
+
+.sbar[aria-pressed="true"] .sbar-n,
+.cum-col[aria-pressed="true"] .sbar-n {
+  background: #ffffff;
+  color: var(--black);
+  box-shadow: inset 0 0 0 2px var(--black);
+}
+
+/* ── сумма очков ──────────────────────────────────────────
+   Линия нарастающего итога. Столбцы-кнопки прозрачные и во всю высоту:
+   нажать можно в любом месте над номером серии. */
+.cum {
+  position: relative;
+  display: flex;
+  height: 168px;
+}
+
+.cum-plot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 30px;
+  bottom: 34px;
+  pointer-events: none;
+}
+
+.cum-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cum-plot polyline {
+  fill: none;
+  stroke: var(--black);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.cum-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--black);
+}
+
+.cum-dot.sel {
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 3px var(--black);
+}
+
+.cum-val {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  margin-top: -11px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--black);
+}
+
+.cum-col {
+  appearance: none;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--solid-dim);
+  cursor: pointer;
+}
+
+.cum-col:focus { outline: none; }
+.cum-col:focus-visible .sbar-n { outline: 2px solid var(--black); outline-offset: 2px; }
+.cum-col.miss .sbar-n { text-decoration: line-through; }

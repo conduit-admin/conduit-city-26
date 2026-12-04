@@ -1631,13 +1631,41 @@
       return;
     }
 
-    var card = el("div", "card");
-    items.forEach(function (it) { card.appendChild(fileRow("zadachniki", it, "lik-arch")); });
-    if (hasZachet) {
-      card.appendChild(archToggle(ZACHET,
-        (DATA.zachet && DATA.zachet.title) || "Зачёт", zachetNote()));
+    /* Задачники — не плашки, а два списка на белых листах: «Лагерь» и
+       «Кружок», каждый под своим заголовком. Род задачника — первое слово
+       его названия. Металлическая плашка на странице одна — зачёт: за ней
+       не файл, а раздел. */
+    var groups = [], byKind = {};
+    items.forEach(function (it) {
+      var kind = String(it.title).split(/\s+/)[0];
+      if (!byKind[kind]) {
+        byKind[kind] = { title: kind, items: [] };
+        groups.push(byKind[kind]);
+      }
+      byKind[kind].items.push(it);
+    });
+    if (groups.length) {
+      var cols = el("div", "arch-cols");
+      groups.forEach(function (g) {
+        var col = el("div", "arch-col");
+        var gh = el("div", "section-head");
+        gh.appendChild(el("span", "section-title", g.title));
+        col.appendChild(gh);
+        var list = el("div", "card arch-list");
+        g.items.forEach(function (it) {
+          list.appendChild(fileRow("zadachniki", it, "lik-flat"));
+        });
+        col.appendChild(list);
+        cols.appendChild(col);
+      });
+      host.appendChild(cols);
     }
-    host.appendChild(card);
+    if (hasZachet) {
+      var zc = el("div", "card arch-zachet");
+      zc.appendChild(archToggle(ZACHET,
+        (DATA.zachet && DATA.zachet.title) || "Зачёт", zachetNote()));
+      host.appendChild(zc);
+    }
 
     if (hasZachet && state.openArchive === ZACHET) {
       var body = el("div", "arch-body");
@@ -1751,9 +1779,6 @@
 
     // пока серий нет, разбор по сериям — одна шапка; показывать нечего
     if (realSeries().length) {
-      var sh4 = el("div", "section-head");
-      sh4.appendChild(el("span", "section-title", "По сериям"));
-      host.appendChild(sh4);
       host.appendChild(seriesBlocks(id));
     }
 
@@ -1784,6 +1809,7 @@
      это два экрана, и хода по времени в нём не видно. Сведения те же, только
      по одной серии за раз; сначала открыта последняя. */
   function seriesBlocks(id) {
+    var wrap = el("div", "schart-wrap");
     var card = el("div", "card schart-card");
     var rows = [];
 
@@ -1810,7 +1836,56 @@
       });
     });
 
-    if (!rows.length) return card;
+    if (!rows.length) return wrap;
+
+    /* Сумма очков — линия нарастающего итога по тем же сериям и в тех же
+       столбцах, что столбики под ней. Выбор серии у двух графиков общий:
+       на линии отмечена точка и подписано, сколько очков набралось к ней. */
+    var cum = [], run = 0, peak = 1, n = rows.length;
+    rows.forEach(function (r) {
+      run += r.score;
+      cum.push(run);
+      if (run > peak) peak = run;
+    });
+    function px(i) { return (i + .5) / n * 100; }
+    function py(v) { return 100 - Math.max(v, 0) / peak * 100; }
+
+    var NS = "http://www.w3.org/2000/svg";
+    var cumCard = el("div", "card cum-card");
+    var cumBox = el("div", "cum");
+    cumBox.setAttribute("role", "group");
+    cumBox.setAttribute("aria-label", "Сумма очков по сериям");
+    var plot = el("div", "cum-plot");
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 100 100");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("aria-hidden", "true");
+    var line = document.createElementNS(NS, "polyline");
+    line.setAttribute("points", cum.map(function (v, i) {
+      return px(i).toFixed(3) + "," + py(v).toFixed(3);
+    }).join(" "));
+    svg.appendChild(line);
+    plot.appendChild(svg);
+    var dots = cum.map(function (v, i) {
+      var d = el("span", "cum-dot");
+      d.style.left = px(i) + "%";
+      d.style.top = py(v) + "%";
+      plot.appendChild(d);
+      return d;
+    });
+    var cumVal = el("span", "cum-val");
+    plot.appendChild(cumVal);
+    cumBox.appendChild(plot);
+    var cumCols = rows.map(function (r, i) {
+      var c = el("button", "cum-col" + (r.miss ? " miss" : ""));
+      c.type = "button";
+      c.setAttribute("aria-label", "После серии " + seriesNo(r.s) + ": " + num(cum[i]));
+      c.appendChild(el("span", "sbar-n", String(seriesNo(r.s))));
+      c.addEventListener("click", function () { show(i); });
+      cumBox.appendChild(c);
+      return c;
+    });
+    cumCard.appendChild(cumBox);
 
     var top = 1;
     rows.forEach(function (r) { if (r.ceiling > top) top = r.ceiling; });
@@ -1824,7 +1899,12 @@
     function show(i) {
       bars.forEach(function (b, j) {
         b.setAttribute("aria-pressed", j === i ? "true" : "false");
+        cumCols[j].setAttribute("aria-pressed", j === i ? "true" : "false");
+        dots[j].classList.toggle("sel", j === i);
       });
+      cumVal.textContent = num(cum[i]);
+      cumVal.style.left = px(i) + "%";
+      cumVal.style.top = py(cum[i]) + "%";
       detail.textContent = "";
       detail.appendChild(seriesBlock(rows[i]));
     }
@@ -1851,8 +1931,17 @@
 
     card.appendChild(chart);
     card.appendChild(detail);
+
+    var h1 = el("div", "section-head");
+    h1.appendChild(el("span", "section-title", "Сумма очков"));
+    wrap.appendChild(h1);
+    wrap.appendChild(cumCard);
+    var h2 = el("div", "section-head");
+    h2.appendChild(el("span", "section-title", "По сериям"));
+    wrap.appendChild(h2);
+    wrap.appendChild(card);
     show(rows.length - 1);
-    return card;
+    return wrap;
   }
 
   function seriesBlock(r) {
