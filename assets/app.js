@@ -657,9 +657,14 @@
       (nSeries ? " · " + (state.series.size === nSeries ? "все серии"
         : "серий " + state.series.size + " из " + nSeries) : "")));
     tg.appendChild(el("span", "filters-toggle-chev"));
+    /* Открытие — без перерисовки: меняется один класс, таблица встаёт на
+       новое место сразу. Раньше перерисовывался весь экран и каждая из
+       трёх десятков строк доезжала до места своим движением — на телефоне
+       это было видно как рывок. */
     tg.addEventListener("click", function () {
       filtersOpen = !filtersOpen;
-      render();
+      tg.setAttribute("aria-expanded", filtersOpen ? "true" : "false");
+      card.classList.toggle("collapsed", !filtersOpen);
     });
     card.appendChild(tg);
     if (!filtersOpen) card.classList.add("collapsed");
@@ -1988,7 +1993,6 @@
 
   var lastView = state.view;
   var swapToken = 0;
-  var tabDir = 1;
 
   /* Смена экрана — всегда одна и та же: содержимое уходит, приходит новое.
      Переход браузера здесь пробовался и убран: он подменяет снимками всё окно,
@@ -2001,11 +2005,6 @@
     /* Указатель трогается сразу, не дожидаясь содержимого: он живёт в полосе
        вкладок, а она при смене вкладки не перерисовывается вовсе. */
     var tabMoved = state.view !== lastView;
-    /* В какую сторону ушли по полосе вкладок: +1 — на вкладку правее,
-       −1 — левее. Порядок берём из самой полосы, а не из списка в коде. */
-    var order = Array.prototype.map.call(
-      document.querySelectorAll(".tab"), function (t) { return t.dataset.view; });
-    tabDir = order.indexOf(state.view) >= order.indexOf(lastView) ? 1 : -1;
     lastView = state.view;
     syncTabs();
 
@@ -2014,10 +2013,17 @@
     lastScene = scene;
 
     if (moved) {
-      if (reduced()) {
+      /* Вкладка меняется сразу, без движения: новый экран просто стоит на
+         месте старого. Переезд и проявление здесь пробовались и сняты —
+         на телефоне важнее, чтобы экран появился в тот же миг. */
+      if (reduced() || tabMoved) {
         window.scrollTo(0, 0);
+        var m = document.getElementById("main");
+        m.classList.remove("entering");
+        m.classList.remove("leaving");
+        swapToken += 1;
         paint();
-      } else fadeSwap(tabMoved ? "tab" : state.openStudent ? "open" : "back");
+      } else fadeSwap(state.openStudent ? "open" : "back");
       return;
     }
 
@@ -2098,7 +2104,7 @@
       setTimeout(function () {
         if (mine !== swapToken) return;
         // прыжок к началу делаем на погасшем экране: его не видно
-        if (mode !== "tab") window.scrollTo(0, 0);
+        window.scrollTo(0, 0);
         main.classList.remove("leaving");
         paint();
         enter(main, IN_DY[mode]);
@@ -2108,60 +2114,7 @@
     /* Внутри одной вкладки (открыли карточку ученика) список наверх не мотаем:
        он пролетел бы весь на глазах. Между вкладками — наоборот, отматываем
        плавно, там это и просили. */
-    if (mode !== "tab") return swap();
-    toTop(function () {
-      if (mine === swapToken) slide();
-    });
-
-    /* Между вкладками — полный переезд, как при листании: старый экран
-       целиком уезжает за край, новый в то же время въезжает с другой
-       стороны. Перешли на вкладку правее — едет влево, левее — вправо, туда
-       же, куда указатель на полосе. Экран у нас один и перерисовывается на
-       месте, поэтому уезжает не он сам, а его снимок: копия разметки, которая
-       лежит поверх страницы только на время движения. Высота снимка — до низа
-       окна: к этому моменту страница отмотана наверх, ниже ничего не видно,
-       а длинная копия на миг удлинила бы страницу. */
-    function slide() {
-      var r = main.getBoundingClientRect();
-      var w = document.documentElement.clientWidth;
-
-      var ghost = main.cloneNode(true);
-      ghost.removeAttribute("id");
-      ghost.className = "main-ghost";
-      ghost.setAttribute("aria-hidden", "true");
-      ghost.style.left = r.left + "px";
-      ghost.style.width = r.width + "px";
-      ghost.style.setProperty("--slide-out", (-w * tabDir) + "px");
-
-      /* Снимок лежит в рамке шириной в окно, и рамка его обрезает: без неё
-         уезжающий вправо снимок на миг давал странице горизонтальную
-         прокрутку. */
-      var clip = document.createElement("div");
-      clip.className = "main-ghost-clip";
-      clip.style.top = (r.top + window.scrollY) + "px";
-      clip.style.height = Math.max(0, window.innerHeight - r.top) + "px";
-      clip.appendChild(ghost);
-      document.body.appendChild(clip);
-
-      main.classList.remove("entering");
-      main.classList.remove("leaving");
-      paint();
-      main.style.setProperty("--slide-in", (w * tabDir) + "px");
-      main.classList.remove("sliding");
-      void main.offsetWidth;
-      main.classList.add("sliding");
-
-      var done = false;
-      function end() {
-        if (done) return;
-        done = true;
-        clip.remove();
-        if (mine === swapToken) main.classList.remove("sliding");
-      }
-      ghost.addEventListener("animationend", end);
-      // вкладка в фоне анимаций не играет: убираем и по времени
-      setTimeout(end, 700);
-    }
+    swap();
   }
 
   /* Класс держится только на время движения. Оставленный навсегда, он держал бы

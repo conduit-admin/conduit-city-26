@@ -698,28 +698,3 @@ table.data tfoot td { border-top: 2px solid var(--black); }
 .tblock { padding: 14px 0; }
 .tblock:first-child { padding-top: 4px; }
 .tblock:last-child { padding-bottom: 4px; }
-
-/* ── смена экрана ─────────────────────────────────────────
-   Между вкладками — полный переезд: снимок старого экрана уезжает за край,
-   новый въезжает с другой стороны, оба разом и без проявления. Сторону и
-   расстояние (ширину окна) задаёт скрипт. Карточка ученика по-прежнему
-   приходит снизу. */
-.main-ghost-clip {
-  position: absolute;
-  left: 0;
-  right: 0;
-  z-index: 1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.main-ghost {
-  position: absolute;
-  top: 0;
-  animation: slideOut .44s cubic-bezier(.32, .72, .2, 1) both;
-}
-
-#main.sliding { animation: slideIn .44s cubic-bezier(.32, .72, .2, 1) both; }
-
-@keyframes slideOut { to { transform: translateX(var(--slide-out, -100vw)); } }
-@keyframes slideIn { from { transform: translateX(var(--slide-in, 100vw)); } }
