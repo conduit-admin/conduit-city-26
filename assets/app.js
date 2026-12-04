@@ -2267,7 +2267,7 @@
      не сходят.
 
      У строки рейтинга, вкладок, свёрнутого отбора и знака отклик свой. */
-  var NO_STROKE = "tr, .tab, .filters-toggle, .owner-mark, .sbar, .cum-col";
+  var NO_STROKE = "tr, .tab, .filters-toggle, .owner-mark, .sbar, .cum-col, .lik-flat";
 
   function stroke(node) {
     if (node.matches(NO_STROKE) || reduced()) return;
@@ -2276,11 +2276,13 @@
     var cs = getComputedStyle(node);
     var fx = document.createElement("i");
     fx.className = "stroke-fx";
-    fx.style.left = (r.left + window.scrollX) + "px";
-    fx.style.top = (r.top + window.scrollY) + "px";
-    fx.style.width = r.width + "px";
-    fx.style.height = r.height + "px";
-    fx.style.borderRadius = cs.borderRadius;
+    // на полпикселя шире кнопки: иначе из-под золота видна кромка её обводки
+    var pad = .5;
+    fx.style.left = (r.left + window.scrollX - pad) + "px";
+    fx.style.top = (r.top + window.scrollY - pad) + "px";
+    fx.style.width = (r.width + 2 * pad) + "px";
+    fx.style.height = (r.height + 2 * pad) + "px";
+    fx.style.borderRadius = "calc(" + cs.borderRadius.split(" ")[0] + " + " + pad + "px)";
     fx.addEventListener("animationend", function () { fx.remove(); });
     // вкладка в фоне анимаций не играет, и событие не придёт: убираем по времени
     setTimeout(function () { fx.remove(); }, 900);

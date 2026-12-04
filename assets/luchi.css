@@ -799,7 +799,6 @@ table.conduit tfoot td {
 
 .lik-row.lik-flat::after { content: none; }
 .lik-row.lik-flat:hover { filter: none; }
-.lik-row.lik-flat:hover .lik-title { text-decoration: underline; text-underline-offset: 3px; }
 
 .arch-zachet { margin-top: 18px; }
 
@@ -936,7 +935,7 @@ table.conduit tfoot td {
    у владельца сайта — лучи, малый знак «Лучезарности». */
 :root {
   --crown-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d='M2.500 19L1.500 6l6 5.500L12 3.500l4.500 8 6-5.500-1 13z'/%3E%3C/svg%3E");
-  --owner-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d='M12 1c1.200 6.300 4.700 9.800 11 11-6.300 1.200-9.800 4.700-11 11-1.200-6.300-4.700-9.800-11-11 6.300-1.200 9.800-4.700 11-11z'/%3E%3C/svg%3E");
+  --owner-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%226 6 88 88%22%3E%3Cpath d='M50.0 57.0L50.0 90.0M56.1 53.5L84.6 70.0M57.0 50.0L80.0 50.0M56.1 46.5L84.6 30.0M53.5 43.9L65.0 24.0M50.0 43.0L50.0 10.0M46.5 43.9L35.0 24.0M43.9 46.5L15.4 30.0M43.0 50.0L20.0 50.0M43.9 53.5L15.4 70.0' fill='none' stroke='black' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 .badge-leader,
@@ -1009,7 +1008,8 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
 /* ── значки по росту имени ────────────────────────────────
    Размер значка задан в долях кегля имени, а не в пикселях: в строке
    таблицы и в заголовке карточки ученика он одной пропорции с буквами.
-   Знак владельца — искра, фиолетовая: это его прежний цвет. */
+   Знак владельца — лучи знака «Лучезарности» из шапки, те же самые линии,
+   чёрным. */
 .badge-leader,
 .badge-admin {
   width: 1.05em;
@@ -1019,7 +1019,7 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
 .badge-admin {
   font-size: inherit;
   text-indent: -99em;
-  background: var(--violet);
+  background: var(--black);
 }
 
 /* ── рейтинг на телефоне ──────────────────────────────────
@@ -1036,3 +1036,8 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
 /* Отклик на нажатие: золото встаёт сразу и целиком, держится треть времени
    и растворяется. Раньше оно проявлялось постепенно, и под ним успевала
    мелькнуть уже сменившаяся чёрная обводка. */
+
+/* Золотой контур отклика на полпикселя шире кнопки с каждой стороны и на
+   пиксель толще её обводки: раньше он ложился точно по краю, и из-под него
+   тонкой кромкой выглядывала чёрная обводка. */
+.stroke-fx { border-width: 3px; }
