@@ -1030,13 +1030,6 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
   }
 }
 
-/* На телефоне плашки задач серии встают в один или два ряда. Место держится
-   под два, иначе при переключении серий дно листа прыгает. */
-@media (max-width: 560px) {
-  .schart-detail .series-mini,
-  .schart-detail .block-none { min-height: 70.25px; align-content: flex-start; }
-}
-
 /* ── карточка ученика: назад ──────────────────────────────
    Просто чёрная стрелка перед именем: без круга, без золотого отклика
    и без движения. */
@@ -1050,4 +1043,15 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
   background: center / 28px 28px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 12H4M11 5l-7 7 7 7' fill='none' stroke='%23141118' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   font-size: 0;
   cursor: pointer;
+}
+
+/* Корона — фиолетовая, как знак владельца: оба значка у имён одного цвета. */
+.badge-leader { background: var(--violet); }
+
+/* Рейтинг на телефоне: последний столбец, «Ср. балл», отодвинут от правого
+   края листа — подпись стояла к рамке вплотную. */
+@media (max-width: 560px) {
+  table.data.fixed th.c-avg { width: 70px; }
+  table.data.fixed th:last-child,
+  table.data.fixed td:last-child { padding-right: 14px; }
 }
