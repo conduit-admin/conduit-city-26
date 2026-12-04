@@ -1073,3 +1073,27 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
   .schart-detail .series-mini,
   .schart-detail .block-none { min-height: 70.25px; align-content: flex-start; }
 }
+
+/* ── карточка ученика: назад ──────────────────────────────
+   Круглая кнопка со стрелкой перед именем — такая же, как кнопки
+   скачивания: прозрачная в чёрной обводке. Возвращает в рейтинг. */
+.card-back {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 4px;
+  padding: 0 0 2px;
+  font: inherit;
+  font-size: 19px;
+  line-height: 1;
+  color: var(--black);
+  border: 2px solid var(--black);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.card-back:hover { background: var(--wash); }

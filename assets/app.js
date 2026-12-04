@@ -1687,6 +1687,15 @@
     var row = f.rows.filter(function (r) { return r.id === id; })[0];
 
     var sh = el("div", "section-head big");
+    // стрелка назад: из карточки в рейтинг, туда же, куда ведёт вкладка
+    var back = el("button", "card-back", "←");
+    back.type = "button";
+    back.setAttribute("aria-label", "Назад в рейтинг");
+    back.addEventListener("click", function () {
+      state.openStudent = null;
+      render();
+    });
+    sh.appendChild(back);
     sh.appendChild(nameCell("span", "section-title", student));
     host.appendChild(sh);
 
