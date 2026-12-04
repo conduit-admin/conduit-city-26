@@ -926,7 +926,8 @@ table.conduit tfoot td {
    (в полную силу), столбики серий (приглушённый) и строка первого места,
    которая вся набрана фиолетовым — без заливки и без обводки. */
 :root {
-  --violet: #7A45D1;
+  /* фиолетовый на сайте один — тот, что у столбиков серий */
+  --violet: #A593DC;
   --violet-soft: #A593DC;
 }
 
@@ -1048,26 +1049,28 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
 /* Корона — фиолетовая, как знак владельца: оба значка у имён одного цвета. */
 .badge-leader { background: var(--violet); }
 
-/* Рейтинг на телефоне: подпись «Ср. балл» отодвинута от правого края
-   листа — стояла к рамке вплотную. Только подпись: числа под ней на месте. */
-@media (max-width: 560px) {
-  table.data.fixed th:last-child { padding-right: 14px; }
+/* ── знак «МЦ»: двойной контур ────────────────────────────
+   Буквы — рисунок в index.html: Golos, жирный, без заливки, обведён двумя
+   линиями. Здесь его рост и шрифт. */
+.mc-letters {
+  font-family: "Golos Text", sans-serif;
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
-/* ── знак «МЦ»: двойная сплошная ──────────────────────────
-   Буквы — рисунок в index.html, здесь только его рост. */
 .brand-mc {
   display: inline-flex;
   align-items: center;
   height: 64px;
 }
 
-.brand-mc svg { display: block; height: 56px; width: auto; }
+.brand-mc svg { display: block; height: 64px; width: auto; }
 
 /* Строка «Всего» под рейтингом — крупнее: это итог, а не подпись. */
 table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--black); }
 
 @media (max-width: 560px) {
   .brand-mc { height: 48px; }
-  .brand-mc svg { height: 42px; }
+  .brand-mc svg { height: 48px; }
 }
