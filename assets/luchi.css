@@ -699,3 +699,56 @@ table.data tfoot td { border-top: 2px solid var(--black); }
   .brand-box { font-size: 50px; }
   .brand-mc { -webkit-text-stroke-width: 3.6px; }
 }
+
+/* ── цифры ────────────────────────────────────────────────
+   Все цифры на сайте — JetBrains Mono, остальное — Golos. Сделано не
+   обёрткой каждого числа, а порядком шрифтов: первым в списке стоит
+   семейство «JB Digits», в котором есть только десять знаков 0–9, и
+   браузер берёт из него цифры, а за буквами и знаками идёт дальше, в
+   Golos. Подмешать цифры в само семейство «Golos Text» не вышло: Golos
+   объявлен одним файлом на веса 400–700, а цифры — четырьмя файлами по
+   весу, и браузер не складывает такие объявления в один шрифт. Файлы
+   цифр по 1,3 КБ; режет их tools/digits_font.py. */
+
+@font-face {
+  font-family: "JB Digits";
+  src: url("fonts/jbmono-digits-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+
+@font-face {
+  font-family: "JB Digits";
+  src: url("fonts/jbmono-digits-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+
+@font-face {
+  font-family: "JB Digits";
+  src: url("fonts/jbmono-digits-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+
+@font-face {
+  font-family: "JB Digits";
+  src: url("fonts/jbmono-digits-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+
+:root {
+  --font-ui: "JB Digits", "Golos Text", "Segoe UI Variable Text", system-ui,
+    -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "JB Digits", "Golos Text", "Segoe UI Variable Display",
+    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
