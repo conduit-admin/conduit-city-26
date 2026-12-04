@@ -1042,3 +1042,34 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
    пиксель толще её обводки: раньше он ложился точно по краю, и из-под него
    тонкой кромкой выглядывала чёрная обводка. */
 .stroke-fx { border-width: 3px; }
+
+/* ── графики: выбранная серия подчёркнута ─────────────────
+   Номер выбранной серии не обведён, а подчёркнут чёрной чертой. Черта —
+   тень, а не рамка: номер от неё не сдвигается. */
+.sbar[aria-pressed="true"] .sbar-n,
+.cum-col[aria-pressed="true"] .sbar-n {
+  border-radius: 0;
+  background: none;
+  color: var(--black);
+  box-shadow: 0 2px 0 var(--black);
+}
+
+/* Разбор серии на телефоне — всегда в две строки: «Серия, дата, не был»
+   и под ней счёт. В одну строку они помещались не всегда, и дата или
+   «не был» переносились посреди; заодно высота разбора стала постоянной. */
+.dblock-name { white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .schart-detail .dblock-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+}
+
+/* На телефоне плашки задач серии встают в один или два ряда. Место держится
+   под два, иначе при переключении серий дно листа прыгает. */
+@media (max-width: 560px) {
+  .schart-detail .series-mini,
+  .schart-detail .block-none { min-height: 70.25px; align-content: flex-start; }
+}

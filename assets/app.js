@@ -2244,7 +2244,7 @@
      касание — не начало прокрутки, и на быстром тапе состояние успевает
      появиться и исчезнуть за несколько миллисекунд. Анимация же, раз начавшись,
      доигрывает до конца независимо от того, как долго держали палец. */
-  var TAPPABLE = "button:not(.mark), .chip, a.ghost-btn, a.lik-row, tr.clickable";
+  var TAPPABLE = "button:not(.mark), .chip, a.ghost-btn, a.lik-row, a.zt-get, tr.clickable";
 
   function enableTapFeedback() {
     document.addEventListener("pointerdown", function (e) {
@@ -2267,12 +2267,16 @@
      не сходят.
 
      У строки рейтинга, вкладок, свёрнутого отбора и знака отклик свой. */
-  var NO_STROKE = "tr, .tab, .filters-toggle, .owner-mark, .sbar, .cum-col, .lik-flat";
+  var NO_STROKE = "tr, .tab, .filters-toggle, .owner-mark, .sbar, .cum-col";
 
   function stroke(node) {
-    /* Строка задачника в архиве целиком не желтеет: отзывается её круглая
-       кнопка скачивания — золотое кольцо по её контуру. */
-    if (node.matches(".lik-flat")) node = node.querySelector(".lik-get") || node;
+    /* Желтеют только маленькие кнопки. Большая строка — задачник, листок,
+       раскрывающийся зачёт — целиком не отзывается: золотое кольцо встаёт
+       на её круглой кнопке справа, стрелке скачивания или разворота. */
+    if (node.matches(".lik-row")) {
+      node = node.querySelector(".lik-get");
+      if (!node) return;
+    }
     if (node.matches(NO_STROKE) || reduced()) return;
     var r = node.getBoundingClientRect();
     if (!r.width || !r.height) return;
