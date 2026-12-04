@@ -930,16 +930,6 @@ table.conduit tfoot td {
   .brand-mc { padding: 0; line-height: 48px; }
 }
 
-/* ── первое место ─────────────────────────────────────────
-   Строка лидера — платина: единственная металлическая строка в таблице,
-   как медаль. Заливка лежит на ячейках, скругление — на крайних. */
-table.data tbody tr:has(.rank-1) td,
-table.data tbody tr:has(.rank-1):hover td { background: #C3C8D1; }
-table.data tbody tr:has(.rank-1) td:first-child { border-radius: 10px 0 0 10px; }
-table.data tbody tr:has(.rank-1) td:last-child { border-radius: 0 10px 10px 0; }
-table.data tbody tr:has(.rank-1) .muted { color: var(--solid-dim); }
-.rank-1 + td.name .rowbar { background: var(--black); }
-
 /* ── значки у имён ────────────────────────────────────────
    Оба значка — чёрные силуэты по маске; рисунок задан переменной, чтобы
    менять его в одном месте. Корона — личный знак, не знак первого места;
@@ -969,64 +959,24 @@ table.data tbody tr:has(.rank-1) .muted { color: var(--solid-dim); }
   mask-image: var(--owner-icon);
 }
 
-/* ── архив: орнамент листа ────────────────────────────────
-   Заголовков у листов нет. Что за лист, говорит большой полупрозрачный
-   рисунок, который торчит из правого нижнего угла и обрезан краями: ель —
-   лагерь на природе, Казанский собор — кружок в городе. Это тот же
-   приём, что лучи на фоне: серый орнамент под текстом, а не значок.
-   Кнопки скачивания в этих листах без заливки, чтобы не вырезать в рисунке
-   белые круги. */
-.arch-list {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
+/* ── фиолетовый ───────────────────────────────────────────
+   Единственный цвет сайта кроме золота шапки. Три места: линия суммы очков
+   (в полную силу), столбики серий (приглушённый) и строка первого места,
+   которая вся набрана фиолетовым — без заливки и без обводки. */
+:root {
+  --violet: #7A45D1;
+  --violet-soft: #A593DC;
 }
 
-.arch-list::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  opacity: .09;
-  background: left top / 100% auto no-repeat;
-  pointer-events: none;
-}
+.cum-plot polyline { stroke: var(--violet); }
+.cum-dot { background: var(--violet); }
+.cum-dot.sel { background: #ffffff; box-shadow: inset 0 0 0 3px var(--violet); }
+.cum-val { color: var(--violet); }
 
-.arch-list-camp::after {
-  right: -84px;
-  bottom: -96px;
-  width: 200px;
-  height: 316px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 316%22%3E%3Cpath fill='%2523141118' d='M100 0L138 58H120L160 118H136L182 184H154L200 256H0L46 184H18L64 118H40L80 58H62Z'/%3E%3Cpath fill='%2523141118' d='M88 256h24v60H88z'/%3E%3C/svg%3E");
-}
+.sbar-fill { background: var(--violet-soft); }
 
-.arch-list-city::after {
-  right: -214px;
-  bottom: -34px;
-  width: 480px;
-  height: 264px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 220%22%3E%3Cpath fill='%2523141118' d='M198 0h4v16h-4ZM192 5h16v4h-16ZM194 16h12v16h-12ZM160 82A40 52 0 0 1 240 82ZM156 82h88v6h-88ZM164 88h6v26h-6ZM173 88h6v26h-6ZM182 88h6v26h-6ZM192 88h6v26h-6ZM201 88h6v26h-6ZM211 88h6v26h-6ZM220 88h6v26h-6ZM229 88h6v26h-6ZM158 114h84v6h-84ZM136 136L200 116L264 136ZM136 136h128v8H136ZM140.0 144h9v66h-9ZM162.2 144h9v66h-9ZM184.4 144h9v66h-9ZM206.6 144h9v66h-9ZM228.8 144h9v66h-9ZM251.0 144h9v66h-9ZM0 150h130v8h-130ZM0 142h130v4h-130ZM4.0 158h7v52h-7ZM18.4 158h7v52h-7ZM32.8 158h7v52h-7ZM47.2 158h7v52h-7ZM61.6 158h7v52h-7ZM76.0 158h7v52h-7ZM90.4 158h7v52h-7ZM104.8 158h7v52h-7ZM119.2 158h7v52h-7ZM270 150h130v8h-130ZM270 142h130v4h-130ZM274.0 158h7v52h-7ZM288.4 158h7v52h-7ZM302.8 158h7v52h-7ZM317.2 158h7v52h-7ZM331.6 158h7v52h-7ZM346.0 158h7v52h-7ZM360.4 158h7v52h-7ZM374.8 158h7v52h-7ZM389.2 158h7v52h-7ZM0 210h400v10H0Z'/%3E%3C/svg%3E");
-}
-
-.lik-flat .lik-get { background: transparent; }
-
-/* ── первое место: обводка ────────────────────────────────
-   Строка первого места — белая в чёрной обводке, как выбранная серия и
-   клетка с плюсом: на этом сайте так отмечено всё «вот это». Платиновая
-   заливка снята. Обводка собрана из внутренних теней ячеек. */
 table.data tbody tr:has(.rank-1) td,
-table.data tbody tr:has(.rank-1):hover td {
-  background: none;
-  box-shadow: inset 0 2px 0 var(--black), inset 0 -2px 0 var(--black);
-}
-
-table.data tbody tr:has(.rank-1) td:first-child,
-table.data tbody tr:has(.rank-1):hover td:first-child {
-  box-shadow: inset 0 2px 0 var(--black), inset 0 -2px 0 var(--black), inset 2px 0 0 var(--black);
-}
-
-table.data tbody tr:has(.rank-1) td:last-child,
-table.data tbody tr:has(.rank-1):hover td:last-child {
-  box-shadow: inset 0 2px 0 var(--black), inset 0 -2px 0 var(--black), inset -2px 0 0 var(--black);
-}
-
-table.data tbody tr:has(.rank-1) .muted { color: var(--ink-muted); }
+table.data tbody tr:has(.rank-1) .rank-num,
+table.data tbody tr:has(.rank-1) .muted,
+table.data tbody tr:has(.rank-1) td.score { color: var(--violet); }
+.rank-1 + td.name .rowbar { background: var(--violet); }

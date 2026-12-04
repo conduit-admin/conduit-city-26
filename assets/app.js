@@ -2267,7 +2267,7 @@
      не сходят.
 
      У строки рейтинга, вкладок, свёрнутого отбора и знака отклик свой. */
-  var NO_STROKE = "tr, .tab, .filters-toggle, .owner-mark";
+  var NO_STROKE = "tr, .tab, .filters-toggle, .owner-mark, .sbar, .cum-col";
 
   function stroke(node) {
     if (node.matches(NO_STROKE) || reduced()) return;
