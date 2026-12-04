@@ -1074,3 +1074,12 @@ table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--black
   .brand-mc { height: 48px; }
   .brand-mc svg { height: 48px; }
 }
+
+/* ── вкладки на телефоне ──────────────────────────────────
+   Пилюля во всю ширину была выше и тяжелее всего на экране. Здесь она ниже
+   и мельче набрана — ростом с плашку фильтра под ней. */
+@media (max-width: 720px) {
+  .tabs { padding: 3px 4px; margin-bottom: 14px; }
+  .tab { font-size: 14.5px; padding-top: 7px; padding-bottom: 8px; }
+  .tabs::before { bottom: 6px; }
+}
