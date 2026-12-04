@@ -1691,9 +1691,13 @@
     var back = el("button", "card-back", "←");
     back.type = "button";
     back.setAttribute("aria-label", "Назад в рейтинг");
+    // стрелка сначала уезжает влево, потом страница меняется: иначе сдвига не видно
     back.addEventListener("click", function () {
-      state.openStudent = null;
-      render();
+      back.classList.add("go");
+      setTimeout(function () {
+        state.openStudent = null;
+        render();
+      }, 150);
     });
     sh.appendChild(back);
     sh.appendChild(nameCell("span", "section-title", student));
@@ -2276,7 +2280,7 @@
      не сходят.
 
      У строки рейтинга, вкладок, свёрнутого отбора и знака отклик свой. */
-  var NO_STROKE = "tr, .tab, .filters-toggle, .owner-mark, .sbar, .cum-col";
+  var NO_STROKE = "tr, .tab, .filters-toggle, .owner-mark, .sbar, .cum-col, .card-back";
 
   function stroke(node) {
     /* Желтеют только маленькие кнопки. Большая строка — задачник, листок,
