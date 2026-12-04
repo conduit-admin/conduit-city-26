@@ -674,3 +674,28 @@ table.data tfoot td { border-top: 2px solid var(--black); }
 .tblock { padding: 14px 0; }
 .tblock:first-child { padding-top: 4px; }
 .tblock:last-child { padding-bottom: 4px; }
+
+/* ── знак «МЦ» ────────────────────────────────────────────
+   Контурные буквы: белые, в чёрной обводке 2 px — той же, что у листов.
+   Обводка у текста ложится по центру контура и съедает половину толщины
+   внутрь буквы, поэтому начертание самое жирное и кегль чуть больше.
+   paint-order ставит заливку поверх обводки там, где браузер это умеет:
+   тогда внутрь буква не худеет вовсе. */
+.brand-box { font-size: 62px; }
+.brand-mc {
+  margin-right: 0;
+  font-weight: 900;
+  letter-spacing: .03em;
+  color: #ffffff;
+  -webkit-text-stroke: 4px var(--black);
+  paint-order: stroke fill;
+}
+
+@supports not (paint-order: stroke fill) {
+  .brand-mc { -webkit-text-stroke-width: 2px; }
+}
+
+@media (max-width: 560px) {
+  .brand-box { font-size: 50px; }
+  .brand-mc { -webkit-text-stroke-width: 3.6px; }
+}
