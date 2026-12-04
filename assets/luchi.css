@@ -1048,10 +1048,26 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
 /* Корона — фиолетовая, как знак владельца: оба значка у имён одного цвета. */
 .badge-leader { background: var(--violet); }
 
-/* Рейтинг на телефоне: последний столбец, «Ср. балл», отодвинут от правого
-   края листа — подпись стояла к рамке вплотную. */
+/* Рейтинг на телефоне: подпись «Ср. балл» отодвинута от правого края
+   листа — стояла к рамке вплотную. Только подпись: числа под ней на месте. */
 @media (max-width: 560px) {
-  table.data.fixed th.c-avg { width: 70px; }
-  table.data.fixed th:last-child,
-  table.data.fixed td:last-child { padding-right: 14px; }
+  table.data.fixed th:last-child { padding-right: 14px; }
+}
+
+/* ── знак «МЦ»: двойная сплошная ──────────────────────────
+   Буквы — рисунок в index.html, здесь только его рост. */
+.brand-mc {
+  display: inline-flex;
+  align-items: center;
+  height: 64px;
+}
+
+.brand-mc svg { display: block; height: 56px; width: auto; }
+
+/* Строка «Всего» под рейтингом — крупнее: это итог, а не подпись. */
+table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--black); }
+
+@media (max-width: 560px) {
+  .brand-mc { height: 48px; }
+  .brand-mc svg { height: 42px; }
 }
