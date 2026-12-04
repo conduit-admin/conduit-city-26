@@ -645,15 +645,12 @@
        начала: сюда приходят за местом в рейтинге, а два десятка ярлыков тем
        занимали весь первый экран. Строка говорит, что сейчас отобрано, —
        свёрнутый отбор не должен прятать то, что он что-то отсекает. */
-    if (filtersOpen === null) {
-      filtersOpen = !(window.matchMedia &&
-        window.matchMedia("(max-width: 560px)").matches);
-    }
+    if (filtersOpen === null) filtersOpen = false;
     var nSeries = realSeries().length;
     var tg = el("button", "filters-toggle");
     tg.type = "button";
     tg.setAttribute("aria-expanded", filtersOpen ? "true" : "false");
-    tg.appendChild(el("span", "filters-toggle-title", "Отбор"));
+    tg.appendChild(el("span", "filters-toggle-title", "Фильтр"));
     tg.appendChild(el("span", "filters-toggle-sum",
       (state.leaves.size === LEAVES.length ? "все темы"
         : "тем " + state.leaves.size + " из " + LEAVES.length) +
@@ -1775,22 +1772,26 @@
     return line;
   }
 
-  /* По сериям — что именно взято в каждой. Одни итоги говорят меньше: по
-     номерам задач видно, дорогие человек берёт или много дешёвых, и какая
-     серия ему не далась. Итоги стоят в шапке серии. */
+  /* По сериям — график и разбор одной серии под ним. Столбец серии: серое —
+     сколько очков в ней можно было взять, чёрное — сколько взято. Нажатие на
+     столбец показывает, что именно взято: номера задач с ценой, штрафы на
+     своих местах. Раньше все серии стояли списком друг под другом — к зиме
+     это два экрана, и хода по времени в нём не видно. Сведения те же, только
+     по одной серии за раз; сначала открыта последняя. */
   function seriesBlocks(id) {
-    var card = el("div", "card");
+    var card = el("div", "card schart-card");
+    var rows = [];
 
     realSeries().forEach(function (s) {
       // серия, в списке которой его не было, к нему и не относится
       if (rosterOf(s).indexOf(id) === -1) return;
-      var mine = [], chips = [], total = 0, score = 0, ceiling = 0;
+      var mine = 0, chips = [], total = 0, score = 0, ceiling = 0;
       UNITS.forEach(function (u) {
         if (u.sn !== s.n) return;
         total += 1;
         ceiling += u.weight;
         if (u.solverSet.has(id)) {
-          mine.push(u);
+          mine += 1;
           chips.push({ u: u, text: " +" + unitValue(u, id) });
           score += unitValue(u, id);
         } else if (u.fined.has(id)) {
@@ -1798,40 +1799,86 @@
           score -= PENALTY;
         }
       });
-
-      var block = el("div", "tblock");
-
-      var head = el("div", "dblock-head");
-      var name = el("span", "dblock-name", "Серия " + seriesNo(s));
-      name.appendChild(el("span", "dblock-date", prettyDate(s.date, true)));
-      // пропуск отмечаем, приход — нет: он и так виден по плюсам
-      if (attended(s) && !wasThere(s, id)) {
-        name.appendChild(el("span", "dblock-miss", "не был"));
-      }
-      head.appendChild(name);
-      head.appendChild(el("span", "dblock-val",
-        mine.length + " / " + total + " · " + num(score) + " / " + num(ceiling)));
-      block.appendChild(head);
-
-      // штраф стоит среди плюсов, на месте своей задачи
-      if (chips.length) {
-        var box = el("div", "series-mini");
-        chips.forEach(function (c) {
-          var chip = el("span", "smini" + (c.fine ? " fine" : ""));
-          chip.appendChild(el("b", null, c.u.id));
-          chip.appendChild(document.createTextNode(c.text));
-          if (c.fine) chip.appendChild(el("span", "sr-only", " — штраф"));
-          box.appendChild(chip);
-        });
-        block.appendChild(box);
-      } else {
-        block.appendChild(el("div", "block-none", "ни одной"));
-      }
-
-      card.appendChild(block);
+      rows.push({
+        s: s, mine: mine, total: total, score: score, ceiling: ceiling, chips: chips,
+        miss: attended(s) && !wasThere(s, id)
+      });
     });
 
+    if (!rows.length) return card;
+
+    var top = 1;
+    rows.forEach(function (r) { if (r.ceiling > top) top = r.ceiling; });
+
+    var chart = el("div", "schart");
+    chart.setAttribute("role", "group");
+    chart.setAttribute("aria-label", "Очки по сериям");
+    var detail = el("div", "schart-detail");
+    var bars = [];
+
+    function show(i) {
+      bars.forEach(function (b, j) {
+        b.setAttribute("aria-pressed", j === i ? "true" : "false");
+      });
+      detail.textContent = "";
+      detail.appendChild(seriesBlock(rows[i]));
+    }
+
+    rows.forEach(function (r, i) {
+      var b = el("button", "sbar" + (r.miss ? " miss" : ""));
+      b.type = "button";
+      b.setAttribute("aria-label", "Серия " + seriesNo(r.s) + ": " +
+        num(r.score) + " из " + num(r.ceiling) + (r.miss ? ", не был" : ""));
+      b.appendChild(el("span", "sbar-val", num(r.score)));
+      var track = el("span", "sbar-track");
+      var cap = el("span", "sbar-cap");
+      cap.style.height = (r.ceiling / top * 100) + "%";
+      var fill = el("span", "sbar-fill");
+      fill.style.height = (Math.max(r.score, 0) / top * 100) + "%";
+      track.appendChild(cap);
+      track.appendChild(fill);
+      b.appendChild(track);
+      b.appendChild(el("span", "sbar-n", String(seriesNo(r.s))));
+      b.addEventListener("click", function () { show(i); });
+      bars.push(b);
+      chart.appendChild(b);
+    });
+
+    card.appendChild(chart);
+    card.appendChild(el("div", "schart-legend",
+      "Чёрное — набрано, серое — можно было. Зачёркнут номер — не был на занятии."));
+    card.appendChild(detail);
+    show(rows.length - 1);
     return card;
+  }
+
+  function seriesBlock(r) {
+    var block = el("div", "tblock");
+
+    var head = el("div", "dblock-head");
+    var name = el("span", "dblock-name", "Серия " + seriesNo(r.s));
+    name.appendChild(el("span", "dblock-date", prettyDate(r.s.date, true)));
+    if (r.miss) name.appendChild(el("span", "dblock-miss", "не был"));
+    head.appendChild(name);
+    head.appendChild(el("span", "dblock-val",
+      "задач " + r.mine + " из " + r.total + " · очков " + num(r.score) + " из " + num(r.ceiling)));
+    block.appendChild(head);
+
+    // штраф стоит среди плюсов, на месте своей задачи
+    if (r.chips.length) {
+      var box = el("div", "series-mini");
+      r.chips.forEach(function (c) {
+        var chip = el("span", "smini" + (c.fine ? " fine" : ""));
+        chip.appendChild(el("b", null, c.u.id));
+        chip.appendChild(document.createTextNode(c.text));
+        if (c.fine) chip.appendChild(el("span", "sr-only", " — штраф"));
+        box.appendChild(chip);
+      });
+      block.appendChild(box);
+    } else {
+      block.appendChild(el("div", "block-none", "ни одной"));
+    }
+    return block;
   }
 
   function statFor(keys, studentId) {
