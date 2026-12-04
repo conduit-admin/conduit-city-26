@@ -1051,14 +1051,14 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
 /* Корона — фиолетовая, как знак владельца: оба значка у имён одного цвета. */
 .badge-leader { background: var(--violet); }
 
-/* ── знак «МЦ»: двойной контур ────────────────────────────
-   Буквы — рисунок в index.html: Golos, жирный, без заливки, обведён двумя
-   линиями. Здесь его рост и шрифт. */
+/* ── знак «МЦ»: контурные буквы ───────────────────────────
+   Буквы — рисунок в index.html: Golos, жирный, без заливки, один жирный
+   контур. Здесь его рост и шрифт. */
 .mc-letters {
   font-family: "Golos Text", sans-serif;
   font-size: 60px;
   font-weight: 700;
-  letter-spacing: 9px;
+  letter-spacing: 3px;
 }
 
 .brand-mc {
@@ -1084,4 +1084,15 @@ table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--black
   .tabs { padding: 3px 4px; margin-bottom: 14px; }
   .tab { font-size: 14.5px; padding-top: 7px; padding-bottom: 8px; }
   .tabs::before { bottom: 6px; }
+}
+
+/* ── кондуит: столбец имён ────────────────────────────────
+   Чуть шире прежнего: самое длинное имя со значком помещается целиком,
+   без многоточия. */
+@media (max-width: 560px) {
+  table.conduit th.pname, table.conduit td.pname { min-width: 186px; max-width: 186px; }
+}
+
+@media (min-width: 561px) and (max-width: 999px) {
+  table.conduit th.pname, table.conduit td.pname { min-width: 216px; max-width: 216px; }
 }

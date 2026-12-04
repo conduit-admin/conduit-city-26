@@ -12,32 +12,19 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23635bff'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%23fcfcfb' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v=202611162058">
-<link rel="stylesheet" href="assets/luchi.css?v=202612061100">
+<link rel="stylesheet" href="assets/luchi.css?v=202612061210">
 <meta name="build" content="202611162058">
 </head>
 <body>
 <div class="wrap">
   <header class="topbar">
     <div class="brand-box">
-      <!-- «МЦ» — контурные буквы, и сам контур двойной: две линии снаружи
-           от края буквы, с просветом между ними. Внутрь буквы ничего не
-           заходит: в узких местах «М» линии там слипались. Жирнее самого
-           шрифта буквы сделаны тем, что обе линии отодвинуты от края наружу.
-           Маска, по слоям: внешняя линия, просвет, внутренняя линия, сама
-           буква вынута. -->
+      <!-- «МЦ» — контурные буквы: заливки нет, один жирный контур. Рисунок,
+           а не текст с обводкой: так толщина контура одна в любом браузере. -->
       <span class="brand-mc" role="img" aria-label="МЦ">
-        <svg viewBox="0 0 126 72" aria-hidden="true">
-          <defs>
-            <mask id="mc-double" maskUnits="userSpaceOnUse" x="0" y="0" width="126" height="72">
-              <g class="mc-letters" stroke-linejoin="miter">
-                <text x="8" y="56" fill="none" stroke="#fff" stroke-width="14.4">МЦ</text>
-                <text x="8" y="56" fill="#000" stroke="#000" stroke-width="9.2">МЦ</text>
-                <text x="8" y="56" fill="none" stroke="#fff" stroke-width="5.6">МЦ</text>
-                <text x="8" y="56" fill="#000" stroke="#000" stroke-width="0.6">МЦ</text>
-              </g>
-            </mask>
-          </defs>
-          <rect width="126" height="72" fill="currentColor" mask="url(#mc-double)"/>
+        <svg viewBox="0 0 110 72" aria-hidden="true">
+          <text class="mc-letters" x="5" y="56" fill="none" stroke="currentColor"
+                stroke-width="4.5" stroke-linejoin="miter">МЦ</text>
         </svg>
       </span>
     </div>
