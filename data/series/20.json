@@ -3,7 +3,7 @@
   "series": 20,
   "given": "2026-12-02",
   "date": "2026-12-05",
-  "held": false,
+  "held": true,
   "title": "Серия 20",
   "roster": [
     "aksenova-elizaveta",
@@ -43,10 +43,8 @@
   ],
   "present": [
     "aksenova-elizaveta",
-    "arhipov-aleksandr",
     "afanasev-igor",
     "babain-yuriy",
-    "boyko-gleb",
     "budyanskiy-mihail",
     "burovik-nelli",
     "velichko-platon",
@@ -55,19 +53,16 @@
     "zhuchkov-saveliy",
     "zarechnyuk-georgiy",
     "karonov-mihail",
-    "karev-denis",
     "kovalev-artem",
     "korsunov-bogdan",
     "kostylev-konstantin",
     "kuchinskaya-ekaterina",
     "larionova-natalya",
-    "lyubimov-slaven",
     "malyshev-saveliy",
     "mahrov-aleksandr",
     "novoselov-maksim",
     "osipova-viktoriya",
     "pogorelov-denis",
-    "ponomareva-eva",
     "rudakova-vasilisa",
     "strelkov-sergey",
     "titov-viktor",
@@ -122,31 +117,73 @@
     }
   ],
   "solved": {
-    "aksenova-elizaveta": [],
+    "aksenova-elizaveta": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
     "arhipov-aleksandr": [],
-    "afanasev-igor": [],
+    "afanasev-igor": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "7"
+    ],
     "babain-yuriy": [],
     "boyko-gleb": [],
-    "budyanskiy-mihail": [],
-    "burovik-nelli": [],
-    "velichko-platon": [],
+    "budyanskiy-mihail": [
+      "6",
+      "7"
+    ],
+    "burovik-nelli": [
+      "1",
+      "3",
+      "5",
+      "7"
+    ],
+    "velichko-platon": [
+      "1"
+    ],
     "gavrilov-aleksandr": [],
-    "gulev-maksim": [],
-    "zhuchkov-saveliy": [],
+    "gulev-maksim": [
+      "1"
+    ],
+    "zhuchkov-saveliy": [
+      "1",
+      "4"
+    ],
     "zarechnyuk-georgiy": [],
-    "karonov-mihail": [],
+    "karonov-mihail": [
+      "1",
+      "7"
+    ],
     "karev-denis": [],
     "kovalev-artem": [],
-    "korsunov-bogdan": [],
+    "korsunov-bogdan": [
+      "6",
+      "7"
+    ],
     "kostylev-konstantin": [],
     "kuchinskaya-ekaterina": [],
-    "larionova-natalya": [],
+    "larionova-natalya": [
+      "7"
+    ],
     "lyubimov-slaven": [],
-    "malyshev-saveliy": [],
+    "malyshev-saveliy": [
+      "4",
+      "6"
+    ],
     "mahrov-aleksandr": [],
     "novoselov-maksim": [],
     "osipova-viktoriya": [],
-    "pogorelov-denis": [],
+    "pogorelov-denis": [
+      "1",
+      "2"
+    ],
     "ponomareva-eva": [],
     "rudakova-vasilisa": [],
     "strelkov-sergey": [],
