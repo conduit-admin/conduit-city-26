@@ -187,11 +187,29 @@
     "ponomareva-eva": [],
     "rudakova-vasilisa": [],
     "strelkov-sergey": [],
-    "titov-viktor": [],
-    "titov-dmitriy": [],
-    "ushakov-sevastyan": [],
-    "celikov-aleksandr": [],
-    "shipilov-andrey": [],
+    "titov-viktor": [
+      "1",
+      "2",
+      "5",
+      "6",
+      "7"
+    ],
+    "titov-dmitriy": [
+      "1",
+      "5",
+      "6",
+      "7"
+    ],
+    "ushakov-sevastyan": [
+      "1"
+    ],
+    "celikov-aleksandr": [
+      "1",
+      "5"
+    ],
+    "shipilov-andrey": [
+      "1"
+    ],
     "shirtanova-valeriya": []
   },
   "pdf": {
