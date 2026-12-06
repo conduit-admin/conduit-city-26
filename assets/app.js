@@ -2338,7 +2338,12 @@
   /* Переключатель темы. Тему до отрисовки уже поставил скрипт в <head> —
      меткой data-theme на <html>; здесь её только меняют. Нажатие запоминает
      выбор в localStorage, и дальше он важнее системы. Пока выбора нет, тема
-     идёт за системой и на лету: сменилась настройка — сменилась и страница. */
+     идёт за системой и на лету: сменилась настройка — сменилась и страница.
+     Ключ с именем сайта: все сайты владельца живут на одном адресе
+     conduit-admin.github.io, и localStorage у них общий — голый «theme»
+     подхватил бы чужой выбор. Тот же ключ читает скрипт в <head>. */
+  var THEME_KEY = "conduit-city-26:theme";
+
   function enableThemeSwitch() {
     var btn = document.querySelector(".theme-switch");
     if (!btn) return;
@@ -2347,7 +2352,7 @@
     var media = window.matchMedia("(prefers-color-scheme: dark)");
 
     function saved() {
-      try { return localStorage.getItem("theme"); } catch (e) { return null; }
+      try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; }
     }
 
     function show(theme) {
@@ -2360,7 +2365,7 @@
 
     btn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      try { localStorage.setItem("theme", next); } catch (e) {}
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
       show(next);
     });
 
