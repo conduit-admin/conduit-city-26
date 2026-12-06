@@ -2368,24 +2368,56 @@
        новую тему, и новый кадр раскрывается окружностью с центром в знаке —
        там же, где сходятся лучи фона, — пока не накроет весь экран. Где
        перехода браузера нет или движение выключено в системе, тема меняется
-       сразу. Смена за системой идёт без круга: знак никто не нажимал. */
+       сразу. Смена за системой идёт без круга: знак никто не нажимал.
+
+       Центр и радиус круга считаются в координатах кадра, а не окна. На
+       телефоне кадр больше окна — он захватывает и место под строкой
+       адреса, — и его начало может не совпадать с началом окна: круг,
+       посчитанный по окну, выходил мимо знака, не доходил до края и в конце
+       обрывался. Поэтому знак на время перехода снимается отдельным слоем:
+       браузер сам кладёт этот слой на кадр, и его место — точный центр
+       круга в нужных координатах, а размер кадра даёт радиус. */
     var CIRCLE_MS = 550;
 
     function switchTo(theme) {
       if (!document.startViewTransition || reduced()) { show(theme); return; }
-      var b = btn.getBoundingClientRect();
-      var x = b.left + b.width / 2;
-      var y = b.top + b.height / 2;
-      var r = Math.ceil(Math.hypot(Math.max(x, window.innerWidth - x),
-                                   Math.max(y, window.innerHeight - y)));
-      var at = "px at " + x + "px " + y + "px)";
+      btn.style.viewTransitionName = "theme-origin";
       var vt = document.startViewTransition(function () { show(theme); });
       vt.ready.then(function () {
+        var c = circleFrom();
+        var at = "px at " + c.x + "px " + c.y + "px)";
         root.animate(
-          { clipPath: ["circle(0" + at, "circle(" + r + at] },
+          { clipPath: ["circle(0" + at, "circle(" + c.r + at] },
           { duration: CIRCLE_MS, easing: "cubic-bezier(.4, 0, .2, 1)",
             pseudoElement: "::view-transition-new(root)" });
       }).catch(function () { /* переход прерван — тема уже стоит */ });
+      vt.finished.then(unname, unname);
+    }
+
+    function unname() { btn.style.viewTransitionName = ""; }
+
+    function circleFrom() {
+      var mark = getComputedStyle(root, "::view-transition-group(theme-origin)");
+      var frame = getComputedStyle(root, "::view-transition-group(root)");
+      var m = /matrix\(([^)]+)\)/.exec(mark.transform);
+      var w = parseFloat(mark.width), h = parseFloat(mark.height);
+      var W = parseFloat(frame.width), H = parseFloat(frame.height);
+      var x, y;
+      if (m && w && h) {
+        var p = m[1].split(",");
+        x = parseFloat(p[4]) + w / 2;
+        y = parseFloat(p[5]) + h / 2;
+      } else {
+        var b = btn.getBoundingClientRect();
+        x = b.left + b.width / 2;
+        y = b.top + b.height / 2;
+      }
+      if (!W || !H) {
+        W = window.innerWidth;
+        H = Math.max(window.innerHeight, screen.height || 0);
+      }
+      var r = Math.hypot(Math.max(x, W - x), Math.max(y, H - y));
+      return { x: x, y: y, r: Math.ceil(r) + 2 };
     }
 
     btn.addEventListener("click", function () {
