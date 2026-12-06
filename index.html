@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff">
 <!-- Тема — до отрисовки, иначе тёмная вспыхнет белым: сохранённый выбор
-     переключателя, а без него настройка системы. Метка data-theme на <html>,
+     нажатием на знак, а без него настройка системы. Метка data-theme на <html>,
      по ней и работает тёмный набор в luchi.css. -->
 <script>
 (function () {
@@ -26,7 +26,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='7' width='22' height='22' rx='5.5' fill='%23A593DC'/%3E%3Crect x='3' y='3' width='22' height='22' rx='5.5' fill='%23fff' stroke='%23141118' stroke-width='2.4'/%3E%3Cpath d='M14 9v10M9 14h10' stroke='%23141118' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v=202611162058">
-<link rel="stylesheet" href="assets/luchi.css?v=202612070200">
+<link rel="stylesheet" href="assets/luchi.css?v=202612070230">
 <meta name="build" content="202611162058">
 </head>
 <body>
@@ -47,12 +47,13 @@
     </div>
     <div class="spacer"></div>
     <!-- Знак владельца — тот же, что на остальных его сайтах; эталон
-         manim/channel/logo.svg в хранилище. Кнопка, а не ссылка: вести ей
-         некуда, нажатие только вспыхивает лучами. Под знаком — лучи фона:
-         они сходятся ровно в его центре, поэтому привязаны к нему, а не к окну. -->
+         manim/channel/logo.svg в хранилище. Кнопка, а не ссылка: нажатие
+         вспыхивает лучами и меняет тему — новая раскрывается кругом из его
+         центра. Под знаком — лучи фона: они сходятся ровно в его центре,
+         поэтому привязаны к нему, а не к окну. -->
     <span class="owner">
       <span class="owner-rays" aria-hidden="true"></span>
-      <button class="owner-mark" type="button" aria-label="Лучезарность">
+      <button class="owner-mark" type="button" aria-label="Лучезарность: тёмная тема" aria-pressed="false">
         <svg class="owner-logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
           <circle cx="50" cy="50" r="50" fill="#000"/>
           <g class="owner-logo-rays" stroke="#FDD17A" stroke-width="2.6">
@@ -79,17 +80,11 @@
     <button class="tab" type="button" data-view="rating" aria-selected="true">Рейтинг</button>
     <button class="tab" type="button" data-view="series" aria-selected="false">Серии</button>
     <button class="tab" type="button" data-view="archive" aria-selected="false">Архив</button>
-    <!-- Переключатель темы: днём луна, ночью солнце. Не вкладка — класса tab
-         у него нет, и указатель вкладок его не замечает. -->
-    <button class="theme-switch" type="button" aria-label="Тёмная тема" aria-pressed="false">
-      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
-      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-    </button>
   </nav>
 
   <main id="main"></main>
 </div>
 <script src="assets/icons.js?v=202611162058"></script>
-<script src="assets/app.js?v=202612070200"></script>
+<script src="assets/app.js?v=202612070230"></script>
 </body>
 </html>

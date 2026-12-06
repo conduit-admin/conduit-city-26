@@ -166,7 +166,9 @@ html { background: var(--page); }
 }
 
 /* Знак: 64 пункта, жёлтое кольцо цвета его лучей — как на остальных сайтах.
-   Нажатие вспыхивает лучами внутри знака. */
+   Нажатие вспыхивает лучами внутри знака и меняет тему: новая раскрывается
+   кругом из его центра (app.js). Выбор помнится в localStorage
+   («conduit-city-26:theme»); пока его нет, тема идёт за системой. */
 .owner-mark {
   appearance: none;
   display: block;
@@ -176,6 +178,7 @@ html { background: var(--page); }
   background: none;
   line-height: 0;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .owner-mark:focus-visible { outline: 2px solid var(--line); outline-offset: 5px; }
@@ -1184,62 +1187,6 @@ table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--line)
   mix-blend-mode: normal;
 }
 
-/* ── переключатель темы ───────────────────────────────────
-   Последняя ячейка пилюли вкладок: днём луна, ночью солнце — значок того,
-   куда переключит. От вкладок отделён короткой чертой: он не вкладка,
-   указатель на него не переезжает, и золотом он не загорается. Пилюля
-   чёрная в обеих темах, поэтому и цвета у него одни — как у невыбранной
-   вкладки. Выбор помнится в localStorage («conduit-city-26:theme»); пока
-   его нет, тема идёт за системой. */
-.theme-switch {
-  appearance: none;
-  position: relative;
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 2px;
-  padding: 0 14px 0 12px;
-  border: 0;
-  border-radius: 0 999px 999px 0;
-  background: none;
-  color: #b9b4c2;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.theme-switch::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 28%;
-  bottom: 28%;
-  width: 1.5px;
-  background: #48464F;
-}
-
-.theme-switch:hover { color: #ffffff; }
-.theme-switch:focus { outline: none; }
-.theme-switch:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
-
-.theme-switch svg { display: block; width: 19px; height: 19px; }
-.theme-switch .i-moon { fill: currentColor; }
-.theme-switch .i-sun {
-  display: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-[data-theme="dark"] .theme-switch .i-moon { display: none; }
-[data-theme="dark"] .theme-switch .i-sun { display: block; }
-
-@media (max-width: 720px) {
-  .theme-switch { padding: 0 11px 0 9px; }
-  .theme-switch svg { width: 17px; height: 17px; }
-}
-
 /* ── чернила на металле ───────────────────────────────────
    У металла свои чернила, не те, что у страницы: днём плашка светлая
    и на ней всё чёрное, ночью она графитовая и на ней всё молочное. Поэтому
@@ -1270,8 +1217,8 @@ table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--line)
    светлой — плашке берёт как раз их.
 
    Тему выбирает не медиазапрос, а метка data-theme на <html>: её ставит
-   скрипт в <head> до отрисовки — сохранённый выбор переключателя, а без него
-   настройку системы. Так переключатель может спорить с системой. */
+   скрипт в <head> до отрисовки — выбор, сохранённый нажатием на знак, а без него
+   настройку системы. Так выбор может спорить с системой. */
 :root[data-theme="dark"] {
   color-scheme: dark;
 
