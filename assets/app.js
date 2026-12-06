@@ -2363,10 +2363,34 @@
 
     show(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
 
+    /* Смена по нажатию — кругом от переключателя: браузер снимает кадр «до»,
+       ставит новую тему, и новый кадр раскрывается окружностью с центром
+       в значке, пока не накроет весь экран. Где перехода браузера нет или
+       движение выключено в системе, тема меняется сразу. Смена за системой
+       идёт без круга: переключатель никто не нажимал. */
+    var CIRCLE_MS = 550;
+
+    function switchTo(theme) {
+      if (!document.startViewTransition || reduced()) { show(theme); return; }
+      var b = btn.getBoundingClientRect();
+      var x = b.left + b.width / 2;
+      var y = b.top + b.height / 2;
+      var r = Math.ceil(Math.hypot(Math.max(x, window.innerWidth - x),
+                                   Math.max(y, window.innerHeight - y)));
+      var at = "px at " + x + "px " + y + "px)";
+      var vt = document.startViewTransition(function () { show(theme); });
+      vt.ready.then(function () {
+        root.animate(
+          { clipPath: ["circle(0" + at, "circle(" + r + at] },
+          { duration: CIRCLE_MS, easing: "cubic-bezier(.4, 0, .2, 1)",
+            pseudoElement: "::view-transition-new(root)" });
+      }).catch(function () { /* переход прерван — тема уже стоит */ });
+    }
+
     btn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-      show(next);
+      switchTo(next);
     });
 
     var follow = function (e) {
