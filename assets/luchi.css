@@ -1087,11 +1087,11 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
 /* Корона — фиолетовая, как знак владельца: оба значка у имён одного цвета. */
 .badge-leader { background: var(--violet); }
 
-/* ── знак «МЦ»: контур с тенью ────────────────────────────
-   Буквы — рисунок в index.html: Golos, жирный, белые в чёрном контуре,
-   под ними фиолетовая тень. Здесь его рост, шрифт и цвета. */
-.mc-shadow { fill: var(--violet); }
-.mc-face { fill: #ffffff; stroke: var(--black); stroke-width: 3px; stroke-linejoin: miter; }
+/* ── знак «МЦ»: один контур ───────────────────────────────
+   Буквы — рисунок в index.html: Golos, жирный, полые — только контур,
+   без заливки и тени. Контур цвета чернил: днём чёрный, ночью белый.
+   Здесь его рост, шрифт и цвета. */
+.mc-face { fill: none; stroke: var(--line); stroke-width: 3px; stroke-linejoin: miter; }
 
 .mc-letters {
   font-family: "Golos Text", sans-serif;
@@ -1102,21 +1102,21 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
 
 /* Строка шапки — 64 px, по знаку справа; рисунок выше неё и выступает
    поровну вверх и вниз, шапку не растягивая. Сдвиг ставит на общую линию
-   центров со знаком и вкладками не рамку рисунка, а сами буквы с тенью. */
+   центров со знаком и вкладками не рамку рисунка, а сами буквы. */
 .brand-mc {
   display: inline-flex;
   align-items: center;
   height: 64px;
 }
 
-.brand-mc svg { display: block; height: 72px; width: auto; margin: -4px 0; transform: translateY(4.75px); }
+.brand-mc svg { display: block; height: 72px; width: auto; margin: -4px 0; transform: translateY(6.5px); }
 
 /* Строка «Всего» под рейтингом — крупнее: это итог, а не подпись. */
 table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--line); }
 
 @media (max-width: 560px) {
   .brand-mc { height: 48px; }
-  .brand-mc svg { height: 54px; margin: -3px 0; transform: translateY(3.45px); }
+  .brand-mc svg { height: 54px; margin: -3px 0; transform: translateY(4.75px); }
 }
 
 /* ── вкладки на телефоне ──────────────────────────────────
@@ -1140,18 +1140,19 @@ table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--line)
 }
 
 /* ── знак «МЦ»: нажатие ───────────────────────────────────
-   Буквы съезжают вправо-вниз ровно на свою тень (она сдвинута на 5 единиц
-   рисунка), закрывают её и отпружинивают с малым перелётом. Тень стоит. */
+   Тени больше нет, съезжать некуда: буквы вдавливаются — чуть сжимаются
+   к своему центру и отпружинивают с малым перелётом. */
 .brand-mc { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
+.mc-face { transform-box: fill-box; transform-origin: center; }
 .brand-mc.press .mc-face { animation: mc-press .32s cubic-bezier(.3, .7, .3, 1); }
 
 @keyframes mc-press {
-  0%   { transform: translate(0, 0); }
-  35%  { transform: translate(5px, 5px); }
-  55%  { transform: translate(5px, 5px); }
-  85%  { transform: translate(-.8px, -.8px); }
-  100% { transform: translate(0, 0); }
+  0%   { transform: scale(1); }
+  35%  { transform: scale(.92); }
+  55%  { transform: scale(.92); }
+  85%  { transform: scale(1.015); }
+  100% { transform: scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
