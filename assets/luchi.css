@@ -11,14 +11,29 @@
      плюс в клетке, выбранная серия;
    — свечения нет: пробовали у вкладки, очков первого места и знака — сняли. */
 
-/* Тема одна, светлая. Набор шагов задан заново целиком и стоит после тёмного
-   набора style.css — поэтому перебивает его при любой настройке системы. */
+/* Темы две, светлая и тёмная, по настройке системы. Светлый набор шагов задан
+   заново целиком и стоит после тёмного набора style.css — поэтому перебивает
+   его; свой тёмный набор — в конце файла.
+
+   Цвета листа и обводки берутся не литералами, а по смыслу:
+   — --line — чернила: обводка, текст, отметки. Днём чёрные, ночью светлые;
+   — --sheet — лист и всё, что им залито. Днём белый, ночью тёмный;
+   — --on-line — надпись на залитом чернилами;
+   — --black — настоящий чёрный, одинаковый в обеих темах: пилюля вкладок,
+     контур «МЦ», текст на металле. */
 :root {
-  color-scheme: only light;
+  color-scheme: light;
 
   --gold: #FDD17A;
   --black: #141118;
   --plat: #C3C8D1;
+
+  --line: #141118;
+  --sheet: #ffffff;
+  --sheet-veil: rgba(255, 255, 255, .66);
+  --hover-veil: rgba(20, 17, 24, .05);
+  --on-line: #ffffff;
+  --page: #ffffff;
 
   --surface: #ffffff;
   --plane: #ffffff;
@@ -109,7 +124,7 @@
    У html при этом overflow задан явно: пока он visible, браузер переносит
    overflow тела на окно, и обрезка превращается в прокрутку вбок. Где clip
    не поддержан, лучей просто нет. */
-html { background: #ffffff; }
+html { background: var(--page); }
 
 .owner { position: relative; flex: none; line-height: 0; }
 .owner-rays { display: none; }
@@ -145,7 +160,7 @@ html { background: #ffffff; }
   cursor: pointer;
 }
 
-.owner-mark:focus-visible { outline: 2px solid var(--black); outline-offset: 5px; }
+.owner-mark:focus-visible { outline: 2px solid var(--line); outline-offset: 5px; }
 
 .owner-logo {
   display: block;
@@ -209,9 +224,9 @@ html { background: #ffffff; }
 .tile,
 .table-wrap,
 .conduit-split {
-  background-color: #ffffff;
+  background-color: var(--sheet);
   background-image: none;
-  border: 2px solid var(--black);
+  border: 2px solid var(--line);
   box-shadow: none;
 }
 
@@ -220,7 +235,7 @@ html { background: #ffffff; }
    мелкими клетками линии мешали бы читать. */
 .card,
 .tile:not(.solid),
-.table-wrap { background-color: rgba(255, 255, 255, .66); }
+.table-wrap { background-color: var(--sheet-veil); }
 
 /* ── плашки ───────────────────────────────────────────────
    Платиновая плашка — один в один плашка разделов «Лучезарности»
@@ -244,7 +259,7 @@ html { background: #ffffff; }
     0 2px 6px rgba(40, 46, 60, .12),
     0 22px 44px -26px rgba(40, 46, 60, .5),
     inset 0 1px 0 rgba(255, 255, 255, .7);
-  color: var(--black);
+  color: var(--line);
 }
 
 .solid::after,
@@ -276,17 +291,17 @@ html { background: #ffffff; }
 
 .lik-get,
 .zt-get {
-  color: var(--black);
-  background: #ffffff;
-  border: 2px solid var(--black);
+  color: var(--line);
+  background: var(--sheet);
+  border: 2px solid var(--line);
   box-shadow: none;
 }
 
-.arch-chev::before { border-color: var(--black); }
+.arch-chev::before { border-color: var(--line); }
 
 /* Плитка-достижение — такой же белый лист, как соседние: чёрной заливки
    в карточке нет. */
-.tile.hi .tile-value { color: var(--black); }
+.tile.hi .tile-value { color: var(--line); }
 .tile.hi .tile-label,
 .tile.hi .tile-note { color: var(--ink-muted); opacity: 1; }
 
@@ -297,25 +312,25 @@ html { background: #ffffff; }
    Ярлыки — белые пилюли в чёрной обводке; выключенный — серый край
    и перечёркнут; выбранная серия и раздел — чёрные. */
 .chip, .mini-btn, .ghost-btn, .icon-btn, .icon-pick, .step-btn {
-  background-color: #ffffff;
-  box-shadow: inset 0 0 0 2px var(--black);
-  color: var(--black);
+  background-color: var(--sheet);
+  box-shadow: inset 0 0 0 2px var(--line);
+  color: var(--line);
 }
 
 .chip:hover, .mini-btn:hover, .ghost-btn:hover,
 .icon-btn:hover, .icon-pick:hover, .step-btn:hover { background-color: var(--wash); }
 
 .mini-btn {
-  background: #ffffff;
+  background: var(--sheet);
   box-shadow: inset 0 0 0 1.5px var(--axis);
   color: var(--ink-2);
 }
 
 .chip.sub,
 .chip.quiet {
-  background-color: #ffffff;
-  box-shadow: inset 0 0 0 2px var(--black);
-  color: var(--black);
+  background-color: var(--sheet);
+  box-shadow: inset 0 0 0 2px var(--line);
+  color: var(--line);
 }
 
 .chip[aria-pressed="false"],
@@ -327,7 +342,7 @@ html { background: #ffffff; }
 }
 
 .chip.pick[aria-pressed="false"]:not(.day) {
-  background-color: #ffffff;
+  background-color: var(--sheet);
   box-shadow: inset 0 0 0 1.5px var(--axis);
 }
 
@@ -339,10 +354,10 @@ html { background: #ffffff; }
 /* Раздел — чёрная плашка с белым названием; свой цвет остаётся у значка. */
 .chip.cat[aria-pressed="true"] {
   border: 0;
-  background-color: var(--black);
+  background-color: var(--line);
   background-image: none;
   box-shadow: none;
-  color: #ffffff;
+  color: var(--on-line);
 }
 
 .chip.cat[aria-pressed="true"] .ic { color: var(--accent-on, #ffffff); }
@@ -350,19 +365,19 @@ html { background: #ffffff; }
 /* Часть подразделов включена: белая плашка в чёрной обводке — между
    перечёркнутой и залитой. */
 .chip.cat.partial[aria-pressed="true"] {
-  background-color: #ffffff;
+  background-color: var(--sheet);
   background-image: none;
-  box-shadow: inset 0 0 0 2px var(--black);
-  color: var(--black);
+  box-shadow: inset 0 0 0 2px var(--line);
+  color: var(--line);
 }
 
 /* Серия в счёте — белая в чёрной обводке, как прочие ярлыки: чёрными с
    золотом их было два десятка в ряд, и ряд читался гирляндой. Чёрная — только
    на вкладке «Серии», где выбрана одна. */
 .chip[aria-pressed="true"].day {
-  background: #ffffff;
-  color: var(--black);
-  box-shadow: inset 0 0 0 2px var(--black);
+  background: var(--sheet);
+  color: var(--line);
+  box-shadow: inset 0 0 0 2px var(--line);
 }
 
 .chip.pick[aria-pressed="true"].day {
@@ -412,8 +427,8 @@ html { background: #ffffff; }
   width: 8px;
   height: 8px;
   margin: -4px 4px 0;
-  border-right: 2px solid var(--black);
-  border-bottom: 2px solid var(--black);
+  border-right: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
   transform: rotate(45deg);
   transition: transform .16s ease, margin .16s ease;
 }
@@ -431,7 +446,7 @@ html { background: #ffffff; }
 .filters-toggle + .filter-row {
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 2px solid var(--black);
+  border-top: 2px solid var(--line);
 }
 
 /* ── рейтинг ──────────────────────────────────────────────
@@ -439,7 +454,7 @@ html { background: #ffffff; }
    место в таблице, где золото горит. */
 .table-wrap { overflow: hidden; overflow-x: auto; }
 
-table.data thead th { border-bottom: 2px solid var(--black); }
+table.data thead th { border-bottom: 2px solid var(--line); }
 
 /* Волосяных черт между строками нет: косые лучи под ними давали рябь.
    Строки разделяет полоска очков под именем — она и так в каждой строке,
@@ -451,25 +466,25 @@ table.data thead th { border-bottom: 2px solid var(--black); }
 /* Корона к месту в рейтинге не привязана: она стоит у одного человека,
    где бы он ни был в таблице (isHonoured в app.js). Чёрная, потому что
    золото на белом не ставится. Первое место выделено отдельно — строкой. */
-.badge-leader { background: var(--black); }
+.badge-leader { background: var(--line); }
 
 /* ── кондуит ──────────────────────────────────────────────
    Решено — чёрная клетка с золотым плюсом. Пусто — белая с серым краем. */
 .mark { box-shadow: inset 0 0 0 1.5px var(--cell-edge); }
 .mark.on { box-shadow: none; }
-.mark.fine { box-shadow: inset 0 0 0 2px var(--black); }
+.mark.fine { box-shadow: inset 0 0 0 2px var(--line); }
 .smini { border: 1.5px solid var(--axis); }
 
 /* ── зачёт ────────────────────────────────────────────── */
 .gchip {
-  background: #ffffff;
-  box-shadow: inset 0 0 0 2px var(--black);
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 2px var(--line);
 }
 
 /* «5++» — та же белая пилюля, но обводка и знаки фиолетовые. Блика и искр
    нет: оценку выделяет цвет, а не движение. */
 .gchip.gx {
-  background: #ffffff;
+  background: var(--sheet);
   color: var(--violet);
   box-shadow: inset 0 0 0 2px var(--violet);
 }
@@ -477,14 +492,14 @@ table.data thead th { border-bottom: 2px solid var(--black); }
 .gchip.gx::after,
 .spark { display: none; }
 
-.tip { color: #ffffff; box-shadow: none; }
+.tip { color: var(--on-line); box-shadow: none; }
 
 .foot { border-top-color: var(--axis); }
 
 /* На вкладке «Серии» серию выбирают, а не исключают: невыбранная — обычный
    ярлык, не приглушённый. */
 .chip.pick.day[aria-pressed="false"] { box-shadow: inset 0 0 0 1.5px var(--axis); }
-.chip.pick.day[aria-pressed="false"] b { color: var(--black); }
+.chip.pick.day[aria-pressed="false"] b { color: var(--line); }
 
 /* Архив — стопка задачников: металлические плашки в два столбца, строка —
    один класс: слева лагерь, справа кружок. Зачёт и его раскрытое содержимое
@@ -559,7 +574,7 @@ table.data thead th { border-bottom: 2px solid var(--black); }
 }
 
 .sbar:focus { outline: none; }
-.sbar:focus-visible .sbar-track { outline: 2px solid var(--black); outline-offset: 2px; }
+.sbar:focus-visible .sbar-track { outline: 2px solid var(--line); outline-offset: 2px; }
 
 .sbar-track { position: relative; width: 100%; max-width: 36px; height: 136px; }
 
@@ -573,7 +588,7 @@ table.data thead th { border-bottom: 2px solid var(--black); }
 }
 
 .sbar-cap { background: #e2e4e9; }
-.sbar-fill { background: var(--black); }
+.sbar-fill { background: var(--line); }
 .sbar:hover .sbar-cap { background: #d3d6dd; }
 
 .sbar-n {
@@ -598,7 +613,7 @@ table.data thead th { border-bottom: 2px solid var(--black); }
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1;
-  color: var(--black);
+  color: var(--line);
   opacity: 0;
 }
 
@@ -610,7 +625,7 @@ table.data thead th { border-bottom: 2px solid var(--black); }
 .schart-detail {
   margin-top: 12px;
   padding-top: 2px;
-  border-top: 2px solid var(--black);
+  border-top: 2px solid var(--line);
 }
 
 @media (max-width: 560px) {
@@ -626,7 +641,7 @@ table.data thead th { border-bottom: 2px solid var(--black); }
    в 2 px, как обводка листа. Нужна она там, где делит лист на разные по
    смыслу части: разделы фильтра, итог под таблицей, разбор под графиком. */
 .filter-row + .filter-row,
-table.data tfoot td { border-top: 2px solid var(--black); }
+table.data tfoot td { border-top: 2px solid var(--line); }
 
 .summary,
 .foot { border-top: 0; }
@@ -662,8 +677,8 @@ table.data tfoot td { border-top: 2px solid var(--black); }
 /* ── меньше чёрного ───────────────────────────────────────
    Чёрная заливка осталась только в шапке и в мелких отметках. Номер
    первого места и рамка плитки-достижения — чёрные, как у соседей. */
-.rank-1 .rank-num { color: var(--black); }
-.tile.hi { border-color: var(--black); }
+.rank-1 .rank-num { color: var(--line); }
+.tile.hi { border-color: var(--line); }
 
 /* ── чёрное только в трёх местах ──────────────────────────
    Чёрная заливка осталась у пилюли вкладок, у выбранных разделов в фильтре
@@ -672,12 +687,12 @@ table.data tfoot td { border-top: 2px solid var(--black); }
    Отметка «был» плюса не несёт, поэтому остаётся залитой — платиной. */
 .chip.pick[aria-pressed="true"]:not(.cat):not(.day),
 .chip.pick[aria-pressed="true"].day {
-  background: #ffffff;
-  color: var(--black);
-  box-shadow: inset 0 0 0 2px var(--black);
+  background: var(--sheet);
+  color: var(--line);
+  box-shadow: inset 0 0 0 2px var(--line);
 }
 
-.chip.pick[aria-pressed="true"].day b { color: var(--black); }
+.chip.pick[aria-pressed="true"].day b { color: var(--line); }
 
 :root {
   --cell-on: transparent;
@@ -709,8 +724,8 @@ table.conduit tfoot td {
 
 /* ── кондуит: отметки ─────────────────────────────────────
    Решено — плюс в клетке с чёрной обводкой; «был» — чёрный кружок. */
-.mark.on { box-shadow: inset 0 0 0 2px var(--black); }
-.mark.att.on { background: var(--black); box-shadow: none; }
+.mark.on { box-shadow: inset 0 0 0 2px var(--line); }
+.mark.att.on { background: var(--line); box-shadow: none; }
 
 /* ── одинокая плашка ──────────────────────────────────────
    Лист, в котором лежит одна-единственная плашка (листок серии, список
@@ -776,8 +791,8 @@ table.conduit tfoot td {
    выбранной серии — белый в чёрной обводке, как выбранная серия на вкладке
    «Серии». */
 .sbar-cap {
-  background: #ffffff;
-  border: 2px solid var(--black);
+  background: var(--sheet);
+  border: 2px solid var(--line);
   border-bottom: 0;
 }
 
@@ -786,9 +801,9 @@ table.conduit tfoot td {
 
 .sbar[aria-pressed="true"] .sbar-n,
 .cum-col[aria-pressed="true"] .sbar-n {
-  background: #ffffff;
-  color: var(--black);
-  box-shadow: inset 0 0 0 2px var(--black);
+  background: var(--sheet);
+  color: var(--line);
+  box-shadow: inset 0 0 0 2px var(--line);
 }
 
 /* ── сумма очков ──────────────────────────────────────────
@@ -819,7 +834,7 @@ table.conduit tfoot td {
 
 .cum-plot polyline {
   fill: none;
-  stroke: var(--black);
+  stroke: var(--line);
   stroke-width: 2;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -831,15 +846,15 @@ table.conduit tfoot td {
   height: 6px;
   margin: -3px 0 0 -3px;
   border-radius: 50%;
-  background: var(--black);
+  background: var(--line);
 }
 
 .cum-dot.sel {
   width: 12px;
   height: 12px;
   margin: -6px 0 0 -6px;
-  background: #ffffff;
-  box-shadow: inset 0 0 0 3px var(--black);
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 3px var(--line);
 }
 
 .cum-val {
@@ -850,7 +865,7 @@ table.conduit tfoot td {
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
-  color: var(--black);
+  color: var(--line);
 }
 
 .cum-col {
@@ -869,7 +884,7 @@ table.conduit tfoot td {
 }
 
 .cum-col:focus { outline: none; }
-.cum-col:focus-visible .sbar-n { outline: 2px solid var(--black); outline-offset: 2px; }
+.cum-col:focus-visible .sbar-n { outline: 2px solid var(--line); outline-offset: 2px; }
 .cum-col.miss .sbar-n { text-decoration: line-through; }
 
 /* ── знак «МЦ»: две буквы ─────────────────────────────────
@@ -882,7 +897,7 @@ table.conduit tfoot td {
   border-radius: 0;
   background: none;
   box-shadow: none;
-  color: var(--black);
+  color: var(--line);
   line-height: 64px;
   letter-spacing: -.01em;
 }
@@ -908,7 +923,7 @@ table.conduit tfoot td {
   width: 16px;
   height: 16px;
   clip-path: none;
-  background: var(--black);
+  background: var(--line);
   -webkit-mask: var(--crown-icon) center / contain no-repeat;
   mask: var(--crown-icon) center / contain no-repeat;
 }
@@ -933,7 +948,7 @@ table.conduit tfoot td {
 
 .cum-plot polyline { stroke: var(--violet); }
 .cum-dot { background: var(--violet); }
-.cum-dot.sel { background: #ffffff; box-shadow: inset 0 0 0 3px var(--violet); }
+.cum-dot.sel { background: var(--sheet); box-shadow: inset 0 0 0 3px var(--violet); }
 .cum-val { color: var(--violet); }
 
 .sbar-fill { background: var(--violet-soft); }
@@ -955,9 +970,9 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
 
 /* Столбик серии стоит на чёрном дне, а рамка «можно было» лежит поверх
    заливки и видна всегда, даже когда серия взята целиком. */
-.sbar-track { border-bottom: 2px solid var(--black); }
+.sbar-track { border-bottom: 2px solid var(--line); }
 .sbar-cap { z-index: 1; background: transparent; }
-.sbar:hover .sbar-cap { background: rgba(20, 17, 24, .05); }
+.sbar:hover .sbar-cap { background: var(--hover-veil); }
 
 /* Разбор серии под диаграммой одной высоты, есть в серии взятые задачи или
    нет: иначе на пустом столбике дно листа подпрыгивало. */
@@ -1016,8 +1031,8 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
 .cum-col[aria-pressed="true"] .sbar-n {
   border-radius: 0;
   background: none;
-  color: var(--black);
-  box-shadow: 0 2px 0 var(--black);
+  color: var(--line);
+  box-shadow: 0 2px 0 var(--line);
 }
 
 /* Разбор серии на телефоне — всегда в две строки: «Серия, дата, не был»
@@ -1076,7 +1091,7 @@ table.data tbody tr:has(.rank-1) td.name { color: var(--ink); }
 .brand-mc svg { display: block; height: 72px; width: auto; margin: -4px 0; transform: translateY(4.75px); }
 
 /* Строка «Всего» под рейтингом — крупнее: это итог, а не подпись. */
-table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--black); }
+table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--line); }
 
 @media (max-width: 560px) {
   .brand-mc { height: 48px; }
@@ -1141,3 +1156,98 @@ table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--black
 /* Золотой контур отклика лежит ниже липкой пилюли вкладок (у неё z-index 30):
    если нажать и сразу прокрутить, он уезжает под пилюлю, а не поверх неё. */
 .stroke-fx { z-index: 20; }
+
+/* ── металл — всегда светлый ──────────────────────────────
+   Металлическая плашка одна и та же в обеих темах, и всё, что на ней лежит, —
+   чёрное: надписи, подписи, кнопка скачивания. Поэтому внутри плашки чернила
+   и лист возвращены к дневным, а правила для её содержимого пишутся как
+   обычно, через --line и --ink. Днём это ничего не меняет. */
+.solid,
+.lik-row:not(.lik-flat) {
+  --line: var(--black);
+  --ink: var(--black);
+  --ink-2: #3d3846;
+  --ink-muted: #756e80;
+  --solid-dim: #4d4857;
+  --sheet: #ffffff;
+  --on-line: #ffffff;
+  --hover-veil: rgba(20, 17, 24, .05);
+}
+
+/* ── тёмная тема ──────────────────────────────────────────
+   Зеркало дневной: чёрный фон сайта, листы чуть светлее фона, обводка
+   и текст — молочные. Как днём лист отличается от фона только обводкой,
+   так и ночью. Не меняются золото, фиолетовый, металл и чёрная пилюля
+   вкладок — она обведена, как лист. Цвета тем ночью светлее: прежние,
+   тёмные, на чёрном не читаются; значок раздела на выбранной — теперь
+   светлой — плашке берёт как раз их. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --line: #EBE7F0;
+    --sheet: #1B1820;
+    --sheet-veil: rgba(27, 24, 32, .72);
+    --hover-veil: rgba(255, 255, 255, .06);
+    --on-line: #141118;
+    --page: #141118;
+
+    --surface: #1B1820;
+    --plane: #141118;
+    --ink: #EBE7F0;
+    --ink-2: #CDC8D6;
+    --ink-muted: #9A93A6;
+    --grid: #2B2832;
+    --axis: #4A4553;
+    --border: #EBE7F0;
+    --border-strong: #EBE7F0;
+    --wash: #25222C;
+    --quiet: #1B1820;
+    --quiet-on: #25222C;
+    --good: #3FCF86;
+    --bad: #FF7A90;
+
+    --pane: #1B1820;
+    --pane-2: #141118;
+
+    --s1: #62AECD;
+    --s2: #E8836A;
+    --s3: #6FB98A;
+    --s4: #D9AC4F;
+    --s5: #D76AA4;
+    --s6: #46BDB4;
+    --s7: #9B81DC;
+    --s8: #A3B0C2;
+
+    --l1: #1F5673;
+    --l2: #B4442C;
+    --l3: #2D6A45;
+    --l4: #97701A;
+    --l5: #8D2F63;
+    --l6: #167A74;
+    --l7: #5B3F8F;
+    --l8: #55606E;
+
+    --cell-off: #1B1820;
+    --cell-edge: #45414E;
+    --cell-ink: #EBE7F0;
+    --meter-off: #2E2B35;
+    --bar: #2E2B35;
+
+    --accent-hi: #EBE7F0;
+    --accent-wash: #25222C;
+    --solid-dim: #BDB7C7;
+
+    --glass: #1B1820;
+    --glass-on: #25222C;
+    --glass-edge: #4A4553;
+  }
+
+  .owner-rays { background-image: url("luchi-dark.svg"); }
+
+  .tabs { box-shadow: inset 0 0 0 2px var(--line); }
+
+  .card-back {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 12H4M11 5l-7 7 7 7' fill='none' stroke='%23EBE7F0' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}

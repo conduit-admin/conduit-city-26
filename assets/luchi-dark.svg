@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4400 4400" width="4400" height="4400">
+<defs>
+<radialGradient id="ray" gradientUnits="userSpaceOnUse" cx="2200.0" cy="2200.0" r="2200.0">
+<stop offset=".016" stop-color="#3E3A47" stop-opacity="0"/>
+<stop offset=".085" stop-color="#3E3A47"/>
+<stop offset=".7" stop-color="#3E3A47" stop-opacity=".7"/>
+<stop offset="1" stop-color="#3E3A47" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g stroke="url(#ray)" fill="none">
+<line x1="2229.9" y1="2202.0" x2="4395.3" y2="2343.9" stroke-width="2.1"/>
+<line x1="2229.4" y1="2205.9" x2="4357.7" y2="2629.2" stroke-width="1.3"/>
+<line x1="2228.4" y1="2209.6" x2="4283.2" y2="2907.2" stroke-width="2.1"/>
+<line x1="2226.9" y1="2213.3" x2="4173.1" y2="3173.0" stroke-width="1.3"/>
+<line x1="2224.9" y1="2216.7" x2="4029.2" y2="3422.3" stroke-width="2.1"/>
+<line x1="2222.6" y1="2219.8" x2="3854.0" y2="3650.6" stroke-width="1.3"/>
+<line x1="2219.8" y1="2222.6" x2="3650.6" y2="3854.0" stroke-width="2.1"/>
+<line x1="2216.7" y1="2224.9" x2="3422.3" y2="4029.2" stroke-width="1.3"/>
+<line x1="2213.3" y1="2226.9" x2="3173.0" y2="4173.1" stroke-width="2.1"/>
+<line x1="2209.6" y1="2228.4" x2="2907.2" y2="4283.2" stroke-width="1.3"/>
+<line x1="2205.9" y1="2229.4" x2="2629.2" y2="4357.7" stroke-width="2.1"/>
+<line x1="2202.0" y1="2229.9" x2="2343.9" y2="4395.3" stroke-width="1.3"/>
+<line x1="2198.0" y1="2229.9" x2="2056.1" y2="4395.3" stroke-width="2.1"/>
+<line x1="2194.1" y1="2229.4" x2="1770.8" y2="4357.7" stroke-width="1.3"/>
+<line x1="2190.4" y1="2228.4" x2="1492.8" y2="4283.2" stroke-width="2.1"/>
+<line x1="2186.7" y1="2226.9" x2="1227.0" y2="4173.1" stroke-width="1.3"/>
+<line x1="2183.3" y1="2224.9" x2="977.7" y2="4029.2" stroke-width="2.1"/>
+<line x1="2180.2" y1="2222.6" x2="749.4" y2="3854.0" stroke-width="1.3"/>
+<line x1="2177.4" y1="2219.8" x2="546.0" y2="3650.6" stroke-width="2.1"/>
+<line x1="2175.1" y1="2216.7" x2="370.8" y2="3422.3" stroke-width="1.3"/>
+<line x1="2173.1" y1="2213.3" x2="226.9" y2="3173.0" stroke-width="2.1"/>
+<line x1="2171.6" y1="2209.6" x2="116.8" y2="2907.2" stroke-width="1.3"/>
+<line x1="2170.6" y1="2205.9" x2="42.3" y2="2629.2" stroke-width="2.1"/>
+<line x1="2170.1" y1="2202.0" x2="4.7" y2="2343.9" stroke-width="1.3"/>
+<line x1="2170.1" y1="2198.0" x2="4.7" y2="2056.1" stroke-width="2.1"/>
+<line x1="2170.6" y1="2194.1" x2="42.3" y2="1770.8" stroke-width="1.3"/>
+<line x1="2171.6" y1="2190.4" x2="116.8" y2="1492.8" stroke-width="2.1"/>
+<line x1="2173.1" y1="2186.7" x2="226.9" y2="1227.0" stroke-width="1.3"/>
+<line x1="2175.1" y1="2183.3" x2="370.8" y2="977.7" stroke-width="2.1"/>
+<line x1="2177.4" y1="2180.2" x2="546.0" y2="749.4" stroke-width="1.3"/>
+<line x1="2180.2" y1="2177.4" x2="749.4" y2="546.0" stroke-width="2.1"/>
+<line x1="2183.3" y1="2175.1" x2="977.7" y2="370.8" stroke-width="1.3"/>
+<line x1="2186.7" y1="2173.1" x2="1227.0" y2="226.9" stroke-width="2.1"/>
+<line x1="2190.4" y1="2171.6" x2="1492.8" y2="116.8" stroke-width="1.3"/>
+<line x1="2194.1" y1="2170.6" x2="1770.8" y2="42.3" stroke-width="2.1"/>
+<line x1="2198.0" y1="2170.1" x2="2056.1" y2="4.7" stroke-width="1.3"/>
+<line x1="2202.0" y1="2170.1" x2="2343.9" y2="4.7" stroke-width="2.1"/>
+<line x1="2205.9" y1="2170.6" x2="2629.2" y2="42.3" stroke-width="1.3"/>
+<line x1="2209.6" y1="2171.6" x2="2907.2" y2="116.8" stroke-width="2.1"/>
+<line x1="2213.3" y1="2173.1" x2="3173.0" y2="226.9" stroke-width="1.3"/>
+<line x1="2216.7" y1="2175.1" x2="3422.3" y2="370.8" stroke-width="2.1"/>
+<line x1="2219.8" y1="2177.4" x2="3650.6" y2="546.0" stroke-width="1.3"/>
+<line x1="2222.6" y1="2180.2" x2="3854.0" y2="749.4" stroke-width="2.1"/>
+<line x1="2224.9" y1="2183.3" x2="4029.2" y2="977.7" stroke-width="1.3"/>
+<line x1="2226.9" y1="2186.7" x2="4173.1" y2="1227.0" stroke-width="2.1"/>
+<line x1="2228.4" y1="2190.4" x2="4283.2" y2="1492.8" stroke-width="1.3"/>
+<line x1="2229.4" y1="2194.1" x2="4357.7" y2="1770.8" stroke-width="2.1"/>
+<line x1="2229.9" y1="2198.0" x2="4395.3" y2="2056.1" stroke-width="1.3"/>
+</g>
+</svg>

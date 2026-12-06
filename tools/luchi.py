@@ -1,4 +1,5 @@
-"""Фон сайта: лучи из знака владельца. Пишет assets/luchi.svg.
+"""Фон сайта: лучи из знака владельца. Пишет assets/luchi.svg и ночной
+assets/luchi-dark.svg.
 
 Серые платиновые линии — того же цвета, что муар на остальных сайтах.
 Расходятся во все стороны из центра рисунка; у самого знака проступают
@@ -24,13 +25,22 @@ for i in range(RAYS):
         f'x2="{C + math.cos(a) * R1:.1f}" y2="{C + math.sin(a) * R1:.1f}" stroke-width="{w}"/>'
     )
 
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SIZE} {SIZE}" width="{SIZE}" height="{SIZE}">
+# Два рисунка, один рисунок линий: дневной — платиновые линии на белом,
+# ночной — те же линии темнее, на чёрном. Цвет у них в файле, а не в CSS:
+# так дневной рисунок не зависит от поддержки масок.
+VARIANTS = {
+    "luchi.svg": "#D5D8DE",
+    "luchi-dark.svg": "#3E3A47",
+}
+
+for name, color in VARIANTS.items():
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SIZE} {SIZE}" width="{SIZE}" height="{SIZE}">
 <defs>
 <radialGradient id="ray" gradientUnits="userSpaceOnUse" cx="{C}" cy="{C}" r="{R1}">
-<stop offset=".016" stop-color="#D5D8DE" stop-opacity="0"/>
-<stop offset=".085" stop-color="#D5D8DE"/>
-<stop offset=".7" stop-color="#D5D8DE" stop-opacity=".7"/>
-<stop offset="1" stop-color="#D5D8DE" stop-opacity="0"/>
+<stop offset=".016" stop-color="{color}" stop-opacity="0"/>
+<stop offset=".085" stop-color="{color}"/>
+<stop offset=".7" stop-color="{color}" stop-opacity=".7"/>
+<stop offset="1" stop-color="{color}" stop-opacity="0"/>
 </radialGradient>
 </defs>
 <g stroke="url(#ray)" fill="none">
@@ -38,7 +48,6 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SIZE} {SIZE}" wi
 </g>
 </svg>
 '''
-
-out = pathlib.Path(__file__).resolve().parent.parent / "assets" / "luchi.svg"
-out.write_text(svg, encoding="utf-8")
-print(out, len(svg))
+    out = pathlib.Path(__file__).resolve().parent.parent / "assets" / name
+    out.write_text(svg, encoding="utf-8")
+    print(out, len(svg))
