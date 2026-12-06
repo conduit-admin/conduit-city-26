@@ -125,9 +125,16 @@
   /* Штраф — задача, сданная нечестно (поле `penalty` серии, той же формы, что
      `solved`). Плюса за неё нет, и в решившие человек не идёт: цена задачи
      для честно сдавших считается без него. Сверх того у него отнимается
-     очко — одно, а не цена задачи: штраф за поступок, а не обратный плюс.
-     Первый случай — Жучков, 16-3 и 18-3 (владелец, 2026-11-15). */
-  var PENALTY = 1;
+     цена этой задачи — та самая, что досталась честно сдавшим; у гроба —
+     цена гроба, без надбавок: надбавка личная, за чужое решение.
+     В кондуите на месте плюса по-прежнему стоит «−1»: это знак штрафа,
+     а не число очков. Сколько отнято на самом деле, видно в карточке
+     и в гробарии. Первый случай — Жучков, 16-3 и 18-3 (владелец,
+     2026-11-15); цена задачи, а не одно очко, — по слову владельца
+     от 2026-12-06. */
+  var FINE_MARK = "−1";
+
+  function fineOf(u) { return u.weight; }
 
   function finedIn(s, id, pid) {
     var list = s.penalty && s.penalty[id];
@@ -503,7 +510,7 @@
     var rows = DATA.students.map(function (s) {
       return {
         id: s.id, name: s.name, score: 0, pluses: 0, bonus: 0, fines: 0,
-        avail: 0, ceil: 0
+        fineSum: 0, avail: 0, ceil: 0
       };
     });
     var byId = {};
@@ -535,8 +542,9 @@
       u.fined.forEach(function (id) {
         var r = byId[id];
         if (!r) return;
-        r.score -= PENALTY;
+        r.score -= fineOf(u);
         r.fines += 1;
+        r.fineSum += fineOf(u);
       });
     });
 
@@ -1141,10 +1149,11 @@
     } : null));
   }
 
-  /* Клетка штрафа: на месте плюса — «−1». Не пустая, потому что пустая значит
-     «не сдал», а тут другое; и без цвета — список мест для цвета закрыт. */
+  /* Клетка штрафа: на месте плюса — «−1», знак штрафа, а не число очков.
+     Не пустая, потому что пустая значит «не сдал», а тут другое; и без
+     цвета — список мест для цвета закрыт. */
   function fineMark() {
-    var m = el("div", "mark fine", "−" + PENALTY);
+    var m = el("div", "mark fine", FINE_MARK);
     m.appendChild(el("span", "sr-only", " — штраф"));
     return m;
   }
@@ -1230,7 +1239,7 @@
       }
       // штраф — строкой под решившими: в кондуите он тоже стоит на виду
       byName(Array.from(u.fined).map(function (sid) { return student[sid]; }))
-        .forEach(function (st) { block.appendChild(graveFineLine(st)); });
+        .forEach(function (st) { block.appendChild(graveFineLine(st, u)); });
 
       card.appendChild(block);
     });
@@ -1283,13 +1292,13 @@
     return line;
   }
 
-  // строка штрафа: кто и сколько отнято — та же «−1», что в кондуите
-  function graveFineLine(st) {
+  // строка штрафа: кто и сколько отнято — цена гроба со знаком минус
+  function graveFineLine(st, u) {
     var line = el("div", "grave-line");
     line.appendChild(nameCell("span", "grave-who", st));
     var val = el("span", "grave-val");
     val.appendChild(el("i", "grave-sum", "штраф "));
-    val.appendChild(document.createTextNode("−" + PENALTY));
+    val.appendChild(document.createTextNode("−" + num(fineOf(u))));
     line.appendChild(val);
     return line;
   }
@@ -1714,7 +1723,7 @@
        них «11 из 6» выглядело бы ошибкой счёта. */
     tiles.appendChild(tile("Очки", num(row.score),
       "из " + num(row.ceil + row.bonus) +
-      (row.fines ? " · штраф −" + num(row.fines * PENALTY) : "")));
+      (row.fines ? " · штраф −" + num(row.fineSum) : "")));
     tiles.appendChild(tile("Задачи", row.pluses + " / " + row.avail));
 
     // половина задач — рубеж, который стоит отметить
@@ -1781,7 +1790,7 @@
           var chip = el("span", "smini" + (fine ? " fine" : ""));
           chip.appendChild(el("b", null, u.id));
           chip.appendChild(document.createTextNode(
-            fine ? " −" + PENALTY : " +" + unitValue(u, id)));
+            fine ? " −" + num(fineOf(u)) : " +" + unitValue(u, id)));
           if (fine) chip.appendChild(el("span", "sr-only", " — штраф"));
           box.appendChild(chip);
         });
@@ -1840,8 +1849,8 @@
           chips.push({ u: u, text: " +" + unitValue(u, id) });
           score += unitValue(u, id);
         } else if (u.fined.has(id)) {
-          chips.push({ u: u, text: " −" + PENALTY, fine: true });
-          score -= PENALTY;
+          chips.push({ u: u, text: " −" + num(fineOf(u)), fine: true });
+          score -= fineOf(u);
         }
       });
       rows.push({
