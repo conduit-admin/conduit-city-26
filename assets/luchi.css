@@ -1175,79 +1175,82 @@ table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--line)
 }
 
 /* ── тёмная тема ──────────────────────────────────────────
-   Зеркало дневной: чёрный фон сайта, листы чуть светлее фона, обводка
-   и текст — молочные. Как днём лист отличается от фона только обводкой,
-   так и ночью. Не меняются золото, фиолетовый, металл и чёрная пилюля
-   вкладок — она обведена, как лист. Цвета тем ночью светлее: прежние,
+   Зеркало дневной: фон и листы — чистый чёрный, обводка и текст — молочные.
+   Как днём белый лист на белом фоне виден только обводкой, так ночью
+   и чёрный на чёрном. Не меняются золото и фиолетовый; пилюля вкладок
+   тоже чёрная и обведена, как лист. Цвета тем ночью светлее: прежние,
    тёмные, на чёрном не читаются; значок раздела на выбранной — теперь
-   светлой — плашке берёт как раз их. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
+   светлой — плашке берёт как раз их.
 
-    --line: #EBE7F0;
-    --sheet: #1B1820;
-    --sheet-veil: rgba(27, 24, 32, .72);
-    --hover-veil: rgba(255, 255, 255, .06);
-    --on-line: #141118;
-    --page: #141118;
+   Тему выбирает не медиазапрос, а метка data-theme на <html>: её ставит
+   скрипт в <head> до отрисовки — сохранённый выбор переключателя, а без него
+   настройку системы. Так переключатель может спорить с системой. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
 
-    --surface: #1B1820;
-    --plane: #141118;
-    --ink: #EBE7F0;
-    --ink-2: #CDC8D6;
-    --ink-muted: #9A93A6;
-    --grid: #2B2832;
-    --axis: #4A4553;
-    --border: #EBE7F0;
-    --border-strong: #EBE7F0;
-    --wash: #25222C;
-    --quiet: #1B1820;
-    --quiet-on: #25222C;
-    --good: #3FCF86;
-    --bad: #FF7A90;
+  --black: #000000;
+  --line: #EBE7F0;
+  --sheet: #000000;
+  --sheet-veil: rgba(0, 0, 0, .66);
+  --hover-veil: rgba(255, 255, 255, .07);
+  --on-line: #000000;
+  --page: #000000;
 
-    --pane: #1B1820;
-    --pane-2: #141118;
+  --surface: #000000;
+  --plane: #000000;
+  --ink: #EBE7F0;
+  --ink-2: #CDC8D6;
+  --ink-muted: #9A95A3;
+  --grid: #232227;
+  --axis: #48464F;
+  --border: #EBE7F0;
+  --border-strong: #EBE7F0;
+  --wash: #1C1B20;
+  --quiet: #000000;
+  --quiet-on: #1C1B20;
+  --good: #3FCF86;
+  --bad: #FF7A90;
 
-    --s1: #62AECD;
-    --s2: #E8836A;
-    --s3: #6FB98A;
-    --s4: #D9AC4F;
-    --s5: #D76AA4;
-    --s6: #46BDB4;
-    --s7: #9B81DC;
-    --s8: #A3B0C2;
+  --pane: #000000;
+  --pane-2: #000000;
 
-    --l1: #1F5673;
-    --l2: #B4442C;
-    --l3: #2D6A45;
-    --l4: #97701A;
-    --l5: #8D2F63;
-    --l6: #167A74;
-    --l7: #5B3F8F;
-    --l8: #55606E;
+  --s1: #62AECD;
+  --s2: #E8836A;
+  --s3: #6FB98A;
+  --s4: #D9AC4F;
+  --s5: #D76AA4;
+  --s6: #46BDB4;
+  --s7: #9B81DC;
+  --s8: #A3B0C2;
 
-    --cell-off: #1B1820;
-    --cell-edge: #45414E;
-    --cell-ink: #EBE7F0;
-    --meter-off: #2E2B35;
-    --bar: #2E2B35;
+  --l1: #1F5673;
+  --l2: #B4442C;
+  --l3: #2D6A45;
+  --l4: #97701A;
+  --l5: #8D2F63;
+  --l6: #167A74;
+  --l7: #5B3F8F;
+  --l8: #55606E;
 
-    --accent-hi: #EBE7F0;
-    --accent-wash: #25222C;
-    --solid-dim: #BDB7C7;
+  --cell-off: #000000;
+  --cell-edge: #3F3D45;
+  --cell-ink: #EBE7F0;
+  --meter-off: #2A292F;
+  --bar: #2A292F;
 
-    --glass: #1B1820;
-    --glass-on: #25222C;
-    --glass-edge: #4A4553;
-  }
+  --accent-hi: #EBE7F0;
+  --accent-wash: #1C1B20;
+  --solid-dim: #BDB7C7;
 
-  .owner-rays { background-image: url("luchi-dark.svg"); }
+  --glass: #000000;
+  --glass-on: #1C1B20;
+  --glass-edge: #48464F;
+}
 
-  .tabs { box-shadow: inset 0 0 0 2px var(--line); }
+[data-theme="dark"] .owner-rays { background-image: url("luchi-dark.svg"); }
 
-  .card-back {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 12H4M11 5l-7 7 7 7' fill='none' stroke='%23EBE7F0' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  }
+[data-theme="dark"] .tabs { box-shadow: inset 0 0 0 2px var(--line); }
+
+[data-theme="dark"] .card-back {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 12H4M11 5l-7 7 7 7' fill='none' stroke='%23EBE7F0' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }

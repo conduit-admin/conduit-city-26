@@ -30,7 +30,7 @@ for i in range(RAYS):
 # так дневной рисунок не зависит от поддержки масок.
 VARIANTS = {
     "luchi.svg": "#D5D8DE",
-    "luchi-dark.svg": "#3E3A47",
+    "luchi-dark.svg": "#3B3D44",
 }
 
 for name, color in VARIANTS.items():
