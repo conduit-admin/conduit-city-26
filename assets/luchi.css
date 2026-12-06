@@ -19,8 +19,8 @@
    — --line — чернила: обводка, текст, отметки. Днём чёрные, ночью светлые;
    — --sheet — лист и всё, что им залито. Днём белый, ночью тёмный;
    — --on-line — надпись на залитом чернилами;
-   — --black — настоящий чёрный, одинаковый в обеих темах: пилюля вкладок,
-     контур «МЦ», текст на металле. */
+   — --black — настоящий чёрный: пилюля вкладок, контур «МЦ»;
+   — --metal-* — металлическая плашка и её собственные чернила. */
 :root {
   color-scheme: light;
 
@@ -34,6 +34,19 @@
   --hover-veil: rgba(20, 17, 24, .05);
   --on-line: #ffffff;
   --page: #ffffff;
+
+  /* металл: заливка, блик, пятно света, кромка, грань сверху и то, что на нём */
+  --metal: #C3C8D1;
+  --metal-sheen: rgba(255, 255, 255, .42);
+  --metal-spot: rgba(255, 255, 255, .95);
+  --metal-edge: rgba(255, 255, 255, .45);
+  --metal-top: rgba(255, 255, 255, .7);
+  --metal-ink: #141118;
+  --metal-ink-2: #3d3846;
+  --metal-muted: #756e80;
+  --metal-dim: #4d4857;
+  --metal-under: #ffffff;
+  --metal-hover: rgba(20, 17, 24, .05);
 
   --surface: #ffffff;
   --plane: #ffffff;
@@ -252,13 +265,13 @@ html { background: var(--page); }
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid rgba(255, 255, 255, .45);
-  background-color: #C3C8D1;
-  background-image: linear-gradient(142deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 46%);
+  border: 1px solid var(--metal-edge);
+  background-color: var(--metal);
+  background-image: linear-gradient(142deg, var(--metal-sheen), rgba(255, 255, 255, 0) 46%);
   box-shadow:
     0 2px 6px rgba(40, 46, 60, .12),
     0 22px 44px -26px rgba(40, 46, 60, .5),
-    inset 0 1px 0 rgba(255, 255, 255, .7);
+    inset 0 1px 0 var(--metal-top);
   color: var(--line);
 }
 
@@ -276,7 +289,7 @@ html { background: var(--page); }
   height: auto;
   padding: 0 0 62%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, .95), transparent 68%);
+  background: radial-gradient(circle, var(--metal-spot), transparent 68%);
   pointer-events: none;
 }
 
@@ -1157,28 +1170,87 @@ table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--line)
    если нажать и сразу прокрутить, он уезжает под пилюлю, а не поверх неё. */
 .stroke-fx { z-index: 20; }
 
-/* ── металл — всегда светлый ──────────────────────────────
-   Металлическая плашка одна и та же в обеих темах, и всё, что на ней лежит, —
-   чёрное: надписи, подписи, кнопка скачивания. Поэтому внутри плашки чернила
-   и лист возвращены к дневным, а правила для её содержимого пишутся как
-   обычно, через --line и --ink. Днём это ничего не меняет. */
+/* ── переключатель темы ───────────────────────────────────
+   Последняя ячейка пилюли вкладок: днём луна, ночью солнце — значок того,
+   куда переключит. От вкладок отделён короткой чертой: он не вкладка,
+   указатель на него не переезжает, и золотом он не загорается. Пилюля
+   чёрная в обеих темах, поэтому и цвета у него одни — как у невыбранной
+   вкладки. Выбор помнится в localStorage («theme»); пока его нет, тема
+   идёт за системой. */
+.theme-switch {
+  appearance: none;
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 2px;
+  padding: 0 14px 0 12px;
+  border: 0;
+  border-radius: 0 999px 999px 0;
+  background: none;
+  color: #b9b4c2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-switch::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 28%;
+  bottom: 28%;
+  width: 1.5px;
+  background: #48464F;
+}
+
+.theme-switch:hover { color: #ffffff; }
+.theme-switch:focus { outline: none; }
+.theme-switch:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+
+.theme-switch svg { display: block; width: 19px; height: 19px; }
+.theme-switch .i-moon { fill: currentColor; }
+.theme-switch .i-sun {
+  display: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+[data-theme="dark"] .theme-switch .i-moon { display: none; }
+[data-theme="dark"] .theme-switch .i-sun { display: block; }
+
+@media (max-width: 720px) {
+  .theme-switch { padding: 0 11px 0 9px; }
+  .theme-switch svg { width: 17px; height: 17px; }
+}
+
+/* ── чернила на металле ───────────────────────────────────
+   У металла свои чернила, не те, что у страницы: днём плашка светлая
+   и на ней всё чёрное, ночью она графитовая и на ней всё молочное. Поэтому
+   внутри плашки чернила и лист переназначены на металлические, а правила
+   для её содержимого — надписей, подписей, кнопки скачивания — пишутся
+   как обычно, через --line и --ink. Днём это ничего не меняет. */
 .solid,
 .lik-row:not(.lik-flat) {
-  --line: var(--black);
-  --ink: var(--black);
-  --ink-2: #3d3846;
-  --ink-muted: #756e80;
-  --solid-dim: #4d4857;
-  --sheet: #ffffff;
-  --on-line: #ffffff;
-  --hover-veil: rgba(20, 17, 24, .05);
+  --line: var(--metal-ink);
+  --ink: var(--metal-ink);
+  --ink-2: var(--metal-ink-2);
+  --ink-muted: var(--metal-muted);
+  --solid-dim: var(--metal-dim);
+  --sheet: var(--metal-under);
+  --on-line: var(--metal-under);
+  --hover-veil: var(--metal-hover);
 }
 
 /* ── тёмная тема ──────────────────────────────────────────
    Зеркало дневной: фон и листы — чистый чёрный, обводка и текст — молочные.
    Как днём белый лист на белом фоне виден только обводкой, так ночью
    и чёрный на чёрном. Не меняются золото и фиолетовый; пилюля вкладок
-   тоже чёрная и обведена, как лист. Цвета тем ночью светлее: прежние,
+   тоже чёрная и обведена, как лист. Металл — графит с тем же бликом,
+   только слабее: светлый, дневной, был на чёрном самым ярким пятном
+   страницы. Цвета тем ночью светлее: прежние,
    тёмные, на чёрном не читаются; значок раздела на выбранной — теперь
    светлой — плашке берёт как раз их.
 
@@ -1245,6 +1317,18 @@ table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--line)
   --glass: #000000;
   --glass-on: #1C1B20;
   --glass-edge: #48464F;
+
+  --metal: #2A2E35;
+  --metal-sheen: rgba(255, 255, 255, .16);
+  --metal-spot: rgba(255, 255, 255, .22);
+  --metal-edge: rgba(255, 255, 255, .18);
+  --metal-top: rgba(255, 255, 255, .14);
+  --metal-ink: #EBE7F0;
+  --metal-ink-2: #CDC8D6;
+  --metal-muted: #A9A6AF;
+  --metal-dim: #A9A6AF;
+  --metal-under: #2A2E35;
+  --metal-hover: rgba(255, 255, 255, .07);
 }
 
 [data-theme="dark"] .owner-rays { background-image: url("luchi-dark.svg"); }

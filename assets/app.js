@@ -2306,7 +2306,7 @@
      не сходят.
 
      У строки рейтинга, вкладок, свёрнутого отбора и знака отклик свой. */
-  var NO_STROKE = "tr, .tab, .filters-toggle, .owner-mark, .sbar, .cum-col, .card-back";
+  var NO_STROKE = "tr, .tab, .theme-switch, .filters-toggle, .owner-mark, .sbar, .cum-col, .card-back";
 
   function stroke(node) {
     /* Желтеют только маленькие кнопки. Большая строка — задачник, листок,
@@ -2335,8 +2335,46 @@
     document.body.appendChild(fx);
   }
 
+  /* Переключатель темы. Тему до отрисовки уже поставил скрипт в <head> —
+     меткой data-theme на <html>; здесь её только меняют. Нажатие запоминает
+     выбор в localStorage, и дальше он важнее системы. Пока выбора нет, тема
+     идёт за системой и на лету: сменилась настройка — сменилась и страница. */
+  function enableThemeSwitch() {
+    var btn = document.querySelector(".theme-switch");
+    if (!btn) return;
+    var root = document.documentElement;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function saved() {
+      try { return localStorage.getItem("theme"); } catch (e) { return null; }
+    }
+
+    function show(theme) {
+      root.setAttribute("data-theme", theme);
+      if (meta) meta.content = theme === "dark" ? "#000000" : "#ffffff";
+      btn.setAttribute("aria-pressed", String(theme === "dark"));
+    }
+
+    show(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      show(next);
+    });
+
+    var follow = function (e) {
+      var s = saved();
+      if (s !== "light" && s !== "dark") show(e.matches ? "dark" : "light");
+    };
+    if (media.addEventListener) media.addEventListener("change", follow);
+    else if (media.addListener) media.addListener(follow);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     enableTapFeedback();
+    enableThemeSwitch();
     // при повороте экрана вкладки меняют ширину, указатель должен успеть за ними
     window.addEventListener("resize", moveThumb);
     loadFromFiles().then(boot).catch(function (err) {
