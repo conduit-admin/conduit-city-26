@@ -1284,8 +1284,9 @@ table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--line)
   --metal: #2A2E35;
   --metal-sheen: rgba(255, 255, 255, .16);
   --metal-spot: rgba(255, 255, 255, .22);
-  --metal-edge: rgba(255, 255, 255, .18);
-  --metal-top: rgba(255, 255, 255, .14);
+  /* кромки и грани ночью нет: на чёрном светлый край читался обводкой */
+  --metal-edge: transparent;
+  --metal-top: transparent;
   --metal-ink: #EBE7F0;
   --metal-ink-2: #CDC8D6;
   --metal-muted: #A9A6AF;
