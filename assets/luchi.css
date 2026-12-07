@@ -35,7 +35,6 @@
   --line: #141118;
   --frame: #141118;
   --sheet: #ffffff;
-  --sheet-veil: rgba(255, 255, 255, .66);
   --hover-veil: rgba(20, 17, 24, .05);
   --on-line: #ffffff;
   --page: #ffffff;
@@ -44,8 +43,10 @@
   --metal: #C3C8D1;
   --metal-sheen: rgba(255, 255, 255, .42);
   --metal-spot: rgba(255, 255, 255, .95);
-  --metal-edge: rgba(255, 255, 255, .45);
-  --metal-top: rgba(255, 255, 255, .7);
+  --metal-face: linear-gradient(180deg, #D6DAE1, #B3B9C4);
+  --metal-top: rgba(255, 255, 255, .9);
+  --metal-shade: rgba(40, 46, 60, .28);
+  --metal-side: #8B92A0;
   --metal-ink: #141118;
   --metal-ink-2: #3d3846;
   --metal-muted: #756e80;
@@ -251,18 +252,16 @@ html { background: var(--page); }
   box-shadow: none;
 }
 
-/* Лист не глухой: лучи фона проходят сквозь него примерно в треть силы —
-   орнамент один на всю страницу. Таблица кондуита остаётся глухой: под
-   мелкими клетками линии мешали бы читать. */
-.card,
-.tile:not(.solid),
-.table-wrap { background-color: var(--sheet-veil); }
+/* Лист глухой (владелец, 2026-12-07): лучи идут только по голой странице,
+   всё, что в рамке, их не пропускает. Прежде листы пропускали их в треть
+   силы, а полоса вкладок и таблица кондуита — нет, и правила не читалось. */
 
 /* ── плашки ───────────────────────────────────────────────
    Платиновая плашка — один в один плашка разделов «Лучезарности»
    (.block-head.plat в её style.css): заливка #C3C8D1, косой блик, белое
-   пятно света в правом верхнем углу, светлая кромка, светлая грань сверху
-   и серая тень. Числа отсюда не подбираются, а берутся оттуда: поменялась
+   пятно света в правом верхнем углу. Объём — «брусок»: лицо светлее сверху
+   и темнее книзу, светлая грань сверху, тонкая тень снизу и твёрдый торец
+   в три пункта под плашкой; кромки и размытой тени нет. Числа отсюда не подбираются, а берутся оттуда: поменялась
    плашка там — менять и здесь. */
 .solid,
 .lik-row,
@@ -273,13 +272,15 @@ html { background: var(--page); }
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid var(--metal-edge);
+  border: 1px solid transparent;
   background-color: var(--metal);
-  background-image: linear-gradient(142deg, var(--metal-sheen), rgba(255, 255, 255, 0) 46%);
+  background-image: linear-gradient(142deg, var(--metal-sheen), rgba(255, 255, 255, 0) 46%),
+                    var(--metal-face);
+  background-origin: border-box;
   box-shadow:
-    0 2px 6px rgba(40, 46, 60, .12),
-    0 22px 44px -26px rgba(40, 46, 60, .5),
-    inset 0 1px 0 var(--metal-top);
+    inset 0 1px 0 var(--metal-top),
+    inset 0 -1px 0 var(--metal-shade),
+    0 3px 0 var(--metal-side);
   color: var(--line);
 }
 
@@ -1227,7 +1228,6 @@ table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--line)
   --line: #EBE7F0;
   --frame: #C9C4D1;
   --sheet: #000000;
-  --sheet-veil: rgba(0, 0, 0, .66);
   --hover-veil: rgba(255, 255, 255, .07);
   --on-line: #000000;
   --page: #000000;
@@ -1285,9 +1285,12 @@ table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--line)
   --metal: #2A2E35;
   --metal-sheen: rgba(255, 255, 255, .16);
   --metal-spot: rgba(255, 255, 255, .22);
-  /* кромки и грани ночью нет: на чёрном светлый край читался обводкой */
-  --metal-edge: transparent;
-  --metal-top: transparent;
+  /* ночью грань слабее, а торец темнее лица: на чёрном светлый край
+     читался бы обводкой */
+  --metal-face: linear-gradient(180deg, #3D424C, #24272D);
+  --metal-top: rgba(255, 255, 255, .28);
+  --metal-shade: rgba(0, 0, 0, .55);
+  --metal-side: #1D2025;
   --metal-ink: #EBE7F0;
   --metal-ink-2: #CDC8D6;
   --metal-muted: #A9A6AF;
