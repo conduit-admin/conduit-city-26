@@ -261,7 +261,7 @@ html { background: var(--page); }
    (.block-head.plat в её style.css): заливка #C3C8D1, косой блик, белое
    пятно света в правом верхнем углу. Объём — «брусок»: лицо светлее сверху
    и темнее книзу, светлая грань сверху, тонкая тень снизу и твёрдый торец
-   в три пункта под плашкой; кромки и размытой тени нет. Числа отсюда не подбираются, а берутся оттуда: поменялась
+   в три пункта по её низу; кромки и размытой тени нет. Числа отсюда не подбираются, а берутся оттуда: поменялась
    плашка там — менять и здесь. */
 .solid,
 .lik-row,
@@ -272,15 +272,17 @@ html { background: var(--page); }
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid transparent;
+  /* Рамки нет вовсе: внутренние тени рисуются внутри рамки, и даже
+     прозрачная оставляла между тенью и краем полоску лица. Торец — тоже
+     внутри плашки, а не под ней: плитка в ряду с белыми не выступает вниз. */
+  border: 0;
   background-color: var(--metal);
   background-image: linear-gradient(142deg, var(--metal-sheen), rgba(255, 255, 255, 0) 46%),
                     var(--metal-face);
-  background-origin: border-box;
   box-shadow:
     inset 0 1px 0 var(--metal-top),
-    inset 0 -1px 0 var(--metal-shade),
-    0 3px 0 var(--metal-side);
+    inset 0 -3px 0 var(--metal-side),
+    inset 0 -4px 0 var(--metal-shade);
   color: var(--line);
 }
 
