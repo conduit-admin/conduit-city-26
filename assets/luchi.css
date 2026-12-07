@@ -192,12 +192,21 @@ html { background: var(--page); }
   box-shadow: 0 0 0 2.5px var(--gold);
 }
 
-.owner-logo-rays { transform-origin: 50px 50px; }
+.owner-logo-rays, .owner-logo-legs { transform-origin: 50px 50px; }
 
 /* общий отклик кнопок — сжатие — знаку не нужен: у него свой */
 .owner-mark.tap.tap { animation: none; }
 .owner-mark.tap.tap .owner-logo-rays { animation: owner-rays .7s cubic-bezier(.2, .8, .3, 1); }
+/* Белые ноги «Л» вытягиваются вместе с лучами, но слабее: они и так
+   доходят до радиуса 46 из 50, и в 1,08 раза — это до самого края круга. */
+.owner-mark.tap.tap .owner-logo-legs { animation: owner-legs .7s cubic-bezier(.2, .8, .3, 1); }
 .owner-mark.tap.tap .owner-logo { animation: owner-ring .7s cubic-bezier(.2, .8, .3, 1); }
+
+@keyframes owner-legs {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
 
 @keyframes owner-rays {
   0%   { transform: scale(1);   stroke: #FDD17A; stroke-width: 2.6; }
