@@ -1391,22 +1391,23 @@ table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--line)
    от сайта с одного взгляда. Ромб ростом с буквы вместе с их контуром:
    верхний угол — на уровне верха «М», нижний — на базовой линии, хвост «Ц»
    не в счёт. Сдвиг ставит его центр в центр букв, а не строки шапки:
-   рисунок букв сам сдвинут вниз (правило «знак «МЦ»: один контур»). */
+   рисунок букв сам сдвинут вниз (правило «знак «МЦ»: один контур»).
+   Ромб стоит в строке, а не во flex: так строка шапки той же высоты, что
+   на сайте, и вкладки со знаком владельца не съезжают относительно него. */
 body.is-editor .brand-box::after { content: none; }
 
-body.is-editor .brand-box { display: flex; align-items: center; }
-
 .brand-edit {
-  display: block;
+  display: inline-block;
+  vertical-align: top;
   margin-left: 5px;
   line-height: 0;
-  transform: translateY(5.5px);
+  transform: translateY(14.5px);
 }
 
 .brand-edit svg { display: block; width: 46px; height: 46px; fill: var(--violet); }
 
 @media (max-width: 560px) {
-  .brand-edit { margin-left: 4px; transform: translateY(4.1px); }
+  .brand-edit { margin-left: 4px; transform: translateY(10.85px); }
   .brand-edit svg { width: 34.5px; height: 34.5px; }
 }
 
@@ -1603,3 +1604,11 @@ body.is-editor .mini-btn:disabled { box-shadow: inset 0 0 0 1.5px var(--axis); }
 .cal-nav,
 select,
 textarea { border-width: 2px; }
+
+/* В редакторе пять вкладок, и пилюля в строке шапки встаёт рядом со знаком
+   и ромбом только с 861 px. Уже — она уходит под шапку во всю ширину, как
+   на телефоне, а не наезжает на знак. */
+@media (min-width: 721px) and (max-width: 860px) {
+  body.is-editor .tabs { width: auto; margin: 0 0 18px; }
+  body.is-editor .tab { flex: 1 1 0; padding-left: 6px; padding-right: 6px; text-align: center; }
+}
