@@ -3041,11 +3041,8 @@
           if (i === -1) list.push(p.id); else list.splice(i, 1);
 
           var on = i === -1;
-          b.className = "mark" + (on ? " on pop" : " drop");
+          b.className = "mark" + (on ? " on" : "");
           b.textContent = on ? "+" : "";
-          setTimeout(function () {
-            b.classList.remove(on ? "pop" : "drop");
-          }, 260);
           refresh();
         });
         td.appendChild(b);
@@ -3061,9 +3058,7 @@
       ab.setAttribute("aria-label", st.name + " — был на занятии");
       ab.addEventListener("click", function () {
         togglePresent(d, st.id);
-        var on = wasThere(d, st.id);
-        ab.className = "mark att" + (on ? " on pop" : " drop");
-        setTimeout(function () { ab.classList.remove(on ? "pop" : "drop"); }, 260);
+        ab.className = "mark att" + (wasThere(d, st.id) ? " on" : "");
         refresh();
       });
       att.appendChild(ab);
@@ -3873,16 +3868,21 @@
     moveThumb();
   }
 
-  var swapToken = 0;
-
   function render() {
-    var moved = state.view !== lastScene;
-    lastScene = state.view;
     // указатель трогается сразу: полоса вкладок при смене не перерисовывается
     syncTabs();
 
-    if (moved && !reduced()) return fadeSwap();
-    if (moved) window.scrollTo(0, 0);
+    var moved = state.view !== lastScene;
+    lastScene = state.view;
+
+    /* Экран меняется сразу и без движения, как на сайте (app.js, render):
+       ни прокрутки наверх на глазах, ни ухода и прихода со сдвигом. С ними
+       редактор при каждой смене вкладки двигался там, где сайт стоит. */
+    if (moved) {
+      window.scrollTo(0, 0);
+      paint();
+      return;
+    }
 
     /* Перерисовка на месте: правка на том же экране. Прокрутку держим, а с ней
        и высоту: опустевший на мгновение экран короче, и браузер успевал прижать
@@ -3893,92 +3893,6 @@
     paint();
     main.style.minHeight = "";
     if (window.scrollY !== keep) window.scrollTo(0, keep);
-  }
-
-  /* Быстрая, но плавная прокрутка наверх. Новый экран должен начинаться
-     сначала, а прыжок туда читается как сбой. Своя, а не системная: у
-     системной длительность не задаётся, и с длинного списка она тянется
-     полсекунды и дольше. */
-  function toTop(then) {
-    var from = window.scrollY;
-    if (reduced() || from < 2 || document.hidden) {
-      window.scrollTo(0, 0);
-      return then();
-    }
-
-    var done = false;
-    function finish() {
-      if (done) return;
-      done = true;
-      window.scrollTo(0, 0);
-      then();
-    }
-
-    var dur = Math.min(260, 120 + from * 0.16);
-    var t0 = performance.now();
-    requestAnimationFrame(function step(t) {
-      if (done) return;
-      var k = Math.min(1, (t - t0) / dur);
-      var e = 1 - Math.pow(1 - k, 3);
-      window.scrollTo(0, Math.round(from * (1 - e)));
-      if (k < 1) requestAnimationFrame(step);
-      else finish();
-    });
-
-    /* Страховка. Кадры могут не приходить вовсе — окно свёрнуто, вкладка ушла в
-       фон, — и тогда экран не сменился бы вообще. Отсчёт времени работает и
-       там, где кадров нет. */
-    setTimeout(finish, dur + 250);
-  }
-
-
-  /* Смена экрана: страница отматывается наверх на глазах, со старым
-     содержимым, оно уходит — и только тогда приходит новое. Переход браузера
-     здесь не годится: он подменяет всё окно снимками, и указатель замер бы
-     вместо того, чтобы переехать. Метка — на случай двух быстрых нажатий. */
-  function fadeSwap() {
-    var main = document.getElementById("main");
-    var mine = ++swapToken;
-    /* Сначала отматываем наверх — на глазах, со старым содержимым, — и только
-       потом меняем его. Наоборот было бы непонятно: листаешь пустоту. */
-    toTop(function () {
-      if (mine !== swapToken) return;
-      main.style.setProperty("--out-dy", "-4px");
-      main.classList.remove("entering");
-      main.classList.add("leaving");
-      setTimeout(function () {
-        if (mine !== swapToken) return;
-        main.classList.remove("leaving");
-        paint();
-        enter(main);
-      }, 80);
-    });
-  }
-
-  /* Класс держится только на время движения. Оставленный навсегда, он держал бы
-     и отдельный слой отрисовки под весь экран — на телефоне это лишняя память
-     ни за чем. Чужое движение всплывает сюда же изнутри, поэтому проверяем, что
-     доиграло именно наше. */
-  var enterBound = false;
-
-  function bindEnter(main) {
-    if (enterBound) return;
-    enterBound = true;
-    main.addEventListener("animationend", function (e) {
-      if (e.target === main) main.classList.remove("entering");
-    });
-  }
-
-  /* Запуск появления. Класс снимается и ставится заново в один заход: без
-     этого повторная смена на тот же экран не переиграла бы анимацию. Кадр между
-     снятием и постановкой не показывается — всё происходит до отрисовки, а
-     обращение к offsetWidth нужно как раз затем, чтобы браузер успел заметить
-     снятие и счесть постановку новой анимацией. */
-  function enter(main) {
-    bindEnter(main);
-    main.classList.remove("entering");
-    void main.offsetWidth;
-    main.classList.add("entering");
   }
 
   /* Отрисовка экрана. Сама она мгновенная и собирает всё разом: появление

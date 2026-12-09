@@ -1612,3 +1612,15 @@ textarea { border-width: 2px; }
   body.is-editor .tabs { width: auto; margin: 0 0 18px; }
   body.is-editor .tab { flex: 1 1 0; padding-left: 6px; padding-right: 6px; text-align: center; }
 }
+
+/* Движение в редакторе — то же, что на сайте: отклик на касание и золотой
+   контур, больше ничего. Выбор из списка, календарь и плашка сообщения
+   открываются сразу, как отбор на сайте, а не всплывают. */
+.chooser,
+.calendar,
+.banner { animation: none; }
+
+/* Каждая вкладка начинается на одной высоте под шапкой, как на сайте.
+   «Гробы» начинаются заголовком, и его отступ сверху опускал вкладку
+   на 8 px против соседних. */
+body.is-editor #main > :first-child { margin-top: 0; }
