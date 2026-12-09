@@ -2199,7 +2199,7 @@
 
     /* Серия заводится этой кнопкой и сразу встаёт в ленту — как подраздел в
        темах. В репозиторий она уедет позже, из вкладки «Сохранение». */
-    var add = el("button", "chip day new");
+    var add = el("button", "chip day pick new");
     add.type = "button";
     add.setAttribute("aria-pressed", "false");
     add.appendChild(el("b", null, "+"));
@@ -2524,7 +2524,7 @@
      ждут, пока сайт переразвернётся: правка по ним ушла бы мимо данных. */
   function dayChip(d) {
     var waiting = d.pending || d.gone;
-    var b = el("button", "chip day" + (waiting ? " pending" : "") +
+    var b = el("button", "chip day pick" + (waiting ? " pending" : "") +
       (d.local ? " local" : ""));
     b.type = "button";
     b.setAttribute("aria-pressed",
@@ -4028,6 +4028,110 @@
      кондуита исключены — у них своя анимация плюса. */
   var TAPPABLE = "button:not(.mark), .chip, a.ghost-btn";
 
+  /* Золотой контур отклика — как на сайте (app.js, stroke): отдельный слой
+     поверх страницы, по нажатию, а не по касанию. У вкладок и знака отклик
+     свой. */
+  var NO_STROKE = ".tab, .owner-mark";
+
+  function stroke(node) {
+    if (node.matches(NO_STROKE) || reduced()) return;
+    var r = node.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var cs = getComputedStyle(node);
+    var fx = document.createElement("i");
+    fx.className = "stroke-fx";
+    var pad = .5;
+    fx.style.left = (r.left + window.scrollX - pad) + "px";
+    fx.style.top = (r.top + window.scrollY - pad) + "px";
+    fx.style.width = (r.width + 2 * pad) + "px";
+    fx.style.height = (r.height + 2 * pad) + "px";
+    fx.style.borderRadius = "calc(" + cs.borderRadius.split(" ")[0] + " + " + pad + "px)";
+    fx.addEventListener("animationend", function () { fx.remove(); });
+    setTimeout(function () { fx.remove(); }, 900);
+    document.body.appendChild(fx);
+  }
+
+  /* Смена темы нажатием на знак — как на сайте (app.js, enableThemeSwitch):
+     тот же ключ, поэтому выбор общий у сайта и редактора. */
+  var THEME_KEY = "conduit-city-26:theme";
+
+  function enableThemeSwitch() {
+    var btn = document.querySelector(".owner-mark");
+    if (!btn) return;
+    var root = document.documentElement;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function saved() {
+      try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; }
+    }
+
+    function show(theme) {
+      root.setAttribute("data-theme", theme);
+      if (meta) meta.content = theme === "dark" ? "#000000" : "#ffffff";
+      btn.setAttribute("aria-pressed", String(theme === "dark"));
+    }
+
+    show(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
+    var CIRCLE_MS = 550;
+
+    function switchTo(theme) {
+      if (!document.startViewTransition || reduced()) { show(theme); return; }
+      btn.style.viewTransitionName = "theme-origin";
+      var vt = document.startViewTransition(function () { show(theme); });
+      vt.ready.then(function () {
+        var c = circleFrom();
+        var at = "px at " + c.x + "px " + c.y + "px)";
+        root.animate(
+          { clipPath: ["circle(0" + at, "circle(" + c.r + at] },
+          { duration: CIRCLE_MS, easing: "cubic-bezier(.4, 0, .2, 1)",
+            pseudoElement: "::view-transition-new(root)" });
+      }).catch(function () {});
+      vt.finished.then(unname, unname);
+    }
+
+    function unname() { btn.style.viewTransitionName = ""; }
+
+    // центр и радиус — в координатах кадра; почему так, сказано в app.js
+    function circleFrom() {
+      var mark = getComputedStyle(root, "::view-transition-group(theme-origin)");
+      var frame = getComputedStyle(root, "::view-transition-group(root)");
+      var m = /matrix\(([^)]+)\)/.exec(mark.transform);
+      var w = parseFloat(mark.width), h = parseFloat(mark.height);
+      var W = parseFloat(frame.width), H = parseFloat(frame.height);
+      var x, y;
+      if (m && w && h) {
+        var p = m[1].split(",");
+        x = parseFloat(p[4]) + w / 2;
+        y = parseFloat(p[5]) + h / 2;
+      } else {
+        var b = btn.getBoundingClientRect();
+        x = b.left + b.width / 2;
+        y = b.top + b.height / 2;
+      }
+      if (!W || !H) {
+        W = window.innerWidth;
+        H = Math.max(window.innerHeight, screen.height || 0);
+      }
+      var r = Math.hypot(Math.max(x, W - x), Math.max(y, H - y));
+      return { x: x, y: y, r: Math.ceil(r) + 2 };
+    }
+
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      switchTo(next);
+    });
+
+    var follow = function (e) {
+      var s = saved();
+      if (s !== "light" && s !== "dark") show(e.matches ? "dark" : "light");
+    };
+    if (media.addEventListener) media.addEventListener("change", follow);
+    else if (media.addListener) media.addListener(follow);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     document.title = "Статистика — редактор";
     document.addEventListener("pointerdown", function (e) {
@@ -4037,6 +4141,21 @@
       void node.offsetWidth;
       node.classList.add("tap");
     }, { passive: true });
+    document.addEventListener("click", function (e) {
+      var node = e.target.closest && e.target.closest(TAPPABLE);
+      if (!node || node.disabled) return;
+      stroke(node);
+    }, true);
+    var mc = document.querySelector(".brand-mc");
+    if (mc) {
+      mc.addEventListener("click", function () {
+        mc.classList.remove("press");
+        void mc.offsetWidth;
+        mc.classList.add("press");
+      });
+      mc.addEventListener("animationend", function () { mc.classList.remove("press"); });
+    }
+    enableThemeSwitch();
 
     TOKEN = lsGet(LS_TOKEN, null);
     // при повороте экрана вкладки меняют ширину, указатель должен успеть
