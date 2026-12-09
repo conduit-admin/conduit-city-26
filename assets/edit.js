@@ -49,6 +49,7 @@
     pickSolver: null,   // номер гроборешения, у которого открыт выбор ученика
     pickGrave: null,    // то же для выбора гроба
     confirmSolution: null,  // гроборешение, у которого спрошено удаление
+    openSolution: null,     // гроборешение, раскрытое для правки
     openSolutions: {}   // гроб -> раскрыта ли группа его решений
   };
 
@@ -1552,6 +1553,7 @@
   function removeSolution(i) {
     solutions().splice(i, 1);
     state.confirmSolution = null;
+    state.openSolution = null;
     state.pickSolver = null;
     state.pickGrave = null;
     touchGraves();
@@ -1586,6 +1588,61 @@
 
     var g = ensureGraves();
 
+    /* Первым — кто решил: решения вносят после каждого занятия, а сами гробы
+       заводят раз в несколько недель. Кнопка — над списком, новое решение
+       встаёт первым и сразу открывает выбор ученика: до него не надо листать. */
+    var sh = el("div", "section-head");
+    sh.appendChild(el("span", "section-title", "Кто решил"));
+    host.appendChild(sh);
+
+    if (!g.problems.length) {
+      var none = el("div", "card");
+      none.appendChild(el("div", "summary", "Сначала заведи гроб — решать пока нечего."));
+      host.appendChild(none);
+    } else {
+      var scard = el("div", "card");
+      var sact = el("div", "frow gap");
+      sact.appendChild(button("гроборешение", "ghost-btn add", function () {
+        addSolution();
+        var last = solutions().length - 1;
+        state.openSolution = last;
+        state.pickSolver = last;
+        state.pickGrave = null;
+        state.confirmSolution = null;
+        render();
+      }));
+      scard.appendChild(sact);
+
+      var many = {};
+      g.solutions.forEach(function (s) {
+        if (s.problem) many[s.problem] = (many[s.problem] || 0) + 1;
+      });
+      var grouped = {};
+      // новые сверху: в файле решения по-прежнему по порядку внесения
+      for (var i = g.solutions.length - 1; i >= 0; i--) {
+        var s = g.solutions[i];
+        if (!s.problem || many[s.problem] < GRAVE_FOLD) {
+          scard.appendChild(solutionBlock(s, i));
+          continue;
+        }
+        if (grouped[s.problem]) continue;
+        grouped[s.problem] = true;
+        scard.appendChild(solutionGroup(s.problem, g.solutions));
+      }
+      host.appendChild(scard);
+
+      if (g.solutions.length) {
+        var total = g.solutions.reduce(function (a, s) { return a + solutionValue(s); }, 0);
+        host.appendChild(el("div", "summary",
+          withNum(g.solutions.length, "решение", "решения", "решений") +
+          ", " + withNum(total, "очко", "очка", "очков")));
+      }
+    }
+
+    var shg = el("div", "section-head");
+    shg.appendChild(el("span", "section-title", "Гробы"));
+    host.appendChild(shg);
+
     var card = el("div", "card");
     g.problems.forEach(function (p) { card.appendChild(graveRow(p)); });
 
@@ -1613,47 +1670,6 @@
       onPick: function (info) { g.pdf = info; touchGraves(); },
       onDrop: function () { delete g.pdf; touchGraves(); }
     }));
-
-    var sh = el("div", "section-head");
-    sh.appendChild(el("span", "section-title", "Кто решил"));
-    host.appendChild(sh);
-
-    if (!g.problems.length) {
-      var none = el("div", "card");
-      none.appendChild(el("div", "summary", "Сначала заведи гроб — решать пока нечего."));
-      host.appendChild(none);
-      return;
-    }
-
-    var scard = el("div", "card");
-    var many = {};
-    g.solutions.forEach(function (s) {
-      if (s.problem) many[s.problem] = (many[s.problem] || 0) + 1;
-    });
-    var grouped = {};
-    g.solutions.forEach(function (s, i) {
-      if (!s.problem || many[s.problem] < GRAVE_FOLD) {
-        return scard.appendChild(solutionBlock(s, i));
-      }
-      if (grouped[s.problem]) return;
-      grouped[s.problem] = true;
-      scard.appendChild(solutionGroup(s.problem, g.solutions));
-    });
-
-    var sact = el("div", "frow gap");
-    sact.appendChild(button("гроборешение", "ghost-btn add", function () {
-      addSolution();
-      render();
-    }));
-    scard.appendChild(sact);
-    host.appendChild(scard);
-
-    if (g.solutions.length) {
-      var total = g.solutions.reduce(function (a, s) { return a + solutionValue(s); }, 0);
-      host.appendChild(el("div", "summary",
-        withNum(g.solutions.length, "решение", "решения", "решений") +
-        ", " + withNum(total, "очко", "очка", "очков")));
-    }
   }
 
   /* Гроб, который взяли разом — как Г12 всей группой после подсказки, — шёл
@@ -1670,7 +1686,7 @@
     list.forEach(function (s, i) { if (s.problem === pid) idx.push(i); });
     var busy = idx.some(function (i) {
       return state.pickSolver === i || state.pickGrave === i ||
-        state.confirmSolution === i;
+        state.confirmSolution === i || state.openSolution === i;
     });
 
     var box = el("details", "tblock sol-group");
@@ -1693,14 +1709,21 @@
       " · цена " + gravePrice(pid)));
     box.appendChild(head);
 
-    idx.forEach(function (i) { box.appendChild(solutionBlock(list[i], i)); });
+    idx.slice().reverse().forEach(function (i) {
+      box.appendChild(solutionBlock(list[i], i));
+    });
     return box;
   }
 
   /* Блок гроборешения: кто, какой гроб и надбавка за него. Всё выбирается
      своими списками — системных полей на этой странице нет. */
   function solutionBlock(s, i) {
-    var block = el("div", "tblock");
+    var filled = !!(s.student && s.problem);
+    var editing = !filled || state.openSolution === i || state.pickSolver === i ||
+      state.pickGrave === i || state.confirmSolution === i;
+    if (!editing) return solutionLine(s, i);
+
+    var block = el("div", "tblock sol-open");
 
     var whoOpen = state.pickSolver === i;
     var whatOpen = state.pickGrave === i;
@@ -1749,7 +1772,45 @@
     }));
     block.appendChild(bottom);
 
+    if (filled) {
+      var done = el("div", "frow gap sol-done");
+      done.appendChild(button("свернуть", "ghost-btn", function () {
+        state.openSolution = null;
+        state.pickSolver = null;
+        state.pickGrave = null;
+        state.confirmSolution = null;
+        render();
+      }));
+      block.appendChild(done);
+    }
+
     return block;
+  }
+
+  /* Заполненное решение — одна строка: кто, какой гроб, сколько. Касание
+     раскрывает его для правки; раскрыто одно за раз. Блок в три строки на
+     каждое решение растягивал вкладку на десяток экранов. */
+  function solutionLine(s, i) {
+    var b = el("button", "sol-line");
+    b.type = "button";
+    var st = studentById(s.student);
+    b.appendChild(el("span", "sol-who", st ? st.name : "нет в списке"));
+    var what = el("span", "sol-what");
+    var p = graveById(s.problem);
+    if (p) what.appendChild(themeMark(p));
+    what.appendChild(document.createTextNode(s.problem));
+    b.appendChild(what);
+    var extra = solutionBonus(s);
+    b.appendChild(el("span", "sol-sum",
+      extra ? "+" + extra + " · " + solutionValue(s) : String(solutionValue(s))));
+    b.addEventListener("click", function () {
+      state.openSolution = i;
+      state.pickSolver = null;
+      state.pickGrave = null;
+      state.confirmSolution = null;
+      render();
+    });
+    return b;
   }
 
   function picker(label, mark, open, fn) {
@@ -1776,6 +1837,8 @@
       b.addEventListener("click", function () {
         s.student = st.id;
         state.pickSolver = null;
+        // новое решение: следом сразу выбор гроба, не лишним касанием
+        if (!s.problem) state.pickGrave = i;
         touchGraves();
         render();
       });
@@ -1908,8 +1971,7 @@
     pick.type = "button";
     var label = el("span", "picker-label");
     label.appendChild(themeMark(p));
-    label.appendChild(document.createTextNode(
-      !t ? "тема?" : t.name + (sub ? " · " + sub.name : (ok ? "" : " · ?"))));
+    label.appendChild(document.createTextNode(themeText(t, sub, ok)));
     pick.appendChild(label);
     pick.appendChild(el("span", "picker-caret", "▾"));
     pick.addEventListener("click", function () {
@@ -2246,8 +2308,13 @@
     var drow = el("div", "frow top");
     drow.appendChild(field("Занятие", dateField("date")));
     meta.appendChild(drow);
-    meta.appendChild(heldToggle(state.series));
-    meta.appendChild(squadToggle(state.series));
+    var toggles = el("div", "frow gap");
+    toggles.appendChild(heldToggle(state.series));
+    toggles.appendChild(squadToggle(state.series));
+    meta.appendChild(toggles);
+    if (!squadIds().length) {
+      meta.appendChild(el("div", "savecard-note", "сборники не отмечены — «Ученики»"));
+    }
     host.appendChild(meta);
 
     var sh = el("div", "section-head");
@@ -2279,19 +2346,17 @@
     host.appendChild(sh3);
     host.appendChild(seriesPdfCard(state.series));
 
-    /* Список серии стоит последним: правится он редко, а места занимает много.
-       Всё, чем пользуются на каждом занятии, должно быть выше него. */
-    var sh4 = el("div", "section-head");
-    sh4.appendChild(el("span", "section-title", "Список серии"));
-    host.appendChild(sh4);
-    host.appendChild(rosterCard(state.series));
-
-    /* Способ считать n — сразу за списком: чаще всего n от списка и берётся, и
-       смотрят на них в один заход. */
-    var sh5 = el("div", "section-head");
-    sh5.appendChild(el("span", "section-title", "Очки"));
-    host.appendChild(sh5);
-    host.appendChild(scoringCard(state.series));
+    /* Список серии и способ считать n правятся редко, а места занимают много:
+       оба свёрнуты в строку, как отбор на сайте, — в строке видно, что стоит
+       сейчас. Стоят последними: всё, чем пользуются на каждом занятии, выше. */
+    var d0 = state.series;
+    var own0 = scoringOf(d0.scoring);
+    host.appendChild(foldCard("roster", "Список серии",
+      withNum(editSeriesRoster(d0).length, "ученик", "ученика", "учеников"),
+      function () { return rosterCard(d0); }));
+    host.appendChild(foldCard("scoring", "Очки",
+      (own0 ? N_NAMES[scoringFor(d0).mode] : "как везде") + " · n = " + baseFor(d0),
+      function () { return scoringCard(d0); }));
 
     host.appendChild(deleteBar());
   }
@@ -2342,9 +2407,8 @@
   /* Способ этой серии. Не выбран — серия идёт за общим и пойдёт за ним дальше,
      если тот поменяют; выбран — живёт своей ценой и на настройки не смотрит. */
   function scoringCard(d) {
-    var card = el("div", "card");
+    var card = el("div");
     var own = scoringOf(d.scoring);
-    var eff = scoringFor(d);
 
     card.appendChild(scoringChips(own, true, baseFor(d), function (val) {
       if (val) d.scoring = val;
@@ -2361,11 +2425,32 @@
       }));
     }
 
-    card.appendChild(el("div", "savecard-note",
-      "вес задачи = n − число решивших, но не меньше 1"));
-    card.appendChild(el("div", "savecard-note",
-      "сейчас n = " + baseFor(d) + " · " + N_NAMES[eff.mode] +
-      (own ? "" : " · как везде")));
+    return card;
+  }
+
+  /* Свёрнутый раздел: строка «название — что стоит сейчас — галочка», как
+     отбор на сайте. Раскрытие помнится до конца сеанса, по ключу раздела. */
+  var folds = {};
+
+  function foldCard(key, title, sum, build) {
+    var open = !!folds[key];
+    var card = el("div", "card fold");
+    var tg = el("button", "filters-toggle");
+    tg.type = "button";
+    tg.setAttribute("aria-expanded", open ? "true" : "false");
+    tg.appendChild(el("span", "filters-toggle-title", title));
+    tg.appendChild(el("span", "filters-toggle-sum", sum));
+    tg.appendChild(el("span", "filters-toggle-chev"));
+    tg.addEventListener("click", function () {
+      folds[key] = !open;
+      render();
+    });
+    card.appendChild(tg);
+    if (open) {
+      var body = el("div", "filter-row fold-body");
+      body.appendChild(build());
+      card.appendChild(body);
+    }
     return card;
   }
 
@@ -2373,7 +2458,6 @@
      пустая сетка ничего не говорит, а листок уже нужен. */
   function heldToggle(d) {
     var on = isHeld(d);
-    var row = el("div", "frow gap");
     var b = el("button", "chip pick",
       on ? "занятие прошло" : "занятие ещё не прошло");
     b.type = "button";
@@ -2383,9 +2467,7 @@
       touch();
       render();
     });
-    row.appendChild(b);
-    if (!on) row.appendChild(el("span", "savecard-note", "кондуит на сайте скрыт"));
-    return row;
+    return b;
   }
 
   /* Сборники — те, кто время от времени уезжает на сборы всем составом.
@@ -2423,7 +2505,6 @@
 
   function squadToggle(d) {
     var on = !d.squadAway;
-    var row = el("div", "frow gap");
     var b = el("button", "chip pick", on ? "сборники на занятии" : "без сборников");
     b.type = "button";
     b.setAttribute("aria-pressed", on ? "true" : "false");
@@ -2431,13 +2512,7 @@
       setSquadAway(d, on);
       render();
     });
-    row.appendChild(b);
-    if (!squadIds().length) {
-      row.appendChild(el("span", "savecard-note", "сборники не отмечены — «Ученики»"));
-    } else if (!on) {
-      row.appendChild(el("span", "savecard-note", "сборники убраны из списка серии"));
-    }
-    return row;
+    return b;
   }
 
   /* Список серии: кто по ней занимался. Заводится он с общего списка, а дальше
@@ -2445,13 +2520,12 @@
      уехавших на сборы, финал, турнир. Пропуском это не считается, и цена задач
      считается без них. */
   function rosterCard(d) {
-    var card = el("div", "card");
+    var card = el("div");
     var ids = editSeriesRoster(d);
     var all = roster();
 
+    // сколько в списке — в строке над ним, здесь только «вернуть всех»
     var head = el("div", "filter-head");
-    head.appendChild(el("span", "filter-title",
-      withNum(ids.length, "ученик", "ученика", "учеников")));
     head.appendChild(mini("весь список", function () {
       all.forEach(function (st) {
         if (ids.indexOf(st.id) === -1) toggleInSeries(d, st.id);
@@ -2570,7 +2644,8 @@
         render();
       }));
     } else {
-      card.appendChild(button("Удалить серию", "primary-btn danger", function () {
+      // первое нажатие только спрашивает — красной кнопка становится на втором
+      card.appendChild(button("Удалить серию", "ghost-btn", function () {
         state.confirmDelete = true;
         render();
       }));
@@ -2596,6 +2671,14 @@
       render();
     }));
     return box;
+  }
+
+  /* В строке — только подраздел: раздел и так виден по значку и цвету, а на
+     телефоне «Раздел · Подраздел» обрезалось на полуслове. */
+  function themeText(t, sub, ok) {
+    if (!t) return "тема?";
+    if (sub) return sub.name;
+    return ok ? t.name : t.name + " · ?";
   }
 
   function problemRow(p) {
@@ -2625,8 +2708,7 @@
     var label = el("span", "picker-label");
     label.appendChild(themeMark(p));
     if (isExercise(p)) label.appendChild(el("span", "badge", "упр."));
-    label.appendChild(document.createTextNode(
-      !t ? "тема?" : t.name + (sub ? " · " + sub.name : (ok ? "" : " · ?"))));
+    label.appendChild(document.createTextNode(themeText(t, sub, ok)));
     pick.appendChild(label);
     pick.appendChild(el("span", "picker-caret", "▾"));
     pick.addEventListener("click", function () {
@@ -3503,35 +3585,9 @@
       });
   }
 
-  function viewSave(host) {
-    var missed = heldMissed();
-    if (missed.length) {
-      var hw = el("div", "card warn");
-      hw.appendChild(el("div", "warn-title", "Занятие помечено как не прошедшее"));
-      missed.forEach(function (d) {
-        var line = el("div", "warn-line");
-        line.appendChild(el("span", "warn-where", dayLabel(d)));
-        line.appendChild(el("span", "warn-ids", "кондуит на сайте не виден"));
-        hw.appendChild(line);
-      });
-      host.appendChild(hw);
-    }
-
-    var untyped = untypedTasks();
-    if (untyped.length) {
-      var warn = el("div", "card warn");
-      warn.appendChild(el("div", "warn-title", "Задачи без темы — не считаются"));
-      untyped.forEach(function (pair) {
-        var line = el("div", "warn-line");
-        line.appendChild(el("span", "warn-where", pair[0]));
-        line.appendChild(el("span", "warn-ids", pair[1].map(function (p) {
-          return p.id;
-        }).join(", ")));
-        warn.appendChild(line);
-      });
-      host.appendChild(warn);
-    }
-
+  /* Что накопилось и можно ли это отправить. Одно на вкладку «Сохранение»
+     и на кнопку внизу экрана: разойдясь, они говорили бы разное. */
+  function saveState() {
     var days = dirtyDays();
     var gone = removedNumbers();
     var items = [];
@@ -3561,6 +3617,74 @@
             "гроборешений не заполнено");
       }
     }
+
+    return { items: items, problem: problem };
+  }
+
+  /* Кнопка сохранения внизу экрана — на любой вкладке, пока есть что
+     сохранять: после правки кондуита не надо уходить на «Сохранение». Там же
+     итог сохранения: сообщение наверху страницы с конца длинного списка
+     не видно. Вкладка «Сохранение» остаётся для отката, токена и общего n. */
+  function saveBar() {
+    var ss = saveState();
+    var has = ss.items.length > 0;
+    if (!has && !state.busy && !state.note) return null;
+
+    var left = cooldownLeft();
+    var bar = el("div", "savebar" + (state.noteKind ? " " + state.noteKind : ""));
+    var text = state.busy ? "Сохраняю…"
+      : state.note && (state.noteKind === "bad" || !has) ? state.note
+      : ss.problem || ss.items.join(" · ");
+    bar.appendChild(el("span", "savebar-text", text));
+
+    if (has || state.busy) {
+      var btn = button(state.busy ? "…" : (left ? mmss(left) : "Сохранить"),
+        "savebar-btn", saveAll);
+      btn.disabled = state.busy || !!ss.problem || !!left;
+      bar.appendChild(btn);
+      if (left) countdown(btn, !ss.problem);
+    } else {
+      bar.appendChild(button("×", "savebar-close", function () {
+        state.note = "";
+        state.noteKind = "";
+        render();
+      }));
+    }
+    return bar;
+  }
+
+  function viewSave(host) {
+    var missed = heldMissed();
+    if (missed.length) {
+      var hw = el("div", "card warn");
+      hw.appendChild(el("div", "warn-title", "Занятие помечено как не прошедшее"));
+      missed.forEach(function (d) {
+        var line = el("div", "warn-line");
+        line.appendChild(el("span", "warn-where", dayLabel(d)));
+        line.appendChild(el("span", "warn-ids", "кондуит на сайте не виден"));
+        hw.appendChild(line);
+      });
+      host.appendChild(hw);
+    }
+
+    var untyped = untypedTasks();
+    if (untyped.length) {
+      var warn = el("div", "card warn");
+      warn.appendChild(el("div", "warn-title", "Задачи без темы — не считаются"));
+      untyped.forEach(function (pair) {
+        var line = el("div", "warn-line");
+        line.appendChild(el("span", "warn-where", pair[0]));
+        line.appendChild(el("span", "warn-ids", pair[1].map(function (p) {
+          return p.id;
+        }).join(", ")));
+        warn.appendChild(line);
+      });
+      host.appendChild(warn);
+    }
+
+    var ss = saveState();
+    var items = ss.items;
+    var problem = ss.problem;
 
     var left = cooldownLeft();
     var card = el("div", "card savecard");
@@ -3592,7 +3716,7 @@
           render();
         }));
       } else {
-        rev.appendChild(button("Отменить изменения", "primary-btn danger", function () {
+        rev.appendChild(button("Отменить изменения", "ghost-btn", function () {
           state.confirmRevert = true;
           render();
         }));
@@ -3668,11 +3792,6 @@
       }));
     }
 
-    card.appendChild(el("div", "savecard-note",
-      "так считаются серии, у которых способ не выбран свой"));
-    card.appendChild(el("div", "savecard-note", cur.mode === "fixed"
-      ? "по этому же числу считаются гробы"
-      : "гробы считаются по всей группе: ни списка, ни пришедших у них нет"));
     return card;
   }
 
@@ -3873,7 +3992,8 @@
     cdTimer = null;
     syncTabs();
 
-    if (state.note) {
+    // на прочих вкладках сообщение показывает кнопка сохранения внизу
+    if (state.note && state.view === "save") {
       var banner = el("div", "banner " + (state.noteKind || ""));
       banner.appendChild(el("span", null, state.note));
       banner.appendChild(button("×", "banner-close", function () {
@@ -3889,6 +4009,11 @@
     else if (state.view === "themes") viewThemes(main);
     else if (state.view === "students") viewStudents(main);
     else if (state.view === "save") viewSave(main);
+
+    if (state.view !== "save") {
+      var bar = saveBar();
+      if (bar) main.appendChild(bar);
+    }
   }
 
 
@@ -3911,6 +4036,7 @@
         state.pickWeight = null;
         state.pickSolver = null;
         state.pickGrave = null;
+        state.openSolution = null;
         render();
       });
     });
@@ -4031,7 +4157,7 @@
   /* Золотой контур отклика — как на сайте (app.js, stroke): отдельный слой
      поверх страницы, по нажатию, а не по касанию. У вкладок и знака отклик
      свой. */
-  var NO_STROKE = ".tab, .owner-mark";
+  var NO_STROKE = ".tab, .owner-mark, .filters-toggle, .sol-line";
 
   function stroke(node) {
     if (node.matches(NO_STROKE) || reduced()) return;
