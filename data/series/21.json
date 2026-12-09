@@ -1,0 +1,198 @@
+{
+  "n": 21,
+  "series": 21,
+  "given": "2026-12-05",
+  "date": "2026-12-09",
+  "held": true,
+  "title": "Серия 21",
+  "roster": [
+    "aksenova-elizaveta",
+    "arhipov-aleksandr",
+    "afanasev-igor",
+    "babain-yuriy",
+    "boyko-gleb",
+    "budyanskiy-mihail",
+    "burovik-nelli",
+    "velichko-platon",
+    "gavrilov-aleksandr",
+    "gulev-maksim",
+    "zhuchkov-saveliy",
+    "zarechnyuk-georgiy",
+    "karonov-mihail",
+    "karev-denis",
+    "kovalev-artem",
+    "korsunov-bogdan",
+    "kostylev-konstantin",
+    "kuchinskaya-ekaterina",
+    "larionova-natalya",
+    "lyubimov-slaven",
+    "malyshev-saveliy",
+    "mahrov-aleksandr",
+    "novoselov-maksim",
+    "osipova-viktoriya",
+    "pogorelov-denis",
+    "ponomareva-eva",
+    "rudakova-vasilisa",
+    "strelkov-sergey",
+    "titov-viktor",
+    "titov-dmitriy",
+    "ushakov-sevastyan",
+    "celikov-aleksandr",
+    "shipilov-andrey",
+    "shirtanova-valeriya"
+  ],
+  "present": [
+    "babain-yuriy",
+    "velichko-platon",
+    "zhuchkov-saveliy",
+    "kovalev-artem",
+    "korsunov-bogdan",
+    "kuchinskaya-ekaterina",
+    "larionova-natalya",
+    "lyubimov-slaven",
+    "malyshev-saveliy",
+    "osipova-viktoriya",
+    "pogorelov-denis",
+    "ponomareva-eva",
+    "rudakova-vasilisa",
+    "celikov-aleksandr",
+    "shipilov-andrey",
+    "shirtanova-valeriya"
+  ],
+  "problems": [
+    {
+      "id": "1",
+      "type": "geometry",
+      "sub": "planimetry",
+      "exercise": false
+    },
+    {
+      "id": "2",
+      "type": "geometry",
+      "sub": "planimetry",
+      "exercise": false
+    },
+    {
+      "id": "3",
+      "type": "algebra",
+      "sub": "posledovatelnosti",
+      "exercise": false
+    },
+    {
+      "id": "4",
+      "type": "numbers",
+      "sub": "klassika-2",
+      "exercise": false
+    },
+    {
+      "id": "5",
+      "type": "numbers",
+      "sub": "kombinatornaya-teoriya-chisel",
+      "exercise": false
+    },
+    {
+      "id": "6",
+      "type": "comb",
+      "sub": "podschet",
+      "exercise": false
+    },
+    {
+      "id": "7",
+      "type": "comb",
+      "sub": "graphs",
+      "exercise": false
+    }
+  ],
+  "solved": {
+    "aksenova-elizaveta": [],
+    "arhipov-aleksandr": [],
+    "afanasev-igor": [],
+    "babain-yuriy": [
+      "4",
+      "5"
+    ],
+    "boyko-gleb": [],
+    "budyanskiy-mihail": [],
+    "burovik-nelli": [],
+    "velichko-platon": [
+      "5"
+    ],
+    "gavrilov-aleksandr": [],
+    "gulev-maksim": [],
+    "zhuchkov-saveliy": [
+      "4",
+      "5"
+    ],
+    "zarechnyuk-georgiy": [],
+    "karonov-mihail": [],
+    "karev-denis": [],
+    "kovalev-artem": [
+      "5"
+    ],
+    "korsunov-bogdan": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "kostylev-konstantin": [],
+    "kuchinskaya-ekaterina": [],
+    "larionova-natalya": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "lyubimov-slaven": [
+      "4",
+      "5"
+    ],
+    "malyshev-saveliy": [
+      "3",
+      "4",
+      "6",
+      "7"
+    ],
+    "mahrov-aleksandr": [],
+    "novoselov-maksim": [],
+    "osipova-viktoriya": [
+      "4",
+      "5"
+    ],
+    "pogorelov-denis": [
+      "2",
+      "4",
+      "5"
+    ],
+    "ponomareva-eva": [
+      "4"
+    ],
+    "rudakova-vasilisa": [
+      "4",
+      "5",
+      "6"
+    ],
+    "strelkov-sergey": [],
+    "titov-viktor": [],
+    "titov-dmitriy": [],
+    "ushakov-sevastyan": [],
+    "celikov-aleksandr": [
+      "2",
+      "4",
+      "5"
+    ],
+    "shipilov-andrey": [
+      "4",
+      "5"
+    ],
+    "shirtanova-valeriya": [
+      "4",
+      "5"
+    ]
+  },
+  "pdf": {
+    "file": "seriya-21.pdf",
+    "size": 136606,
+    "at": "2026-12-10"
+  }
+}
