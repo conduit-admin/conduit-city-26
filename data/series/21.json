@@ -64,13 +64,15 @@
       "id": "1",
       "type": "geometry",
       "sub": "planimetry",
-      "exercise": false
+      "exercise": false,
+      "base": 23
     },
     {
       "id": "2",
       "type": "geometry",
       "sub": "planimetry",
-      "exercise": false
+      "exercise": false,
+      "base": 23
     },
     {
       "id": "3",
@@ -88,13 +90,15 @@
       "id": "5",
       "type": "numbers",
       "sub": "kombinatornaya-teoriya-chisel",
-      "exercise": false
+      "exercise": false,
+      "base": 23
     },
     {
       "id": "6",
       "type": "comb",
       "sub": "podschet",
-      "exercise": false
+      "exercise": false,
+      "base": 23
     },
     {
       "id": "7",
@@ -104,7 +108,11 @@
     }
   ],
   "solved": {
-    "aksenova-elizaveta": [],
+    "aksenova-elizaveta": [
+      "3",
+      "4",
+      "7"
+    ],
     "arhipov-aleksandr": [],
     "afanasev-igor": [
       "1",
@@ -119,8 +127,15 @@
       "5"
     ],
     "boyko-gleb": [],
-    "budyanskiy-mihail": [],
-    "burovik-nelli": [],
+    "budyanskiy-mihail": [
+      "3",
+      "4",
+      "7"
+    ],
+    "burovik-nelli": [
+      "3",
+      "4"
+    ],
     "velichko-platon": [
       "5"
     ],
@@ -142,7 +157,9 @@
       "5",
       "6"
     ],
-    "kostylev-konstantin": [],
+    "kostylev-konstantin": [
+      "4"
+    ],
     "kuchinskaya-ekaterina": [],
     "larionova-natalya": [
       "3",
@@ -179,10 +196,24 @@
       "5",
       "6"
     ],
-    "strelkov-sergey": [],
-    "titov-viktor": [],
-    "titov-dmitriy": [],
-    "ushakov-sevastyan": [],
+    "strelkov-sergey": [
+      "3",
+      "4"
+    ],
+    "titov-viktor": [
+      "3",
+      "4",
+      "7"
+    ],
+    "titov-dmitriy": [
+      "3",
+      "4",
+      "7"
+    ],
+    "ushakov-sevastyan": [
+      "3",
+      "4"
+    ],
     "celikov-aleksandr": [
       "2",
       "4",
