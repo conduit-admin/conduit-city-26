@@ -42,37 +42,23 @@
     "shirtanova-valeriya"
   ],
   "present": [
-    "aksenova-elizaveta",
-    "arhipov-aleksandr",
     "afanasev-igor",
     "babain-yuriy",
-    "boyko-gleb",
-    "budyanskiy-mihail",
-    "burovik-nelli",
     "velichko-platon",
     "gavrilov-aleksandr",
     "gulev-maksim",
     "zhuchkov-saveliy",
-    "zarechnyuk-georgiy",
     "karonov-mihail",
     "karev-denis",
     "kovalev-artem",
     "korsunov-bogdan",
     "kostylev-konstantin",
-    "kuchinskaya-ekaterina",
     "larionova-natalya",
-    "lyubimov-slaven",
     "malyshev-saveliy",
-    "mahrov-aleksandr",
-    "novoselov-maksim",
     "osipova-viktoriya",
     "pogorelov-denis",
     "ponomareva-eva",
     "rudakova-vasilisa",
-    "strelkov-sergey",
-    "titov-viktor",
-    "titov-dmitriy",
-    "ushakov-sevastyan",
     "celikov-aleksandr",
     "shipilov-andrey",
     "shirtanova-valeriya"
@@ -88,12 +74,6 @@
       "id": "2",
       "type": "geometry",
       "sub": "planimetry",
-      "exercise": false
-    },
-    {
-      "id": "3",
-      "type": "algebra",
-      "sub": "mnogochleny",
       "exercise": false
     },
     {
@@ -124,38 +104,101 @@
   "solved": {
     "aksenova-elizaveta": [],
     "arhipov-aleksandr": [],
-    "afanasev-igor": [],
-    "babain-yuriy": [],
+    "afanasev-igor": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "babain-yuriy": [
+      "6"
+    ],
     "boyko-gleb": [],
     "budyanskiy-mihail": [],
     "burovik-nelli": [],
-    "velichko-platon": [],
-    "gavrilov-aleksandr": [],
-    "gulev-maksim": [],
-    "zhuchkov-saveliy": [],
+    "velichko-platon": [
+      "1"
+    ],
+    "gavrilov-aleksandr": [
+      "1",
+      "6"
+    ],
+    "gulev-maksim": [
+      "1",
+      "5",
+      "6"
+    ],
+    "zhuchkov-saveliy": [
+      "1",
+      "5"
+    ],
     "zarechnyuk-georgiy": [],
-    "karonov-mihail": [],
+    "karonov-mihail": [
+      "1",
+      "2",
+      "5",
+      "6",
+      "7"
+    ],
     "karev-denis": [],
-    "kovalev-artem": [],
-    "korsunov-bogdan": [],
+    "kovalev-artem": [
+      "1",
+      "6"
+    ],
+    "korsunov-bogdan": [
+      "1",
+      "5",
+      "6",
+      "7"
+    ],
     "kostylev-konstantin": [],
     "kuchinskaya-ekaterina": [],
-    "larionova-natalya": [],
+    "larionova-natalya": [
+      "1",
+      "5",
+      "6",
+      "7"
+    ],
     "lyubimov-slaven": [],
-    "malyshev-saveliy": [],
+    "malyshev-saveliy": [
+      "5",
+      "6"
+    ],
     "mahrov-aleksandr": [],
     "novoselov-maksim": [],
-    "osipova-viktoriya": [],
-    "pogorelov-denis": [],
-    "ponomareva-eva": [],
-    "rudakova-vasilisa": [],
+    "osipova-viktoriya": [
+      "1",
+      "6"
+    ],
+    "pogorelov-denis": [
+      "1",
+      "2"
+    ],
+    "ponomareva-eva": [
+      "1"
+    ],
+    "rudakova-vasilisa": [
+      "6"
+    ],
     "strelkov-sergey": [],
     "titov-viktor": [],
     "titov-dmitriy": [],
     "ushakov-sevastyan": [],
-    "celikov-aleksandr": [],
-    "shipilov-andrey": [],
-    "shirtanova-valeriya": []
+    "celikov-aleksandr": [
+      "1",
+      "2",
+      "5",
+      "6"
+    ],
+    "shipilov-andrey": [
+      "5",
+      "6"
+    ],
+    "shirtanova-valeriya": [
+      "6"
+    ]
   },
   "pdf": {
     "file": "seriya-22.pdf",
