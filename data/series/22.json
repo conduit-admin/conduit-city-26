@@ -75,8 +75,7 @@
       "id": "2",
       "type": "geometry",
       "sub": "planimetry",
-      "exercise": false,
-      "base": 23
+      "exercise": false
     },
     {
       "id": "4",
@@ -88,8 +87,7 @@
       "id": "5",
       "type": "comb",
       "sub": "podschet",
-      "exercise": false,
-      "base": 23
+      "exercise": false
     },
     {
       "id": "6",
@@ -107,7 +105,11 @@
     }
   ],
   "solved": {
-    "aksenova-elizaveta": [],
+    "aksenova-elizaveta": [
+      "2",
+      "4",
+      "5"
+    ],
     "arhipov-aleksandr": [],
     "afanasev-igor": [
       "1",
@@ -121,8 +123,14 @@
       "6"
     ],
     "boyko-gleb": [],
-    "budyanskiy-mihail": [],
-    "burovik-nelli": [],
+    "budyanskiy-mihail": [
+      "2",
+      "5"
+    ],
+    "burovik-nelli": [
+      "4",
+      "5"
+    ],
     "velichko-platon": [
       "1"
     ],
@@ -187,10 +195,24 @@
     "rudakova-vasilisa": [
       "6"
     ],
-    "strelkov-sergey": [],
-    "titov-viktor": [],
-    "titov-dmitriy": [],
-    "ushakov-sevastyan": [],
+    "strelkov-sergey": [
+      "2",
+      "5"
+    ],
+    "titov-viktor": [
+      "2",
+      "4",
+      "5"
+    ],
+    "titov-dmitriy": [
+      "2",
+      "4",
+      "5"
+    ],
+    "ushakov-sevastyan": [
+      "4",
+      "5"
+    ],
     "celikov-aleksandr": [
       "1",
       "2",
