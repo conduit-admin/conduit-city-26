@@ -1201,11 +1201,12 @@ table.data tfoot td.name { font-size: 17px; font-weight: 700; color: var(--line)
 /* Круг смены темы рисует app.js поверх перехода браузера. Обычное
    проявление выключено: иначе старый кадр гас бы и просвечивал сквозь круг.
    Других переходов браузера на сайте нет — правило касается только темы. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
+/* site-theme:start */
+/* При раскрытии круга цвет кнопок и рамок уже должен быть конечным.
+   Вспышка знака работает через animation и остаётся видна. */
+:root[data-theme-changing] * { transition: none !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* site-theme:end */
 
 /* ── чернила на металле ───────────────────────────────────
    У металла свои чернила, не те, что у страницы: днём плашка светлая

@@ -4095,8 +4095,9 @@
      тот же ключ, поэтому выбор общий у сайта и редактора. */
   var THEME_KEY = "conduit-city-26:theme";
 
-  function enableThemeSwitch() {
-    var btn = document.querySelector(".owner-mark");
+  /* site-theme:start */
+  function enableThemeSwitch(selector) {
+    var btn = document.querySelector(selector);
     if (!btn) return;
     var root = document.documentElement;
     var meta = document.querySelector('meta[name="theme-color"]');
@@ -4108,18 +4109,44 @@
 
     function show(theme) {
       root.setAttribute("data-theme", theme);
-      if (meta) meta.content = theme === "dark" ? "#000000" : "#ffffff";
+      if (meta) meta.content = theme === "dark" ? "#000000" : "#FFFFFF";
       btn.setAttribute("aria-pressed", String(theme === "dark"));
     }
 
     show(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
 
+    function reduced() {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+
+    /* Новая тема раскрывается кругом из центра знака: браузер снимает кадр
+       «до», ставит тему, и новый кадр открывается окружностью, пока не
+       накроет экран. Где такого перехода нет или движение выключено
+       в системе, тема меняется сразу.
+
+       Центр и радиус считаются в координатах кадра, а не окна: на телефоне
+       кадр больше окна — захватывает место под строкой адреса. Поэтому знак
+       на время перехода снимается отдельным слоем: его место в кадре —
+       точный центр круга, размер кадра даёт радиус. */
     var CIRCLE_MS = 550;
+    var active = null;
+    var wanted = root.getAttribute("data-theme");
 
     function switchTo(theme) {
+      wanted = theme;
+      // При повторном нажатии завершаем начатый круг. Даже если
+      // снимок ещё не готов, его обработчик применит последний выбор.
+      if (active) {
+        active.skipTransition();
+        show(wanted);
+        return;
+      }
       if (!document.startViewTransition || reduced()) { show(theme); return; }
       btn.style.viewTransitionName = "theme-origin";
-      var vt = document.startViewTransition(function () { show(theme); });
+      var vt = active = document.startViewTransition(function () {
+        root.setAttribute("data-theme-changing", "");
+        show(wanted);
+      });
       vt.ready.then(function () {
         var c = circleFrom();
         var at = "px at " + c.x + "px " + c.y + "px)";
@@ -4127,13 +4154,16 @@
           { clipPath: ["circle(0" + at, "circle(" + c.r + at] },
           { duration: CIRCLE_MS, easing: "cubic-bezier(.4, 0, .2, 1)",
             pseudoElement: "::view-transition-new(root)" });
-      }).catch(function () {});
-      vt.finished.then(unname, unname);
+      }).catch(function () { /* переход прерван — тема уже стоит */ });
+      vt.finished.then(finish, finish);
     }
 
-    function unname() { btn.style.viewTransitionName = ""; }
+    function finish() {
+      active = null;
+      btn.style.viewTransitionName = "";
+      root.removeAttribute("data-theme-changing");
+    }
 
-    // центр и радиус — в координатах кадра; почему так, сказано в app.js
     function circleFrom() {
       var mark = getComputedStyle(root, "::view-transition-group(theme-origin)");
       var frame = getComputedStyle(root, "::view-transition-group(root)");
@@ -4159,18 +4189,21 @@
     }
 
     btn.addEventListener("click", function () {
-      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      var next = wanted === "dark" ? "light" : "dark";
       try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
       switchTo(next);
     });
 
-    var follow = function (e) {
+    function follow(e) {
       var s = saved();
-      if (s !== "light" && s !== "dark") show(e.matches ? "dark" : "light");
-    };
+      if (s === "light" || s === "dark") return;
+      wanted = e.matches ? "dark" : "light";
+      show(wanted);
+    }
     if (media.addEventListener) media.addEventListener("change", follow);
     else if (media.addListener) media.addListener(follow);
   }
+  /* site-theme:end */
 
   document.addEventListener("DOMContentLoaded", function () {
     document.title = "Статистика — редактор";
@@ -4195,7 +4228,7 @@
       });
       mc.addEventListener("animationend", function () { mc.classList.remove("press"); });
     }
-    enableThemeSwitch();
+    enableThemeSwitch(".owner-mark");
 
     TOKEN = lsGet(LS_TOKEN, null);
     // при повороте экрана вкладки меняют ширину, указатель должен успеть

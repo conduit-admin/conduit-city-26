@@ -2345,8 +2345,9 @@
      подхватил бы чужой выбор. Тот же ключ читает скрипт в <head>. */
   var THEME_KEY = "conduit-city-26:theme";
 
-  function enableThemeSwitch() {
-    var btn = document.querySelector(".owner-mark");
+  /* site-theme:start */
+  function enableThemeSwitch(selector) {
+    var btn = document.querySelector(selector);
     if (!btn) return;
     var root = document.documentElement;
     var meta = document.querySelector('meta[name="theme-color"]');
@@ -2358,31 +2359,44 @@
 
     function show(theme) {
       root.setAttribute("data-theme", theme);
-      if (meta) meta.content = theme === "dark" ? "#000000" : "#ffffff";
+      if (meta) meta.content = theme === "dark" ? "#000000" : "#FFFFFF";
       btn.setAttribute("aria-pressed", String(theme === "dark"));
     }
 
     show(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
 
-    /* Смена по нажатию — кругом из знака: браузер снимает кадр «до», ставит
-       новую тему, и новый кадр раскрывается окружностью с центром в знаке —
-       там же, где сходятся лучи фона, — пока не накроет весь экран. Где
-       перехода браузера нет или движение выключено в системе, тема меняется
-       сразу. Смена за системой идёт без круга: знак никто не нажимал.
+    function reduced() {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
 
-       Центр и радиус круга считаются в координатах кадра, а не окна. На
-       телефоне кадр больше окна — он захватывает и место под строкой
-       адреса, — и его начало может не совпадать с началом окна: круг,
-       посчитанный по окну, выходил мимо знака, не доходил до края и в конце
-       обрывался. Поэтому знак на время перехода снимается отдельным слоем:
-       браузер сам кладёт этот слой на кадр, и его место — точный центр
-       круга в нужных координатах, а размер кадра даёт радиус. */
+    /* Новая тема раскрывается кругом из центра знака: браузер снимает кадр
+       «до», ставит тему, и новый кадр открывается окружностью, пока не
+       накроет экран. Где такого перехода нет или движение выключено
+       в системе, тема меняется сразу.
+
+       Центр и радиус считаются в координатах кадра, а не окна: на телефоне
+       кадр больше окна — захватывает место под строкой адреса. Поэтому знак
+       на время перехода снимается отдельным слоем: его место в кадре —
+       точный центр круга, размер кадра даёт радиус. */
     var CIRCLE_MS = 550;
+    var active = null;
+    var wanted = root.getAttribute("data-theme");
 
     function switchTo(theme) {
+      wanted = theme;
+      // При повторном нажатии завершаем начатый круг. Даже если
+      // снимок ещё не готов, его обработчик применит последний выбор.
+      if (active) {
+        active.skipTransition();
+        show(wanted);
+        return;
+      }
       if (!document.startViewTransition || reduced()) { show(theme); return; }
       btn.style.viewTransitionName = "theme-origin";
-      var vt = document.startViewTransition(function () { show(theme); });
+      var vt = active = document.startViewTransition(function () {
+        root.setAttribute("data-theme-changing", "");
+        show(wanted);
+      });
       vt.ready.then(function () {
         var c = circleFrom();
         var at = "px at " + c.x + "px " + c.y + "px)";
@@ -2391,10 +2405,14 @@
           { duration: CIRCLE_MS, easing: "cubic-bezier(.4, 0, .2, 1)",
             pseudoElement: "::view-transition-new(root)" });
       }).catch(function () { /* переход прерван — тема уже стоит */ });
-      vt.finished.then(unname, unname);
+      vt.finished.then(finish, finish);
     }
 
-    function unname() { btn.style.viewTransitionName = ""; }
+    function finish() {
+      active = null;
+      btn.style.viewTransitionName = "";
+      root.removeAttribute("data-theme-changing");
+    }
 
     function circleFrom() {
       var mark = getComputedStyle(root, "::view-transition-group(theme-origin)");
@@ -2421,22 +2439,25 @@
     }
 
     btn.addEventListener("click", function () {
-      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      var next = wanted === "dark" ? "light" : "dark";
       try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
       switchTo(next);
     });
 
-    var follow = function (e) {
+    function follow(e) {
       var s = saved();
-      if (s !== "light" && s !== "dark") show(e.matches ? "dark" : "light");
-    };
+      if (s === "light" || s === "dark") return;
+      wanted = e.matches ? "dark" : "light";
+      show(wanted);
+    }
     if (media.addEventListener) media.addEventListener("change", follow);
     else if (media.addListener) media.addListener(follow);
   }
+  /* site-theme:end */
 
   document.addEventListener("DOMContentLoaded", function () {
     enableTapFeedback();
-    enableThemeSwitch();
+    enableThemeSwitch(".owner-mark");
     // при повороте экрана вкладки меняют ширину, указатель должен успеть за ними
     window.addEventListener("resize", moveThumb);
     loadFromFiles().then(boot).catch(function (err) {
