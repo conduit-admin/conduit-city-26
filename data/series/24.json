@@ -1,0 +1,251 @@
+{
+  "n": 24,
+  "series": 24,
+  "given": "2026-12-16",
+  "date": "2026-12-19",
+  "held": true,
+  "title": "Серия 24",
+  "roster": [
+    "aksenova-elizaveta",
+    "arhipov-aleksandr",
+    "afanasev-igor",
+    "babain-yuriy",
+    "boyko-gleb",
+    "budyanskiy-mihail",
+    "burovik-nelli",
+    "velichko-platon",
+    "gavrilov-aleksandr",
+    "gulev-maksim",
+    "zhuchkov-saveliy",
+    "zarechnyuk-georgiy",
+    "karonov-mihail",
+    "karev-denis",
+    "kovalev-artem",
+    "korsunov-bogdan",
+    "kostylev-konstantin",
+    "kuchinskaya-ekaterina",
+    "larionova-natalya",
+    "lyubimov-slaven",
+    "malyshev-saveliy",
+    "mahrov-aleksandr",
+    "novoselov-maksim",
+    "osipova-viktoriya",
+    "pogorelov-denis",
+    "ponomareva-eva",
+    "rudakova-vasilisa",
+    "strelkov-sergey",
+    "titov-viktor",
+    "titov-dmitriy",
+    "ushakov-sevastyan",
+    "celikov-aleksandr",
+    "shipilov-andrey",
+    "shirtanova-valeriya"
+  ],
+  "present": [
+    "afanasev-igor",
+    "babain-yuriy",
+    "velichko-platon",
+    "gulev-maksim",
+    "zhuchkov-saveliy",
+    "karonov-mihail",
+    "karev-denis",
+    "kovalev-artem",
+    "korsunov-bogdan",
+    "kostylev-konstantin",
+    "kuchinskaya-ekaterina",
+    "larionova-natalya",
+    "malyshev-saveliy",
+    "mahrov-aleksandr",
+    "pogorelov-denis",
+    "ponomareva-eva",
+    "rudakova-vasilisa",
+    "celikov-aleksandr",
+    "shipilov-andrey",
+    "shirtanova-valeriya"
+  ],
+  "problems": [
+    {
+      "id": "1",
+      "type": "geometry",
+      "sub": "geometricheskie-neravenstva",
+      "exercise": false,
+      "base": 23
+    },
+    {
+      "id": "2",
+      "type": "geometry",
+      "sub": "stereometry",
+      "exercise": false,
+      "base": 23
+    },
+    {
+      "id": "3",
+      "type": "algebra",
+      "sub": "mnogochleny",
+      "exercise": false,
+      "base": 23
+    },
+    {
+      "id": "4",
+      "type": "numbers",
+      "sub": "klassika-2",
+      "exercise": false,
+      "base": 23
+    },
+    {
+      "id": "5",
+      "type": "numbers",
+      "sub": "kombinatornaya-teoriya-chisel",
+      "exercise": false,
+      "base": 23
+    },
+    {
+      "id": "6",
+      "type": "comb",
+      "sub": "kombinatornaya-geometriya",
+      "exercise": false
+    },
+    {
+      "id": "7",
+      "type": "comb",
+      "sub": "games",
+      "exercise": false
+    }
+  ],
+  "solved": {
+    "aksenova-elizaveta": [
+      "6"
+    ],
+    "arhipov-aleksandr": [],
+    "afanasev-igor": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "babain-yuriy": [
+      "4",
+      "5"
+    ],
+    "boyko-gleb": [],
+    "budyanskiy-mihail": [
+      "6"
+    ],
+    "burovik-nelli": [
+      "6"
+    ],
+    "velichko-platon": [
+      "1",
+      "2",
+      "4",
+      "5"
+    ],
+    "gavrilov-aleksandr": [],
+    "gulev-maksim": [
+      "1",
+      "2",
+      "4",
+      "5"
+    ],
+    "zhuchkov-saveliy": [
+      "2",
+      "3",
+      "4"
+    ],
+    "zarechnyuk-georgiy": [],
+    "karonov-mihail": [
+      "1",
+      "2",
+      "4",
+      "5"
+    ],
+    "karev-denis": [
+      "1",
+      "4",
+      "5",
+      "7"
+    ],
+    "kovalev-artem": [
+      "1",
+      "2",
+      "4",
+      "5"
+    ],
+    "korsunov-bogdan": [
+      "2",
+      "4",
+      "5"
+    ],
+    "kostylev-konstantin": [
+      "4",
+      "5"
+    ],
+    "kuchinskaya-ekaterina": [
+      "1",
+      "4",
+      "5"
+    ],
+    "larionova-natalya": [
+      "4",
+      "5"
+    ],
+    "lyubimov-slaven": [],
+    "malyshev-saveliy": [
+      "5"
+    ],
+    "mahrov-aleksandr": [
+      "1",
+      "4",
+      "5"
+    ],
+    "novoselov-maksim": [],
+    "osipova-viktoriya": [
+      "4",
+      "5"
+    ],
+    "pogorelov-denis": [
+      "1",
+      "2",
+      "4",
+      "5"
+    ],
+    "ponomareva-eva": [
+      "4"
+    ],
+    "rudakova-vasilisa": [
+      "4",
+      "5"
+    ],
+    "strelkov-sergey": [
+      "7"
+    ],
+    "titov-viktor": [
+      "7"
+    ],
+    "titov-dmitriy": [
+      "7"
+    ],
+    "ushakov-sevastyan": [],
+    "celikov-aleksandr": [
+      "1",
+      "2",
+      "4",
+      "5"
+    ],
+    "shipilov-andrey": [
+      "1",
+      "4",
+      "5"
+    ],
+    "shirtanova-valeriya": [
+      "4",
+      "5"
+    ]
+  },
+  "pdf": {
+    "file": "seriya-24.pdf",
+    "size": 97261,
+    "at": "2026-12-19"
+  }
+}
