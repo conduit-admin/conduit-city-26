@@ -560,6 +560,11 @@
 
   function filtered() { return computeRating(state.series, state.leaves, state.kinds); }
 
+  function ratingBar(r) {
+    var ceiling = r.ceil + r.bonus;
+    return ceiling ? Math.max(0, Math.min(100, Math.round(r.score / ceiling * 100))) : 0;
+  }
+
   // Считаем заново с полными наборами. Выбор на экране остаётся нетронутым.
   function fullRating() {
     var days = realSeries();
@@ -573,13 +578,11 @@
       return [num(score), String(count), avgScore(score, count)];
     }
     return {
-      subtitle: DATA.config.subtitle,
-      series: last ? "После серии " + seriesNo(last) : "",
       date: last && last.date ? fullDate(last.date) : "",
       rows: rating.rows.map(function (r) {
         return {
           rank: String(r.rank), name: r.name, values: cells(r.score, r.pluses),
-          admin: isAdmin(r.id), crown: isHonoured(r.id)
+          admin: isAdmin(r.id), crown: isHonoured(r.id), bar: ratingBar(r)
         };
       }),
       total: cells(rating.ceiling, rating.available)
@@ -729,13 +732,7 @@
       tg.setAttribute("aria-expanded", filtersOpen ? "true" : "false");
       card.classList.toggle("collapsed", !filtersOpen);
     });
-    var tools = el("div", "rating-tools");
-    var message = el("div", "rating-message");
-    message.setAttribute("role", "status");
-    tools.appendChild(tg);
-    tools.appendChild(ratingDownload(message));
-    card.appendChild(tools);
-    card.appendChild(message);
+    card.appendChild(tg);
     if (!filtersOpen) card.classList.add("collapsed");
 
     // темы
@@ -963,8 +960,7 @@
       var nm = nameCell("td", "left name", r);
       // Полоска доли: сколько человек взял от своего потолка. Плоская заливка.
       var bar = el("span", "rowbar");
-      var share = (r.ceil + r.bonus) ? r.score / (r.ceil + r.bonus) : 0;
-      bar.style.width = Math.max(0, Math.min(100, Math.round(share * 100))) + "%";
+      bar.style.width = ratingBar(r) + "%";
       nm.insertBefore(bar, nm.firstChild);
       tr.appendChild(nm);
 
@@ -989,6 +985,13 @@
 
     wrap.appendChild(table);
     host.appendChild(wrap);
+
+    var tools = el("div", "rating-tools");
+    var message = el("div", "rating-message");
+    message.setAttribute("role", "status");
+    tools.appendChild(ratingDownload(message));
+    tools.appendChild(message);
+    host.appendChild(tools);
   }
 
   /* Кондуит собран из двух таблиц: слева фамилии, справа прокручиваемые клетки.
