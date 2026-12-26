@@ -560,6 +560,61 @@
 
   function filtered() { return computeRating(state.series, state.leaves, state.kinds); }
 
+  // Считаем заново с полными наборами. Выбор на экране остаётся нетронутым.
+  function fullRating() {
+    var days = realSeries();
+    var last = days[days.length - 1];
+    var rating = computeRating(
+      new Set(days.map(function (s) { return s.n; })),
+      new Set(LEAVES.map(function (l) { return l.key; })),
+      new Set(KINDS.map(function (pair) { return pair[0]; }))
+    );
+    function cells(score, count) {
+      return [num(score), String(count), avgScore(score, count)];
+    }
+    return {
+      subtitle: DATA.config.subtitle,
+      series: last ? "После серии " + seriesNo(last) : "",
+      date: last && last.date ? fullDate(last.date) : "",
+      rows: rating.rows.map(function (r) {
+        return {
+          rank: String(r.rank), name: r.name, values: cells(r.score, r.pluses),
+          admin: isAdmin(r.id), crown: isHonoured(r.id)
+        };
+      }),
+      total: cells(rating.ceiling, rating.available)
+    };
+  }
+
+  function ratingDownload(message) {
+    var button = el("button", "ghost-btn rating-pdf");
+    button.type = "button";
+    button.title = "Скачать полный рейтинг в PDF без учёта фильтров";
+    button.setAttribute("aria-label", button.title);
+    button.appendChild(el("span", "rating-pdf-label", "Полный рейтинг"));
+    button.appendChild(el("span", "", "PDF"));
+    button.addEventListener("click", async function () {
+      if (DATA.incompleteRating) {
+        message.textContent = "Не все данные рейтинга загрузились. Обновите страницу.";
+        return;
+      }
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      message.textContent = "";
+      try {
+        var pdf = await import("./rating-pdf.js?v=" + encodeURIComponent(DATA.config.build));
+        await pdf.downloadRating(fullRating());
+      } catch (error) {
+        console.error(error);
+        message.textContent = "Не удалось создать PDF. Обновите страницу и попробуйте ещё раз.";
+      } finally {
+        button.disabled = false;
+        button.removeAttribute("aria-busy");
+      }
+    });
+    return button;
+  }
+
   // ── общие детали ────────────────────────────────────────
 
   /* Знак темы. Рисунок лежит в спрайте (assets/icons.js), сюда приходит только
@@ -674,7 +729,13 @@
       tg.setAttribute("aria-expanded", filtersOpen ? "true" : "false");
       card.classList.toggle("collapsed", !filtersOpen);
     });
-    card.appendChild(tg);
+    var tools = el("div", "rating-tools");
+    var message = el("div", "rating-message");
+    message.setAttribute("role", "status");
+    tools.appendChild(tg);
+    tools.appendChild(ratingDownload(message));
+    card.appendChild(tools);
+    card.appendChild(message);
     if (!filtersOpen) card.classList.add("collapsed");
 
     // темы
@@ -2222,9 +2283,7 @@
       });
     }
     // гробария может не быть — это не повод не открыть сайт
-    var soft = get("graves.json").catch(function () {
-      return { problems: [], solved: {} };
-    });
+    var soft = get("graves.json").catch(function () { return null; });
     /* И список серий тоже: без него страница покажет учеников и гробарий, но
        откроется. Пусть любая порча данных отнимает часть, а не всё. */
     var days = get("series/manifest.json").catch(function () { return null; });
@@ -2251,6 +2310,8 @@
         return {
           config: res[0], types: res[1], students: res[2],
           series: series.filter(Boolean), graves: res[4], zachet: res[5],
+          incompleteRating: !res[4] || !Array.isArray(res[3] && res[3].series) ||
+            series.indexOf(null) !== -1,
           zadachniki: res[6], zachetGrades: res[7], notices: res[8]
         };
       });

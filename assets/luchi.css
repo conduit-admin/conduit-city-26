@@ -430,7 +430,31 @@ body:not(.is-editor) .tabs { position: relative; top: auto; }
 .chip.day[aria-pressed="false"] b { color: var(--ink-muted); }
 
 /* Свёрнутый отбор: одна строка — слово, что отобрано, галочка. */
+.rating-tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rating-pdf { flex: none; }
+.rating-pdf::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.rating-pdf-label { padding-right: 8px; border-right: 1px solid var(--axis); }
+.rating-message:not(:empty) { margin-top: 10px; font-size: 14px; }
+
+@media (max-width: 600px) {
+  .rating-tools { gap: 10px; }
+  .rating-pdf { padding: 8px 12px; }
+  .rating-pdf-label { display: none; }
+}
+
 .filters-toggle {
+  min-width: 0;
   appearance: none;
   display: flex;
   align-items: center;
@@ -483,7 +507,7 @@ body:not(.is-editor) .tabs { position: relative; top: auto; }
 /* Раскрытие строке-кнопке ничего не добавляет — ни отступа, ни черты:
    надпись «Фильтр» не должна сдвинуться ни на пиксель. Черта и отступ
    принадлежат первой строке списка под ней. */
-.filters-toggle + .filter-row {
+.rating-message + .filter-row {
   margin-top: 12px;
   padding-top: 12px;
   border-top: 2px solid var(--frame);
