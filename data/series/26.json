@@ -1,0 +1,254 @@
+{
+  "n": 26,
+  "series": 26,
+  "given": "",
+  "date": "",
+  "held": true,
+  "title": "Серия 26",
+  "roster": [
+    "aksenova-elizaveta",
+    "arhipov-aleksandr",
+    "afanasev-igor",
+    "babain-yuriy",
+    "boyko-gleb",
+    "budyanskiy-mihail",
+    "burovik-nelli",
+    "velichko-platon",
+    "gavrilov-aleksandr",
+    "gulev-maksim",
+    "zhuchkov-saveliy",
+    "zarechnyuk-georgiy",
+    "karonov-mihail",
+    "karev-denis",
+    "kovalev-artem",
+    "korsunov-bogdan",
+    "kostylev-konstantin",
+    "kuchinskaya-ekaterina",
+    "larionova-natalya",
+    "lyubimov-slaven",
+    "malyshev-saveliy",
+    "mahrov-aleksandr",
+    "novoselov-maksim",
+    "osipova-viktoriya",
+    "pogorelov-denis",
+    "ponomareva-eva",
+    "rudakova-vasilisa",
+    "strelkov-sergey",
+    "titov-viktor",
+    "titov-dmitriy",
+    "ushakov-sevastyan",
+    "celikov-aleksandr",
+    "shipilov-andrey",
+    "shirtanova-valeriya"
+  ],
+  "present": [
+    "aksenova-elizaveta",
+    "afanasev-igor",
+    "budyanskiy-mihail",
+    "gulev-maksim",
+    "karonov-mihail",
+    "karev-denis",
+    "kovalev-artem",
+    "korsunov-bogdan",
+    "kostylev-konstantin",
+    "kuchinskaya-ekaterina",
+    "larionova-natalya",
+    "malyshev-saveliy",
+    "mahrov-aleksandr",
+    "osipova-viktoriya",
+    "ponomareva-eva",
+    "rudakova-vasilisa",
+    "strelkov-sergey",
+    "titov-viktor",
+    "ushakov-sevastyan",
+    "celikov-aleksandr",
+    "shirtanova-valeriya"
+  ],
+  "problems": [
+    {
+      "id": "1а",
+      "type": "",
+      "sub": "",
+      "exercise": false
+    },
+    {
+      "id": "1б",
+      "type": "",
+      "sub": "",
+      "exercise": false
+    },
+    {
+      "id": "1в",
+      "type": "",
+      "sub": "",
+      "exercise": false
+    },
+    {
+      "id": "2",
+      "type": "",
+      "sub": "",
+      "exercise": false
+    },
+    {
+      "id": "3",
+      "type": "",
+      "sub": "",
+      "exercise": false
+    },
+    {
+      "id": "4",
+      "type": "",
+      "sub": "",
+      "exercise": false
+    },
+    {
+      "id": "5",
+      "type": "",
+      "sub": "",
+      "exercise": false
+    },
+    {
+      "id": "6",
+      "type": "",
+      "sub": "",
+      "exercise": false
+    },
+    {
+      "id": "7",
+      "type": "",
+      "sub": "",
+      "exercise": false
+    }
+  ],
+  "solved": {
+    "aksenova-elizaveta": [
+      "1а",
+      "1б",
+      "1в",
+      "3",
+      "5",
+      "6"
+    ],
+    "afanasev-igor": [
+      "1а",
+      "1б",
+      "1в",
+      "2",
+      "3",
+      "5",
+      "7"
+    ],
+    "budyanskiy-mihail": [
+      "1а",
+      "1б",
+      "1в",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "burovik-nelli": [
+      "1а",
+      "1б",
+      "1в",
+      "2",
+      "3",
+      "5"
+    ],
+    "gulev-maksim": [
+      "1а",
+      "5"
+    ],
+    "karonov-mihail": [
+      "1а",
+      "5"
+    ],
+    "karev-denis": [
+      "1а",
+      "3",
+      "5",
+      "7"
+    ],
+    "kovalev-artem": [
+      "1а",
+      "1б",
+      "5"
+    ],
+    "korsunov-bogdan": [
+      "5"
+    ],
+    "kostylev-konstantin": [
+      "5"
+    ],
+    "kuchinskaya-ekaterina": [
+      "5"
+    ],
+    "larionova-natalya": [
+      "1а",
+      "3",
+      "5"
+    ],
+    "malyshev-saveliy": [
+      "3",
+      "5"
+    ],
+    "mahrov-aleksandr": [
+      "1а",
+      "1б",
+      "5"
+    ],
+    "osipova-viktoriya": [
+      "1а",
+      "5"
+    ],
+    "ponomareva-eva": [
+      "1а",
+      "1б"
+    ],
+    "rudakova-vasilisa": [
+      "1а",
+      "1б"
+    ],
+    "strelkov-sergey": [
+      "1а",
+      "1б",
+      "1в",
+      "5"
+    ],
+    "titov-viktor": [
+      "1а",
+      "1б",
+      "1в",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "titov-dmitriy": [
+      "1а",
+      "1б",
+      "1в",
+      "3",
+      "5",
+      "6"
+    ],
+    "ushakov-sevastyan": [
+      "1а",
+      "1б",
+      "1в",
+      "2",
+      "3",
+      "5"
+    ],
+    "celikov-aleksandr": [
+      "1а",
+      "1б",
+      "1в",
+      "2",
+      "5",
+      "6"
+    ]
+  }
+}
